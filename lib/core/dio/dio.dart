@@ -1,0 +1,20 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final dioProvider = Provider<Dio>((ref) {
+  final dio = Dio(
+    BaseOptions(
+      validateStatus: (statusCode){
+        if(statusCode == null){
+          return false;
+        }
+        if(statusCode == 422){
+          return true;
+        }else{
+          return statusCode >= 200 && statusCode < 300;
+        }
+      },
+    ),
+  );
+  return dio;
+});
