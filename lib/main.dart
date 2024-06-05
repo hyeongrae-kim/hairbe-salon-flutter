@@ -43,7 +43,14 @@ class MyApp extends ConsumerWidget {
       title: 'HbSalon',
       theme: ThemeData(
         fontFamily: 'Pretendard',
-        useMaterial3: false,
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.black,
+          primary: Colors.black,
+          onPrimary: Colors.white,
+          secondary: Colors.black,
+          onSecondary: Colors.white,
+        ),
       ),
     );
   }

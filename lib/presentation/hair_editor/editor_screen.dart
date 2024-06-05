@@ -1,8 +1,9 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hbsalon/presentation/error_screen.dart';
+import 'package:hbsalon/presentation/hair_editor/editor_model_provider.dart';
 import 'package:hbsalon/presentation/hair_editor/editor_view_model.dart';
 
 class EditorScreen extends ConsumerStatefulWidget {
@@ -17,6 +18,13 @@ class EditorScreen extends ConsumerStatefulWidget {
 class _EditorScreenState extends ConsumerState<EditorScreen> {
   @override
   Widget build(BuildContext context) {
+    final hairEditorState = ref.watch(editorViewModelProvider);
+    final Uint8List? originImgData = ref.watch(editorModelProvider);
+
+    if(originImgData==null){
+      return const ErrorScreen();
+    }
+
     return Scaffold(
       appBar: null,
       backgroundColor: Colors.black,
@@ -27,7 +35,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             child: _header(context),
           ),
           const SizedBox(height: 20.0),
-          Expanded(child: _image()),
+          // Expanded(child: _image(hairEditorState.originalImgData)),
           Padding(
             padding: const EdgeInsets.only(bottom: 24.0, left: 24.0, right: 24.0),
             child: _styleList(),
@@ -63,18 +71,8 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     );
   }
 
-  Widget _image() {
-    final state = ref.watch(editorViewModelProvider);
-
-    if (state.originalAssetImgPath != null) {
-      return Image.asset(state.originalAssetImgPath!);
-    } else if (state.originalCameraImgPath != null) {
-      return Image.file(File(state.originalCameraImgPath!));
-    } else {
-      return Center(
-        child: Text('이미지 파일에 문제가 발생했습니다.'),
-      );
-    }
+  Widget _image(Uint8List data) {
+    return Image.memory(data);
   }
 
   Widget _styleList() {

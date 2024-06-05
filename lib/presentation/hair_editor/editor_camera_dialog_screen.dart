@@ -100,11 +100,11 @@ class _EditorCameraDialogScreenState extends State<EditorCameraDialogScreen> {
           // context.pop();
           final ImagePicker picker = ImagePicker();
           final XFile? photo = await picker.pickImage(source: ImageSource.camera);
-          if(photo != null && context.mounted){
+          if(photo != null && mounted){
             // context.pushReplacement(EditorScreen.routeName);
             context.pop();
             context.push(EditorScreen.routeName);
-          } else if (photo==null && context.mounted){
+          } else if (photo==null && mounted){
             context.pop();
           }
         }

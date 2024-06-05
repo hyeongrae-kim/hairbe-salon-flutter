@@ -1,7 +1,8 @@
 enum Gender {
-  man('man'), woman('woman');
+  man('MAN', '남성'), woman('WOMAN', '여성');
 
-  const Gender(this.gender);
+  const Gender(this.en, this.ko);
 
-  final String gender;
+  final String en;
+  final String ko;
 }

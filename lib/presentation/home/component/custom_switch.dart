@@ -9,10 +9,10 @@ class CustomSwitch extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final gender = ref.watch(homeGenderStateProvider);
+    final gender = ref.watch(genderStateProvider);
     return GestureDetector(
       onTap: () {
-        ref.read(homeGenderStateProvider.notifier).update((state) => state == Gender.man ? Gender.woman : Gender.man);
+        ref.read(genderStateProvider.notifier).update((state) => state == Gender.man ? Gender.woman : Gender.man);
       },
       // 기본 51*31
       child: Container(
@@ -20,7 +20,7 @@ class CustomSwitch extends ConsumerWidget {
         height: 31,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(31 / 2),
-          color: gender == Gender.man ? Colors.green : const Color(0xff696969),
+          color: gender == Gender.man ? const Color(0xff696969) : const Color(0xffD8A5A5),
         ),
         child: Stack(
           children: [
@@ -39,28 +39,30 @@ class CustomSwitch extends ConsumerWidget {
               ),
             ),
             Positioned(
-              left: gender == Gender.woman ? 5 : null,
-              top: 10,
+              left: 0,
+              top: 0,
               child: AnimatedOpacity(
                 opacity: gender == Gender.woman ? 1 : 0,
-                duration: Duration(milliseconds: gender==Gender.woman ? 250 : 10),
+                duration: Duration(milliseconds: gender == Gender.woman ? 250 : 10),
                 curve: Curves.easeInExpo,
-                child: Text(
-                  Gender.woman.gender.toUpperCase(),
-                  style: HbTypos.switchText,
+                child: SizedBox(
+                  width: 41.0,
+                  height: 31.0,
+                  child: Center(child: Text(Gender.woman.ko, style: HbTypos.switchText.copyWith(color: Colors.white))),
                 ),
               ),
             ),
             Positioned(
-              right: gender == Gender.man ? 12 : null,
-              top: 10,
+              right: 0,
+              top: 0,
               child: AnimatedOpacity(
                 opacity: gender == Gender.man ? 1 : 0,
-                duration: Duration(milliseconds: gender==Gender.man ? 220 : 10),
+                duration: Duration(milliseconds: gender == Gender.man ? 220 : 10),
                 curve: Curves.easeInExpo,
-                child: Text(
-                  Gender.man.gender.toUpperCase(),
-                  style: HbTypos.switchText,
+                child: SizedBox(
+                  width: 41.0,
+                  height: 31.0,
+                  child: Center(child: Text(Gender.man.ko, style: HbTypos.switchText.copyWith(color: Colors.white))),
                 ),
               ),
             ),

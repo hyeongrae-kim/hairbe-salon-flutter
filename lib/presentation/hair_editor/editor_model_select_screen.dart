@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hbsalon/presentation/hair_editor/editor_model_provider.dart';
 import 'package:hbsalon/presentation/hair_editor/editor_screen.dart';
-import 'package:hbsalon/presentation/hair_editor/editor_view_model.dart';
 import 'package:hbsalon/presentation/ui/component/default_dialog.dart';
 import 'package:hbsalon/presentation/ui/component/default_header.dart';
 import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
@@ -11,13 +12,13 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'editor_camera_dialog_screen.dart';
 
-class EditorModelSelectScreen extends StatelessWidget {
+class EditorModelSelectScreen extends ConsumerWidget {
   static String get routeName => '/editor_model_select';
 
   const EditorModelSelectScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
@@ -27,7 +28,7 @@ class EditorModelSelectScreen extends StatelessWidget {
             const SizedBox(height: 20.0),
             _screenGuide(),
             const SizedBox(height: 20.0),
-            _body(context),
+            _body(context, ref),
             const SizedBox(height: 20.0),
           ],
         ),
@@ -45,28 +46,14 @@ class EditorModelSelectScreen extends StatelessWidget {
     );
   }
 
-  Widget _body(BuildContext context) {
+  Widget _body(BuildContext context, WidgetRef ref) {
     return Expanded(
       child: Column(
         children: [
           Expanded(
             child: Row(
               children: [
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () async {
-                      PermissionStatus cameraStatus = await Permission.camera.request();
-                      if (context.mounted && cameraStatus == PermissionStatus.granted) {
-                        context.push(EditorCameraDialogScreen.routeName);
-                      } else {
-                        if (context.mounted) showPermissionDialog(context);
-                      }
-                    },
-                    child: Container(
-                      color: Colors.grey,
-                    ),
-                  ),
-                ),
+                _cameraCard(context, ref),
                 const SizedBox(width: 20.0),
                 _modelImgCard('asset/images/editor/editor_model1.png'),
               ],
@@ -87,16 +74,34 @@ class EditorModelSelectScreen extends StatelessWidget {
     );
   }
 
+  Widget _cameraCard(BuildContext context, WidgetRef ref) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: () async {
+          PermissionStatus cameraStatus = await Permission.camera.request();
+          if (context.mounted && cameraStatus == PermissionStatus.granted) {
+            context.push(EditorCameraDialogScreen.routeName);
+          } else {
+            if (context.mounted) showPermissionDialog(context);
+          }
+        },
+        child: Container(color: Colors.grey),
+      ),
+    );
+  }
+
   Widget _modelImgCard(String assetImgPath) {
-    return Consumer(builder: (context, ref, child){
+    return Consumer(builder: (context, ref, child) {
       return Expanded(
         child: GestureDetector(
-          onTap: (){
-            ref.read(editorViewModelProvider.notifier).setAssetImgPath(assetImgPath);
-            context.push(EditorScreen.routeName);
+          onTap: () async {
+            final byteData = await rootBundle.load(assetImgPath);
+            final Uint8List rawData = byteData.buffer.asUint8List();
+            ref.read(editorModelProvider.notifier).update((state) => rawData);
+            if(context.mounted) context.push(EditorScreen.routeName);
           },
           child: Image.asset(
-            fit: BoxFit.fill,
+            fit: BoxFit.cover,
             assetImgPath,
           ),
         ),
