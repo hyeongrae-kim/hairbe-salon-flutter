@@ -14,6 +14,10 @@ final homeStateProvider = AsyncNotifierProvider<HomeStateNotifier, HomeState>(Ho
 class HomeStateNotifier extends AsyncNotifier<HomeState> {
   @override
   FutureOr<HomeState> build() async {
+    return await fetchData();
+  }
+
+  Future<HomeState> fetchData() async {
     // return HomeState(
     //   backgroundImageUrl: 'https://dev-hairbe-salon.s3.ap-northeast-2.amazonaws.com/TEST/SALON/background.png',
     //   designerButtonImageUrl: 'https://dev-hairbe-salon.s3.ap-northeast-2.amazonaws.com/TEST/SALON/designers.png',
@@ -21,13 +25,9 @@ class HomeStateNotifier extends AsyncNotifier<HomeState> {
     //   enTitle: 'Proof HairRoom',
     //   subTitle: '안녕하세요',
     // );
-    return await fetchData();
-  }
-
-  Future<HomeState> fetchData() async {
     final ViewRepository viewRepository = ref.read(viewRepositoryProvider);
     final Gender gender = ref.read(genderStateProvider);
-    SalonHomeInfoResponseDto salonHomeInfoResponseDto = await viewRepository.getSalonHomeInfo(0, gender.en);
+    SalonHomeInfoResponseDto salonHomeInfoResponseDto = await viewRepository.getSalonHomeInfo(1, gender.en);
 
     return HomeState(
       backgroundImageUrl: salonHomeInfoResponseDto.backgroudImageUrl,
