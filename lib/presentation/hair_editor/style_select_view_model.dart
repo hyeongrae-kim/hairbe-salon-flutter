@@ -4,10 +4,8 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/data/dto/view/style_image_dto.dart';
 import 'package:hbsalon/data/dto/view/style_image_list_dto.dart';
-import 'package:hbsalon/data/repository/salon_repository_impl.dart';
 import 'package:hbsalon/data/repository/view_repository_impl.dart';
 import 'package:hbsalon/domain/model/style_photo_model.dart';
-import 'package:hbsalon/initialize/salon_record_provider.dart';
 import 'package:hbsalon/presentation/hair_editor/style_select_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/style_select_state.dart';
 import 'package:hbsalon/presentation/home/gender.dart';
@@ -75,110 +73,13 @@ class StyleSelectViewModelNotifier extends AsyncNotifier<StyleSelectState> {
   Future<StyleSelectState> fetchData() async {
     final viewRepository = ref.read(viewRepositoryProvider);
     final Gender gender = ref.read(genderStateProvider);
-    final int index = ref.read(salonIdIndexStateProvider);
-    final List<int> salonIdList = ref.read(salonRecordProvider).requireValue;
-    final StyleImageListDto styleImageListDto = await viewRepository.getMagazineHotView(salonIdList[index], gender.en);
+    final StyleImageListDto styleImageListDto = await viewRepository.getMagazineHotView(0, gender.en);
     final List<StyleImageDto> data = styleImageListDto.styleImageLists;
     ref.read(assetPhotosProvider.notifier).update((state) => []);
 
     List<List<StylePhotoModel>> photoList = [];
     List<String> inspectCategory = [];
-    for (int i = 0; i < data.length; i++) {
-      final style = data[i].hairStyleFilterDto;
-      String styleName = '';
-      String category = '';
-      final fields = {
-        'cut': style.cut,
-        'perm': style.perm,
-        'styling': style.styling,
-        'length': style.length,
-        'bangs': style.bangs,
-        'color': style.color
-      };
-      fields.forEach((key, value) {
-        if (value != null) {
-          styleName = value;
-          category = key;
-        }
-      });
-      if (styleName.isEmpty) continue;
-      if (styleName == '히피펌') {
-        inspectCategory.add(styleName);
-      } else {
-        inspectCategory.add(category);
-      }
 
-      List<StylePhotoModel> tmpList = [];
-      final imgDataList = data[i].hairStyleImageDtoList;
-      for (int k = 0; k < imgDataList.length; k++) {
-        tmpList.add(StylePhotoModel(id: imgDataList[k].id, styleName: styleName, imgUrl: imgDataList[k].url));
-      }
-      if (imgDataList.length < 5) {
-        if (styleName == '히피펌') {
-          for (var e in hippieTmpImageUrls) {
-            tmpList.add(StylePhotoModel(id: 0, styleName: styleName, imgUrl: e));
-          }
-        } else if (category == 'perm') {
-          for (var e in basicPermTmpImageUrls) {
-            tmpList.add(StylePhotoModel(id: 0, styleName: styleName, imgUrl: e));
-          }
-        } else if (category == 'cut') {
-          for (var e in cutTmpImageUrls) {
-            tmpList.add(StylePhotoModel(id: 0, styleName: styleName, imgUrl: e));
-          }
-        } else {
-          for (var e in lengthTmpImageUrls) {
-            tmpList.add(StylePhotoModel(id: 0, styleName: styleName, imgUrl: e));
-          }
-        }
-      }
-      if (category == 'cut') {
-        tmpList.insert(0, StylePhotoModel(id: 0, styleName: styleName, imgUrl: 'asset/images/editor/to_select_cut.webp'));
-      } else if (category == 'perm' && styleName == '히피펌') {
-        tmpList.insert(2, StylePhotoModel(id: 0, styleName: styleName, imgUrl: 'asset/images/editor/to_select_perm.webp'));
-      } else if (category == 'length') {
-        tmpList.insert(1, StylePhotoModel(id: 0, styleName: styleName, imgUrl: 'asset/images/editor/to_select_length.webp'));
-      }
-      photoList.add(tmpList);
-    }
-    if (inspectCategory.length != 4) {
-      if (!inspectCategory.contains('히피펌')) {
-        List<StylePhotoModel> tmpList = [];
-        for (var e in hippieTmpImageUrls) {
-          tmpList.add(StylePhotoModel(id: 0, styleName: '히피펌', imgUrl: e));
-        }
-        tmpList.insert(2, StylePhotoModel(id: 0, styleName: '히피펌', imgUrl: 'asset/images/editor/to_select_perm.webp'));
-        photoList.add(tmpList);
-      }
-      if (!inspectCategory.contains('cut')) {
-        List<StylePhotoModel> tmpList = [];
-        for (var e in cutTmpImageUrls) {
-          tmpList.add(StylePhotoModel(id: 0, styleName: '레이어드컷', imgUrl: e));
-        }
-        tmpList.insert(0, StylePhotoModel(id: 0, styleName: '레이어드컷', imgUrl: 'asset/images/editor/to_select_cut.webp'));
-        photoList.add(tmpList);
-      }
-      if (!inspectCategory.contains('length')) {
-        List<StylePhotoModel> tmpList = [];
-        for (var e in lengthTmpImageUrls) {
-          tmpList.add(StylePhotoModel(id: 0, styleName: '단발', imgUrl: e));
-        }
-        tmpList.insert(1, StylePhotoModel(id: 0, styleName: '단발', imgUrl: 'asset/images/editor/to_select_length.webp'));
-        photoList.add(tmpList);
-      }
-      if (!inspectCategory.contains('perm')) {
-        List<StylePhotoModel> tmpList = [];
-        for (var e in basicPermTmpImageUrls) {
-          tmpList.add(StylePhotoModel(id: 0, styleName: '물결펌', imgUrl: e));
-        }
-        photoList.add(tmpList);
-      }
-    }
-
-    photoList.sort((a, b) {
-      if (a.isEmpty || b.isEmpty) return 0; // Handle empty sublists if necessary
-      return _compareStyleNames(a[0].styleName, b[0].styleName);
-    });
 
     return StyleSelectState(
       photoList: photoList,

@@ -1,11 +1,8 @@
-import 'dart:async';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
-import 'package:hbsalon/presentation/hair_editor/editor_model_select_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/style_select_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/style_select_view_model.dart';
 import 'package:hbsalon/presentation/home/component/custom_switch.dart';
@@ -28,7 +25,6 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  Timer? _timer;
 
   String replaceFirstSpaceWithNewline(String input) {
     int index = input.indexOf(' ');
@@ -42,41 +38,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _startTimer();
-  }
-
-  void _startTimer() {
-    // // 현재 시간의 초를 기준으로 다음 정각(분)이 되기까지의 시간을 계산
-    // final now = DateTime.now();
-    // final nextMinute = DateTime(now.year, now.month, now.day, now.hour, now.minute + 1);
-    // final initialDelay = nextMinute.difference(now).inSeconds;
-    //
-    // // 초기 딜레이 후에 1분 간격으로 타이머를 설정
-    // Future.delayed(Duration(seconds: initialDelay), () {
-    //   _performAction();
-    //   // _timer = Timer.periodic(const Duration(minutes: 1), (timer) {
-    //   //   _performAction();
-    //   // });
-    // });
-
-    /// 이것만 주석해제
-    _performAction();
-  }
-
-  void _performAction() async {
-    print('perform action');
-    await Future.delayed(const Duration(seconds: 6));
-    if (mounted) {
-      final a = await context.push(StyleSelectScreen.routeName);
-      ref.read(firstSlateProvider.notifier).update((state) => true);
-      await Future.delayed(const Duration(seconds: 1));
-      ref.read(firstSlateProvider.notifier).update((state) => false);
-      await Future.delayed(const Duration(milliseconds: 3500));
-      if(mounted) {
-        await context.push(StyleSelectScreen.routeName);
-        _performAction();
-      }
-    }
   }
 
   @override

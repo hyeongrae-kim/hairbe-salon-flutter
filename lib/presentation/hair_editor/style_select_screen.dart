@@ -2,20 +2,15 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/domain/model/style_photo_model.dart';
-import 'package:hbsalon/presentation/common/fake_camera_screen.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/style_select_state.dart';
 import 'package:hbsalon/presentation/hair_editor/style_select_view_model.dart';
 import 'package:hbsalon/presentation/home/home_view_model.dart';
-import 'package:hbsalon/presentation/home/wait_provider.dart';
 import 'package:hbsalon/presentation/ui/calculate_widget_size_util.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
@@ -62,33 +57,9 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
     return topPad + guideHeight + midPad1 + midPad2 + buttonPad + buttonHeight + bottomPad + thumbnailSize;
   }
 
-  Future<void> recordTimer() async {
-    final wait = ref.read(waitProvider);
-    if(wait){
-      await Future.delayed(const Duration(seconds: 10));
-      ref.read(waitProvider.notifier).update((state) => false);
-      if(mounted) context.pop(0);
-    } else{
-      await Future.delayed(const Duration(milliseconds: 3500));
-      List<Point> toSelect = ref.read(assetPhotosProvider);
-      ref.read(styleSelectViewModelProvider.notifier).selectStyle(toSelect[0].x.toInt(), toSelect[0].y.toInt());
-      await Future.delayed(const Duration(seconds: 1));
-      _showFakeDialog();
-      await Future.delayed(const Duration(seconds: 3));
-      if(mounted) context.pop();
-      await Future.delayed(const Duration(seconds: 1));
-      ref.read(styleSelectViewModelProvider.notifier).selectStyle(toSelect[1].x.toInt(), toSelect[1].y.toInt());
-      await Future.delayed(const Duration(seconds: 1));
-      ref.read(styleSelectViewModelProvider.notifier).selectStyle(toSelect[2].x.toInt(), toSelect[2].y.toInt());
-      await Future.delayed(const Duration(seconds: 2));
-      if(mounted) context.push(FakeCameraScreen.routeName);
-    }
-  }
-
   @override
   void initState() {
     super.initState();
-    recordTimer();
   }
 
   @override
@@ -225,7 +196,7 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
                           Padding(
                             padding: const EdgeInsets.only(top: 15.0),
                             child: GestureDetector(
-                              onTap: () => context.push(FakeCameraScreen.routeName),
+                              // onTap: () => context.push(''),
                               child: Container(
                                 padding: const EdgeInsets.symmetric(vertical: 13.0),
                                 width: double.infinity,

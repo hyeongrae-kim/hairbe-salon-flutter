@@ -2,17 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/data/dto/view/salon_home_info_response_dto.dart';
-import 'package:hbsalon/data/repository/salon_repository_impl.dart';
 import 'package:hbsalon/data/repository/view_repository_impl.dart';
-import 'package:hbsalon/domain/repository/salon_repository.dart';
 import 'package:hbsalon/domain/repository/view_repository.dart';
-import 'package:hbsalon/initialize/salon_record_provider.dart';
 import 'package:hbsalon/presentation/home/gender.dart';
 import 'package:hbsalon/presentation/home/home_state.dart';
 
 final genderStateProvider = StateProvider<Gender>((ref) => Gender.woman);
-
-final salonIdIndexStateProvider = StateProvider<int>((ref) => 0);
 
 final homeStateProvider = AsyncNotifierProvider<HomeStateNotifier, HomeState>(HomeStateNotifier.new);
 
@@ -32,9 +27,7 @@ class HomeStateNotifier extends AsyncNotifier<HomeState> {
   Future<HomeState> fetchData() async {
     final ViewRepository viewRepository = ref.read(viewRepositoryProvider);
     final Gender gender = ref.read(genderStateProvider);
-    final int index = ref.read(salonIdIndexStateProvider);
-    final List<int> salonIdList = ref.read(salonRecordProvider).requireValue;
-    SalonHomeInfoResponseDto salonHomeInfoResponseDto = await viewRepository.getSalonHomeInfo(salonIdList[index], gender.en);
+    SalonHomeInfoResponseDto salonHomeInfoResponseDto = await viewRepository.getSalonHomeInfo(0, gender.en);
 
     return HomeState(
       backgroundImageUrl: salonHomeInfoResponseDto.backgroudImageUrl,
