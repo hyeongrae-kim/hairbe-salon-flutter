@@ -11,7 +11,7 @@ _$SalonHomeInfoResponseDtoImpl _$$SalonHomeInfoResponseDtoImplFromJson(
     _$SalonHomeInfoResponseDtoImpl(
       backgroudImageUrl: json['backgroudImageUrl'] as String,
       designerPageThumbnailUrl: json['designerPageThumbnailUrl'] as String,
-      englishName: json['englishName'] as String,
+      englishName: json['englishName'] as String?,
       koreanName: json['koreanName'] as String,
       description: json['description'] as String,
       designerDescription: json['designerDescription'] as String,

@@ -8,7 +8,7 @@ class SalonHomeInfoResponseDto with _$SalonHomeInfoResponseDto{
   factory SalonHomeInfoResponseDto({
     required String backgroudImageUrl,
     required String designerPageThumbnailUrl,
-    required String englishName,
+    required String? englishName,
     required String koreanName,
     required String description,
     required String designerDescription,

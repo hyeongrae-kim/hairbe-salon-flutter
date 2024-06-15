@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hbsalon/presentation/hair_editor/editor_result_screen.dart';
+import 'package:hbsalon/presentation/common/fake_result_screen.dart';
 
 class FakeCameraScreen extends StatefulWidget {
   static String get routeName => '/fake_camera_screen';
@@ -25,8 +25,8 @@ class _FakeCameraScreenState extends State<FakeCameraScreen> {
     setState(() {
       complete = true;
     });
-    await Future.delayed(const Duration(seconds: 1));
-    if(mounted) context.push(EditorResultScreen.routeName);
+    await Future.delayed(const Duration(seconds: 2));
+    if(mounted) context.push(FakeResultScreen.routeName);
   }
 
   @override

@@ -1,6 +1,11 @@
 import 'dart:math';
+import 'dart:ui';
 
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -9,10 +14,14 @@ import 'package:hbsalon/presentation/common/fake_camera_screen.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/style_select_state.dart';
 import 'package:hbsalon/presentation/hair_editor/style_select_view_model.dart';
+import 'package:hbsalon/presentation/home/home_view_model.dart';
+import 'package:hbsalon/presentation/home/wait_provider.dart';
 import 'package:hbsalon/presentation/ui/calculate_widget_size_util.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
 import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
+
+final assetPhotosProvider = StateProvider<List<Point>>((ref) => []);
 
 class StyleSelectScreen extends ConsumerStatefulWidget {
   static String get routeName => '/style_select_screen';
@@ -24,6 +33,8 @@ class StyleSelectScreen extends ConsumerStatefulWidget {
 }
 
 class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
+  bool tapButton = false;
+
   double getLongestStrSize(List<String> strList) {
     String maxStr = '';
     for (String str in strList) {
@@ -49,6 +60,35 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
     double bottomPad = 20;
 
     return topPad + guideHeight + midPad1 + midPad2 + buttonPad + buttonHeight + bottomPad + thumbnailSize;
+  }
+
+  Future<void> recordTimer() async {
+    final wait = ref.read(waitProvider);
+    if(wait){
+      await Future.delayed(const Duration(seconds: 10));
+      ref.read(waitProvider.notifier).update((state) => false);
+      if(mounted) context.pop(0);
+    } else{
+      await Future.delayed(const Duration(milliseconds: 3500));
+      List<Point> toSelect = ref.read(assetPhotosProvider);
+      ref.read(styleSelectViewModelProvider.notifier).selectStyle(toSelect[0].x.toInt(), toSelect[0].y.toInt());
+      await Future.delayed(const Duration(seconds: 1));
+      _showFakeDialog();
+      await Future.delayed(const Duration(seconds: 3));
+      if(mounted) context.pop();
+      await Future.delayed(const Duration(seconds: 1));
+      ref.read(styleSelectViewModelProvider.notifier).selectStyle(toSelect[1].x.toInt(), toSelect[1].y.toInt());
+      await Future.delayed(const Duration(seconds: 1));
+      ref.read(styleSelectViewModelProvider.notifier).selectStyle(toSelect[2].x.toInt(), toSelect[2].y.toInt());
+      await Future.delayed(const Duration(seconds: 2));
+      if(mounted) context.push(FakeCameraScreen.routeName);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    recordTimer();
   }
 
   @override
@@ -147,16 +187,22 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
                                   return Container(width: thumbnailSize, height: thumbnailSize, color: HbColor.deepDarkGrey);
                                 }
                                 return GestureDetector(
-                                    onTap: () => ref
-                                        .read(styleSelectViewModelProvider.notifier)
-                                        .selectStyle(state.requireValue.selectedList[index].x.toInt(), state.requireValue.selectedList[index].y.toInt()),
+                                    onTap: () => ref.read(styleSelectViewModelProvider.notifier).selectStyle(
+                                        state.requireValue.selectedList[index].x.toInt(), state.requireValue.selectedList[index].y.toInt()),
                                     child: Stack(children: [
-                                      Image.network(
+                                      /// record 전용
+                                      Image.asset(
                                         selectedPhotoList[index].imgUrl,
                                         width: thumbnailSize,
                                         height: thumbnailSize,
                                         fit: BoxFit.cover,
                                       ),
+                                      // Image.network(
+                                      //   selectedPhotoList[index].imgUrl,
+                                      //   width: thumbnailSize,
+                                      //   height: thumbnailSize,
+                                      //   fit: BoxFit.cover,
+                                      // ),
                                       Positioned(
                                           top: 0,
                                           right: 0,
@@ -206,6 +252,16 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
                   ),
                 ),
               ),
+              if (tapButton)
+                Positioned.fill(
+                    child: ClipRRect(
+                        child: BackdropFilter(
+                  filter: ImageFilter.blur(
+                    sigmaX: 10,
+                    sigmaY: 10,
+                  ),
+                  child: Container(color: Colors.transparent),
+                )))
             ],
           ),
         ),
@@ -218,6 +274,9 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
       text: 'Step 1/2',
       style: const TextStyle(fontSize: 17.0, fontWeight: FontWeight.w500),
     );
+
+    final homeState = ref.watch(homeStateProvider);
+    final String koTitle = homeState is AsyncData ? homeState.requireValue.koTitle : ' ';
 
     return Padding(
       padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 15.0, bottom: 10.0),
@@ -236,7 +295,7 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
                 ),
               ),
             ),
-            const Text('프루프 헤어룸', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.w700)),
+            Text(koTitle, style: const TextStyle(fontSize: 24.0, fontWeight: FontWeight.w700)),
             const Text('Step 1/2', style: TextStyle(fontSize: 17.0, fontWeight: FontWeight.w500), textAlign: TextAlign.right),
           ],
         ),
@@ -245,7 +304,7 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
   }
 
   Widget _tabBar() {
-    List<String> tmpTabs = ['인기', '컷', '펌', '염색', '앞머리', '기장', '디자이너'];
+    List<String> tmpTabs = ['인기 스타일', '컷', '펌', '염색', '앞머리', '기장', '디자이너'];
     double strWidth = (getLongestStrSize(tmpTabs) + 40).ceilToDouble();
 
     return TabBar(
@@ -316,6 +375,17 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) {
+                if(photos[index].imgUrl.contains('asset/images/editor')){
+                  final li = ref.read(assetPhotosProvider);
+                  if(!li.contains(Point(row, index))){
+                    if(photos[index].styleName == '레이어드컷'){
+                      li.insert(0, Point(row, index));
+                    } else{
+                      li.add(Point(row, index));
+                    }
+                    ref.read(assetPhotosProvider.notifier).update((state) => li);
+                  }
+                }
                 return GestureDetector(
                     onTap: () => ref.read(styleSelectViewModelProvider.notifier).selectStyle(row, index),
                     child: Stack(children: [
@@ -324,7 +394,9 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
                         height: photoW,
                         child: ClipRRect(
                           borderRadius: HbRounds.borderRadiusM,
-                          child: Image.network(photos[index].imgUrl, fit: BoxFit.cover),
+                          child: photos[index].imgUrl.contains('asset/images/editor')
+                              ? Image.asset(photos[index].imgUrl, fit: BoxFit.cover)
+                              : CachedNetworkImage(imageUrl: photos[index].imgUrl, fit: BoxFit.cover,),
                         ),
                       ),
                       if (selectedList.contains(Point(row, index)))
@@ -358,59 +430,7 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
                           bottom: 0.0,
                           right: 0.0,
                           child: GestureDetector(
-                              onTap: () {
-                                showDialog(
-                                    context: context,
-                                    builder: (context) {
-                                      final double dialogW = screenW / 1.5;
-                                      final double iconW = dialogW / 15;
-                                      return Dialog(
-                                        backgroundColor: Colors.white,
-                                        surfaceTintColor: Colors.white,
-                                        shape: RoundedRectangleBorder(borderRadius: HbRounds.borderRadiusL),
-                                        child: IntrinsicHeight(
-                                          child: Stack(
-                                            children: [
-                                              SizedBox(
-                                                  height: dialogW,
-                                                  width: dialogW,
-                                                  child: ClipRRect(
-                                                    borderRadius: HbRounds.borderRadiusL,
-                                                    child: Image.network(photos[index].imgUrl, fit: BoxFit.cover),
-                                                  )),
-                                              Positioned(
-                                                  top: 0,
-                                                  right: 0,
-                                                  child: GestureDetector(
-                                                      onTap: () => context.pop(),
-                                                      child: Container(
-                                                        margin: const EdgeInsets.all(15.0),
-                                                        width: iconW,
-                                                        height: iconW,
-                                                        decoration: BoxDecoration(
-                                                          color: Colors.black.withOpacity(0.4),
-                                                          shape: BoxShape.circle,
-                                                        ),
-                                                        child: Icon(Icons.close, color: Colors.white, size: iconW / 1.5),
-                                                      ))),
-                                              Positioned(
-                                                bottom: 0,
-                                                left: 0,
-                                                right: 0,
-                                                child: Container(
-                                                  height: dialogW * 0.25,
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.black.withOpacity(0.7),
-                                                    borderRadius: BorderRadius.vertical(bottom: HbRounds.radiusL, top: Radius.zero),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      );
-                                    });
-                              },
+                              onTap: () => _showFakeDialog(),
                               child: Container(
                                   width: photoW / 4.5,
                                   height: photoW / 4.5,
@@ -435,5 +455,44 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _showFakeDialog() {
+    setState(() {
+      tapButton = true;
+    });
+    return showDialog(
+        context: context,
+        barrierColor: Colors.transparent,
+        builder: (context) {
+          return Dialog(
+            backgroundColor: Colors.white,
+            surfaceTintColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: HbRounds.borderRadiusL),
+            child: Container(
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.3),
+                    blurRadius: 7.0,
+                    spreadRadius: 0.5,
+                    offset: const Offset(3.0, 6.0),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: HbRounds.borderRadiusL,
+                child: Image.asset(
+                  'asset/images/editor/fake_dialog.webp',
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+          );
+        }).then((value) {
+          setState(() {
+            tapButton = false;
+          });
+    });
   }
 }
