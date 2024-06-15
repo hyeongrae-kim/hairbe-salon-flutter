@@ -1,7 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hbsalon/presentation/common/fake_camera_screen.dart';
-import 'package:hbsalon/presentation/common/fake_result_screen.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/editor_camera_dialog_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/editor_model_select_screen.dart';
@@ -61,22 +59,6 @@ final routeProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: EditorScreen.routeName,
         builder: (context, state) => const EditorScreen(),
-      ),
-      GoRoute(
-        path: FakeCameraScreen.routeName,
-        builder: (context, state) => const FakeCameraScreen(),
-      ),
-      GoRoute(
-        path: FakeResultScreen.routeName,
-        builder: (context, state) => const FakeResultScreen(),
-      ),
-      GoRoute(
-        path: FakeResultScreenTwo.routeName,
-        builder: (context, state) => const FakeResultScreenTwo(),
-      ),
-      GoRoute(
-        path: FakeResultScreenThree.routeName,
-        builder: (context, state) => const FakeResultScreenThree(),
       ),
       GoRoute(
         path: EditorResultScreen.routeName,
