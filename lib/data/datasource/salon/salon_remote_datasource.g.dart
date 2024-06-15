@@ -19,20 +19,20 @@ class _SalonRemoteDatasource implements SalonRemoteDatasource {
   String? baseUrl;
 
   @override
-  Future<SalonHomeInfoResponseDto> getSalonHomeInfo(int salonId) async {
+  Future<List<SalonInfoDto>> getActiveSalonList() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<SalonHomeInfoResponseDto>(Options(
+    final _result = await _dio
+        .fetch<List<dynamic>>(_setStreamType<List<SalonInfoDto>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              '/${salonId}/home',
+              '/list-active',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -41,34 +41,9 @@ class _SalonRemoteDatasource implements SalonRemoteDatasource {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = SalonHomeInfoResponseDto.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
-  Future<MagazineHomeResponseDto> getMagazineHome(int salonId) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<MagazineHomeResponseDto>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              '/${salonId}/magazine',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            ))));
-    final value = MagazineHomeResponseDto.fromJson(_result.data!);
+    var value = _result.data!
+        .map((dynamic i) => SalonInfoDto.fromJson(i as Map<String, dynamic>))
+        .toList();
     return value;
   }
 

@@ -2,56 +2,39 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hbsalon/data/dto/salon/style_image_row_dto.dart';
+import 'package:hbsalon/data/dto/view/style_image_dto.dart';
+import 'package:hbsalon/data/dto/view/style_image_list_dto.dart';
 import 'package:hbsalon/data/repository/salon_repository_impl.dart';
+import 'package:hbsalon/data/repository/view_repository_impl.dart';
 import 'package:hbsalon/domain/model/style_photo_model.dart';
+import 'package:hbsalon/initialize/salon_record_provider.dart';
+import 'package:hbsalon/presentation/hair_editor/style_select_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/style_select_state.dart';
+import 'package:hbsalon/presentation/home/gender.dart';
+import 'package:hbsalon/presentation/home/home_view_model.dart';
 
 final styleSelectViewModelProvider = AsyncNotifierProvider<StyleSelectViewModelNotifier, StyleSelectState>(StyleSelectViewModelNotifier.new);
 
 class StyleSelectViewModelNotifier extends AsyncNotifier<StyleSelectState> {
   @override
   FutureOr<StyleSelectState> build() async {
-    final salonRepository = ref.read(salonRepositoryProvider);
-    final resp = await salonRepository.getMagazineHomeInfo(1);
-    final List<StyleImageRowDto> data = resp.styleImageRows;
-
-    List<List<StylePhotoModel>> photoList = [];
-    for (int i = 0; i < data.length; i++) {
-      List<StylePhotoModel> tmpList = [];
-      final imgDataList = data[i].imageDataList;
-      for (int k = 0; k < imgDataList.length; k++) {
-        tmpList.add(StylePhotoModel(id: imgDataList[k].id, styleName: data[i].hairStyleCriteria.first.styleName, imgUrl: imgDataList[k].url));
-      }
-      photoList.add(tmpList);
-    }
-
-    return StyleSelectState(
-      photoList: photoList,
-      selectedList: [],
-    );
+    return await fetchData();
+    // 임시 변수들
+    // List<List<StylePhotoModel>> photoList = [];
+    // List<String> styleNameList = ['레이어드 컷', '사이드 뱅', '슬릭컷', '히피펌', '리프컷', '원렝스 컷'];
+    // for (int i = 0; i < 6; i++) {
+    //   List<StylePhotoModel> tmpList = [];
+    //   for (String url in imageUrls) {
+    //     tmpList.add(StylePhotoModel(styleName: styleNameList[i], imgUrl: url, id: i));
+    //   }
+    //   photoList.add(tmpList);
+    // }
+    //
+    // return StyleSelectState(
+    //   photoList: photoList,
+    //   selectedList: [],
+    // );
   }
-
-  // @override
-  // StyleSelectState build() {
-  //   final salonRepository = ref.read(salonRepositoryProvider);
-  //
-  //   // 임시 변수들
-  //   List<List<StylePhotoModel>> photoList = [];
-  //   List<String> styleNameList = ['레이어드 컷', '사이드 뱅', '슬릭컷', '히피펌', '리프컷', '원렝스 컷'];
-  //   for (int i = 0; i < 6; i++) {
-  //     List<StylePhotoModel> tmpList = [];
-  //     for (String url in imageUrls) {
-  //       tmpList.add(StylePhotoModel(styleName: styleNameList[i], imgUrl: url));
-  //     }
-  //     photoList.add(tmpList);
-  //   }
-  //
-  //   return StyleSelectState(
-  //     photoList: photoList,
-  //     selectedList: [],
-  //   );
-  // }
 
   void selectStyle(int rowIdx, int colIdx) async {
     if (!state.hasValue) return;
@@ -88,31 +71,173 @@ class StyleSelectViewModelNotifier extends AsyncNotifier<StyleSelectState> {
     //
     // state = state.copyWith(selectedList: selectedList);
   }
-  Future<void> fetchData() async{
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() async {
-      final salonRepository = ref.read(salonRepositoryProvider);
-      final resp = await salonRepository.getMagazineHomeInfo(1);
-      final List<StyleImageRowDto> data = resp.styleImageRows;
 
-      List<List<StylePhotoModel>> photoList = [];
-      for (int i = 0; i < data.length; i++) {
+  Future<StyleSelectState> fetchData() async {
+    final viewRepository = ref.read(viewRepositoryProvider);
+    final Gender gender = ref.read(genderStateProvider);
+    final int index = ref.read(salonIdIndexStateProvider);
+    final List<int> salonIdList = ref.read(salonRecordProvider).requireValue;
+    final StyleImageListDto styleImageListDto = await viewRepository.getMagazineHotView(salonIdList[index], gender.en);
+    final List<StyleImageDto> data = styleImageListDto.styleImageLists;
+    ref.read(assetPhotosProvider.notifier).update((state) => []);
+
+    List<List<StylePhotoModel>> photoList = [];
+    List<String> inspectCategory = [];
+    for (int i = 0; i < data.length; i++) {
+      final style = data[i].hairStyleFilterDto;
+      String styleName = '';
+      String category = '';
+      final fields = {
+        'cut': style.cut,
+        'perm': style.perm,
+        'styling': style.styling,
+        'length': style.length,
+        'bangs': style.bangs,
+        'color': style.color
+      };
+      fields.forEach((key, value) {
+        if (value != null) {
+          styleName = value;
+          category = key;
+        }
+      });
+      if (styleName.isEmpty) continue;
+      if (styleName == '히피펌') {
+        inspectCategory.add(styleName);
+      } else {
+        inspectCategory.add(category);
+      }
+
+      List<StylePhotoModel> tmpList = [];
+      final imgDataList = data[i].hairStyleImageDtoList;
+      for (int k = 0; k < imgDataList.length; k++) {
+        tmpList.add(StylePhotoModel(id: imgDataList[k].id, styleName: styleName, imgUrl: imgDataList[k].url));
+      }
+      if (imgDataList.length < 5) {
+        if (styleName == '히피펌') {
+          for (var e in hippieTmpImageUrls) {
+            tmpList.add(StylePhotoModel(id: 0, styleName: styleName, imgUrl: e));
+          }
+        } else if (category == 'perm') {
+          for (var e in basicPermTmpImageUrls) {
+            tmpList.add(StylePhotoModel(id: 0, styleName: styleName, imgUrl: e));
+          }
+        } else if (category == 'cut') {
+          for (var e in cutTmpImageUrls) {
+            tmpList.add(StylePhotoModel(id: 0, styleName: styleName, imgUrl: e));
+          }
+        } else {
+          for (var e in lengthTmpImageUrls) {
+            tmpList.add(StylePhotoModel(id: 0, styleName: styleName, imgUrl: e));
+          }
+        }
+      }
+      if (category == 'cut') {
+        tmpList.insert(0, StylePhotoModel(id: 0, styleName: styleName, imgUrl: 'asset/images/editor/to_select_cut.webp'));
+      } else if (category == 'perm' && styleName == '히피펌') {
+        tmpList.insert(2, StylePhotoModel(id: 0, styleName: styleName, imgUrl: 'asset/images/editor/to_select_perm.webp'));
+      } else if (category == 'length') {
+        tmpList.insert(1, StylePhotoModel(id: 0, styleName: styleName, imgUrl: 'asset/images/editor/to_select_length.webp'));
+      }
+      photoList.add(tmpList);
+    }
+    if (inspectCategory.length != 4) {
+      if (!inspectCategory.contains('히피펌')) {
         List<StylePhotoModel> tmpList = [];
-        final imgDataList = data[i].imageDataList;
-        for (int k = 0; k < imgDataList.length; k++) {
-          tmpList.add(StylePhotoModel(id: imgDataList[k].id, styleName: data[i].hairStyleCriteria.first.styleName, imgUrl: imgDataList[k].url));
+        for (var e in hippieTmpImageUrls) {
+          tmpList.add(StylePhotoModel(id: 0, styleName: '히피펌', imgUrl: e));
+        }
+        tmpList.insert(2, StylePhotoModel(id: 0, styleName: '히피펌', imgUrl: 'asset/images/editor/to_select_perm.webp'));
+        photoList.add(tmpList);
+      }
+      if (!inspectCategory.contains('cut')) {
+        List<StylePhotoModel> tmpList = [];
+        for (var e in cutTmpImageUrls) {
+          tmpList.add(StylePhotoModel(id: 0, styleName: '레이어드컷', imgUrl: e));
+        }
+        tmpList.insert(0, StylePhotoModel(id: 0, styleName: '레이어드컷', imgUrl: 'asset/images/editor/to_select_cut.webp'));
+        photoList.add(tmpList);
+      }
+      if (!inspectCategory.contains('length')) {
+        List<StylePhotoModel> tmpList = [];
+        for (var e in lengthTmpImageUrls) {
+          tmpList.add(StylePhotoModel(id: 0, styleName: '단발', imgUrl: e));
+        }
+        tmpList.insert(1, StylePhotoModel(id: 0, styleName: '단발', imgUrl: 'asset/images/editor/to_select_length.webp'));
+        photoList.add(tmpList);
+      }
+      if (!inspectCategory.contains('perm')) {
+        List<StylePhotoModel> tmpList = [];
+        for (var e in basicPermTmpImageUrls) {
+          tmpList.add(StylePhotoModel(id: 0, styleName: '물결펌', imgUrl: e));
         }
         photoList.add(tmpList);
       }
+    }
 
-      return StyleSelectState(
-        photoList: photoList,
-        selectedList: [],
-      );
+    photoList.sort((a, b) {
+      if (a.isEmpty || b.isEmpty) return 0; // Handle empty sublists if necessary
+      return _compareStyleNames(a[0].styleName, b[0].styleName);
     });
+
+    return StyleSelectState(
+      photoList: photoList,
+      selectedList: [],
+    );
   }
 
+  int _compareStyleNames(String a, String b) {
+    const order = ['단발', '레이어드컷', '히피펌', '물결펌'];
+    int indexA = order.indexOf(a);
+    int indexB = order.indexOf(b);
+    if (indexA == -1) indexA = order.length; // Not found, send to the end
+    if (indexB == -1) indexB = order.length; // Not found, send to the end
+    return indexA.compareTo(indexB);
+  }
+
+  Future<void> reload() async {
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() async {
+      return await fetchData();
+    });
+  }
 }
+
+// 단발 임시 이미지
+List<String> lengthTmpImageUrls = [
+  'https://mud-kage.kakao.com/dn/laZ3t/btsiSSibi9Z/zFaOR2eBSXXXsKYsKPIMG1/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/bgO4WX/btsiQHnHrfd/k8OSXOkSuUFo2mLQsQG3fk/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/9ZA1f/btsiu1tJ1Jp/9soBkJwVEd8gUSMktrQlz0/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/dxlsNH/btsfaLaMZI3/p9vZIXVgtTs4SmE2Lq2JsK/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/BXWmE/btsey4OZRD2/3DKW2DNljU3z7srn0DE560/img_750.jpg'
+];
+
+// 레이어드 컷 임시 이미지
+List<String> cutTmpImageUrls = [
+  'https://mud-kage.kakao.com/dn/d1dxAZ/btsiOhKAiso/JUuIuIMhgbkR60SfNkBuBK/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/xLu6y/btsi3v81O38/VP6fKVHiTBBKt8MBrNm011/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/sIbfY/btsjcq7gQua/h7eHGhpfIlwUtafIe2Xg81/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/bG6OHE/btsijM48lX8/VnuxvM0ANfZotGKrKM6Rk1/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/Je6j2/btsbChw2Cjd/R9gsA5FBK6GBOrJrfhLQ1k/img_750.jpg'
+];
+
+// 히피펌 임시 이미지
+List<String> hippieTmpImageUrls = [
+  'https://mud-kage.kakao.com/dn/dWxDOs/btsiJylNEng/MHTgPvpA9HTtQ2xd24Eikk/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/4HE9K/btsh4PfKQZU/xri6AmAJ2hkRsAfy1VYeq0/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/cV6wtN/btsirJHywjX/7IW0hw4FFaLK4jTRsDr8i1/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/cRo7s3/btsic6DlaMv/yf4Vcno8N83nxBHy5HK5l0/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/bxbCFG/btr9N0KAsBw/UsvTRewgobku5MtK4FmQx1/img_750.jpg'
+];
+
+// 젤리펌&물결펌 임시 이미지
+List<String> basicPermTmpImageUrls = [
+  'https://mud-kage.kakao.com/dn/dQNCDw/btsa9KZOroS/rTsW4HWP0ra58DkQhTbkXK/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/bTmQ7n/btr8OVW2cfZ/iTKYkr85x2b5Kkx4LHq1KK/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/7z6as/btrOyiyhO8C/bkf3KKV2hSdkbfkgezfEwK/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/bjdxh0/btrEvJdTKqA/Ylt3ZfkhYMHhyHwkTvi4Tk/img_750.jpg',
+  'https://mud-kage.kakao.com/dn/bkOfqU/btrZzoodf2y/p5KhaSFI0CDhcWQqHDZ6OK/img_750.jpg'
+];
 
 List<String> imageUrls = [
   'https://mud-kage.kakao.com/dn/d1dxAZ/btsiOhKAiso/JUuIuIMhgbkR60SfNkBuBK/img_750.jpg',

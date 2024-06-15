@@ -23,7 +23,7 @@ SalonHomeInfoResponseDto _$SalonHomeInfoResponseDtoFromJson(
 mixin _$SalonHomeInfoResponseDto {
   String get backgroudImageUrl => throw _privateConstructorUsedError;
   String get designerPageThumbnailUrl => throw _privateConstructorUsedError;
-  String get englishName => throw _privateConstructorUsedError;
+  String? get englishName => throw _privateConstructorUsedError;
   String get koreanName => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
   String get designerDescription => throw _privateConstructorUsedError;
@@ -43,7 +43,7 @@ abstract class $SalonHomeInfoResponseDtoCopyWith<$Res> {
   $Res call(
       {String backgroudImageUrl,
       String designerPageThumbnailUrl,
-      String englishName,
+      String? englishName,
       String koreanName,
       String description,
       String designerDescription});
@@ -65,7 +65,7 @@ class _$SalonHomeInfoResponseDtoCopyWithImpl<$Res,
   $Res call({
     Object? backgroudImageUrl = null,
     Object? designerPageThumbnailUrl = null,
-    Object? englishName = null,
+    Object? englishName = freezed,
     Object? koreanName = null,
     Object? description = null,
     Object? designerDescription = null,
@@ -79,10 +79,10 @@ class _$SalonHomeInfoResponseDtoCopyWithImpl<$Res,
           ? _value.designerPageThumbnailUrl
           : designerPageThumbnailUrl // ignore: cast_nullable_to_non_nullable
               as String,
-      englishName: null == englishName
+      englishName: freezed == englishName
           ? _value.englishName
           : englishName // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       koreanName: null == koreanName
           ? _value.koreanName
           : koreanName // ignore: cast_nullable_to_non_nullable
@@ -111,7 +111,7 @@ abstract class _$$SalonHomeInfoResponseDtoImplCopyWith<$Res>
   $Res call(
       {String backgroudImageUrl,
       String designerPageThumbnailUrl,
-      String englishName,
+      String? englishName,
       String koreanName,
       String description,
       String designerDescription});
@@ -132,7 +132,7 @@ class __$$SalonHomeInfoResponseDtoImplCopyWithImpl<$Res>
   $Res call({
     Object? backgroudImageUrl = null,
     Object? designerPageThumbnailUrl = null,
-    Object? englishName = null,
+    Object? englishName = freezed,
     Object? koreanName = null,
     Object? description = null,
     Object? designerDescription = null,
@@ -146,10 +146,10 @@ class __$$SalonHomeInfoResponseDtoImplCopyWithImpl<$Res>
           ? _value.designerPageThumbnailUrl
           : designerPageThumbnailUrl // ignore: cast_nullable_to_non_nullable
               as String,
-      englishName: null == englishName
+      englishName: freezed == englishName
           ? _value.englishName
           : englishName // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       koreanName: null == koreanName
           ? _value.koreanName
           : koreanName // ignore: cast_nullable_to_non_nullable
@@ -185,7 +185,7 @@ class _$SalonHomeInfoResponseDtoImpl implements _SalonHomeInfoResponseDto {
   @override
   final String designerPageThumbnailUrl;
   @override
-  final String englishName;
+  final String? englishName;
   @override
   final String koreanName;
   @override
@@ -248,7 +248,7 @@ abstract class _SalonHomeInfoResponseDto implements SalonHomeInfoResponseDto {
   factory _SalonHomeInfoResponseDto(
           {required final String backgroudImageUrl,
           required final String designerPageThumbnailUrl,
-          required final String englishName,
+          required final String? englishName,
           required final String koreanName,
           required final String description,
           required final String designerDescription}) =
@@ -262,7 +262,7 @@ abstract class _SalonHomeInfoResponseDto implements SalonHomeInfoResponseDto {
   @override
   String get designerPageThumbnailUrl;
   @override
-  String get englishName;
+  String? get englishName;
   @override
   String get koreanName;
   @override

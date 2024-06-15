@@ -1,33 +1,50 @@
 import 'package:flutter/material.dart';
+import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/typo/font_info.dart';
 
 class HbTypos {
   /// Home text styles
   static TextStyle homeOneLineTitle = TextStyle(
-    fontFamily: FontInfo.libreCaslon.fontFamily,
-    fontWeight: FontWeight.w400,
-    fontSize: 120.0,
+    fontFamily: FontInfo.pretend.fontFamily,
+    // fontFamily: FontInfo.libreCaslon.fontFamily,
+    fontWeight: FontWeight.w700,
+    // fontSize: 120.0,
+    fontSize: 80.0,
+    color: HbColor.midGrey,
   );
   static TextStyle homeTwoLineTitle = TextStyle(
-    fontFamily: FontInfo.libreCaslon.fontFamily,
-    fontWeight: FontWeight.w400,
+    fontFamily: FontInfo.pretend.fontFamily,
+    // fontFamily: FontInfo.libreCaslon.fontFamily,
+    fontWeight: FontWeight.w700,
     height: 0,
     fontSize: 80.0,
+    color: HbColor.midGrey,
   );
   static TextStyle homeSubTitle = TextStyle(
     fontFamily: FontInfo.maruburi.fontFamily,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w700,
     fontSize: 20.0,
+    color: HbColor.lightGrey,
   );
   static TextStyle homeButtonTitle = TextStyle(
     fontFamily: FontInfo.pretend.fontFamily,
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.w600,
     fontSize: 40.0,
   );
   static TextStyle homeButtonSubTitle = TextStyle(
     fontFamily: FontInfo.pretend.fontFamily,
     fontWeight: FontWeight.w300,
     fontSize: 20.0,
+  );
+  static TextStyle homeSmallBtnTitle = TextStyle(
+    fontFamily: FontInfo.pretend.fontFamily,
+    fontWeight: FontWeight.w700,
+    fontSize: 25.0,
+  );
+  static TextStyle homeSmallBtnSubTitle = TextStyle(
+    fontFamily: FontInfo.pretend.fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 15.0,
   );
   static TextStyle switchText = TextStyle(
     fontFamily: FontInfo.pretend.fontFamily,

@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'image_data_dto.dart';
+part of 'hair_style_image_dto.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -14,34 +14,34 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
-ImageDataDto _$ImageDataDtoFromJson(Map<String, dynamic> json) {
-  return _ImageDataDto.fromJson(json);
+HairStyleImageDto _$HairStyleImageDtoFromJson(Map<String, dynamic> json) {
+  return _HairStyleImageDto.fromJson(json);
 }
 
 /// @nodoc
-mixin _$ImageDataDto {
+mixin _$HairStyleImageDto {
   int get id => throw _privateConstructorUsedError;
   String get url => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
-  $ImageDataDtoCopyWith<ImageDataDto> get copyWith =>
+  $HairStyleImageDtoCopyWith<HairStyleImageDto> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $ImageDataDtoCopyWith<$Res> {
-  factory $ImageDataDtoCopyWith(
-          ImageDataDto value, $Res Function(ImageDataDto) then) =
-      _$ImageDataDtoCopyWithImpl<$Res, ImageDataDto>;
+abstract class $HairStyleImageDtoCopyWith<$Res> {
+  factory $HairStyleImageDtoCopyWith(
+          HairStyleImageDto value, $Res Function(HairStyleImageDto) then) =
+      _$HairStyleImageDtoCopyWithImpl<$Res, HairStyleImageDto>;
   @useResult
   $Res call({int id, String url});
 }
 
 /// @nodoc
-class _$ImageDataDtoCopyWithImpl<$Res, $Val extends ImageDataDto>
-    implements $ImageDataDtoCopyWith<$Res> {
-  _$ImageDataDtoCopyWithImpl(this._value, this._then);
+class _$HairStyleImageDtoCopyWithImpl<$Res, $Val extends HairStyleImageDto>
+    implements $HairStyleImageDtoCopyWith<$Res> {
+  _$HairStyleImageDtoCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -68,22 +68,22 @@ class _$ImageDataDtoCopyWithImpl<$Res, $Val extends ImageDataDto>
 }
 
 /// @nodoc
-abstract class _$$ImageDataDtoImplCopyWith<$Res>
-    implements $ImageDataDtoCopyWith<$Res> {
-  factory _$$ImageDataDtoImplCopyWith(
-          _$ImageDataDtoImpl value, $Res Function(_$ImageDataDtoImpl) then) =
-      __$$ImageDataDtoImplCopyWithImpl<$Res>;
+abstract class _$$HairStyleImageDtoImplCopyWith<$Res>
+    implements $HairStyleImageDtoCopyWith<$Res> {
+  factory _$$HairStyleImageDtoImplCopyWith(_$HairStyleImageDtoImpl value,
+          $Res Function(_$HairStyleImageDtoImpl) then) =
+      __$$HairStyleImageDtoImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int id, String url});
 }
 
 /// @nodoc
-class __$$ImageDataDtoImplCopyWithImpl<$Res>
-    extends _$ImageDataDtoCopyWithImpl<$Res, _$ImageDataDtoImpl>
-    implements _$$ImageDataDtoImplCopyWith<$Res> {
-  __$$ImageDataDtoImplCopyWithImpl(
-      _$ImageDataDtoImpl _value, $Res Function(_$ImageDataDtoImpl) _then)
+class __$$HairStyleImageDtoImplCopyWithImpl<$Res>
+    extends _$HairStyleImageDtoCopyWithImpl<$Res, _$HairStyleImageDtoImpl>
+    implements _$$HairStyleImageDtoImplCopyWith<$Res> {
+  __$$HairStyleImageDtoImplCopyWithImpl(_$HairStyleImageDtoImpl _value,
+      $Res Function(_$HairStyleImageDtoImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -92,7 +92,7 @@ class __$$ImageDataDtoImplCopyWithImpl<$Res>
     Object? id = null,
     Object? url = null,
   }) {
-    return _then(_$ImageDataDtoImpl(
+    return _then(_$HairStyleImageDtoImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -107,11 +107,11 @@ class __$$ImageDataDtoImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$ImageDataDtoImpl implements _ImageDataDto {
-  _$ImageDataDtoImpl({required this.id, required this.url});
+class _$HairStyleImageDtoImpl implements _HairStyleImageDto {
+  _$HairStyleImageDtoImpl({required this.id, required this.url});
 
-  factory _$ImageDataDtoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ImageDataDtoImplFromJson(json);
+  factory _$HairStyleImageDtoImpl.fromJson(Map<String, dynamic> json) =>
+      _$$HairStyleImageDtoImplFromJson(json);
 
   @override
   final int id;
@@ -120,14 +120,14 @@ class _$ImageDataDtoImpl implements _ImageDataDto {
 
   @override
   String toString() {
-    return 'ImageDataDto(id: $id, url: $url)';
+    return 'HairStyleImageDto(id: $id, url: $url)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ImageDataDtoImpl &&
+            other is _$HairStyleImageDtoImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.url, url) || other.url == url));
   }
@@ -139,23 +139,25 @@ class _$ImageDataDtoImpl implements _ImageDataDto {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$ImageDataDtoImplCopyWith<_$ImageDataDtoImpl> get copyWith =>
-      __$$ImageDataDtoImplCopyWithImpl<_$ImageDataDtoImpl>(this, _$identity);
+  _$$HairStyleImageDtoImplCopyWith<_$HairStyleImageDtoImpl> get copyWith =>
+      __$$HairStyleImageDtoImplCopyWithImpl<_$HairStyleImageDtoImpl>(
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ImageDataDtoImplToJson(
+    return _$$HairStyleImageDtoImplToJson(
       this,
     );
   }
 }
 
-abstract class _ImageDataDto implements ImageDataDto {
-  factory _ImageDataDto({required final int id, required final String url}) =
-      _$ImageDataDtoImpl;
+abstract class _HairStyleImageDto implements HairStyleImageDto {
+  factory _HairStyleImageDto(
+      {required final int id,
+      required final String url}) = _$HairStyleImageDtoImpl;
 
-  factory _ImageDataDto.fromJson(Map<String, dynamic> json) =
-      _$ImageDataDtoImpl.fromJson;
+  factory _HairStyleImageDto.fromJson(Map<String, dynamic> json) =
+      _$HairStyleImageDtoImpl.fromJson;
 
   @override
   int get id;
@@ -163,6 +165,6 @@ abstract class _ImageDataDto implements ImageDataDto {
   String get url;
   @override
   @JsonKey(ignore: true)
-  _$$ImageDataDtoImplCopyWith<_$ImageDataDtoImpl> get copyWith =>
+  _$$HairStyleImageDtoImplCopyWith<_$HairStyleImageDtoImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
