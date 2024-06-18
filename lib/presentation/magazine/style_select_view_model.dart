@@ -62,6 +62,29 @@ class StyleSelectViewModelNotifier extends AsyncNotifier<StyleSelectState> {
 
     List<List<StylePhotoModel>> photoList = [];
 
+    for (var d in data) {
+      final styleFilter = d.hairStyleFilterDto;
+      String styleName = '';
+      final Map<String, dynamic> fields = {
+        'cut': styleFilter.cut,
+        'perm': styleFilter.perm,
+        'styling': styleFilter.styling,
+        'length': styleFilter.length,
+        'bangs': styleFilter.bangs,
+        'color': styleFilter.color,
+      };
+      fields.forEach((key, value) {
+        if (value != null) {
+          styleName = value;
+        }
+      });
+
+      List<StylePhotoModel> tmpList = [];
+      for (var hairStyleImage in d.hairStyleImageDtoList) {
+        tmpList.add(StylePhotoModel(id: hairStyleImage.id, styleName: styleName, imgUrl: hairStyleImage.url));
+      }
+      photoList.add(tmpList);
+    }
 
     return StyleSelectState(
       photoList: photoList,

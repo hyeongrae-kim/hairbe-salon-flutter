@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/domain/model/style_photo_model.dart';
+import 'package:hbsalon/presentation/common/camera_screen.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/magazine/style_select_state.dart';
 import 'package:hbsalon/presentation/magazine/style_select_view_model.dart';
@@ -159,19 +160,12 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
                                     onTap: () => ref.read(styleSelectViewModelProvider.notifier).selectStyle(
                                         state.requireValue.selectedList[index].x.toInt(), state.requireValue.selectedList[index].y.toInt()),
                                     child: Stack(children: [
-                                      /// record 전용
-                                      Image.asset(
-                                        selectedPhotoList[index].imgUrl,
+                                      CachedNetworkImage(
+                                        imageUrl: selectedPhotoList[index].imgUrl,
                                         width: thumbnailSize,
                                         height: thumbnailSize,
                                         fit: BoxFit.cover,
                                       ),
-                                      // Image.network(
-                                      //   selectedPhotoList[index].imgUrl,
-                                      //   width: thumbnailSize,
-                                      //   height: thumbnailSize,
-                                      //   fit: BoxFit.cover,
-                                      // ),
                                       Positioned(
                                           top: 0,
                                           right: 0,
@@ -194,7 +188,7 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
                           Padding(
                             padding: const EdgeInsets.only(top: 15.0),
                             child: GestureDetector(
-                              // onTap: () => context.push(''),
+                              onTap: () => context.push(CameraScreen.routeName),
                               child: Container(
                                 padding: const EdgeInsets.symmetric(vertical: 13.0),
                                 width: double.infinity,
@@ -354,7 +348,10 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
                           borderRadius: HbRounds.borderRadiusM,
                           child: photos[index].imgUrl.contains('asset/images/editor')
                               ? Image.asset(photos[index].imgUrl, fit: BoxFit.cover)
-                              : CachedNetworkImage(imageUrl: photos[index].imgUrl, fit: BoxFit.cover,),
+                              : CachedNetworkImage(
+                                  imageUrl: photos[index].imgUrl,
+                                  fit: BoxFit.cover,
+                                ),
                         ),
                       ),
                       if (selectedList.contains(Point(row, index)))
@@ -448,9 +445,9 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
             ),
           );
         }).then((value) {
-          setState(() {
-            tapButton = false;
-          });
+      setState(() {
+        tapButton = false;
+      });
     });
   }
 }
