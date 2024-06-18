@@ -5,7 +5,7 @@ import 'package:hbsalon/presentation/hair_editor/editor_camera_dialog_screen.dar
 import 'package:hbsalon/presentation/hair_editor/editor_model_select_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/editor_result_screen.dart';
 import 'package:hbsalon/presentation/hair_editor/editor_screen.dart';
-import 'package:hbsalon/presentation/hair_editor/style_select_screen.dart';
+import 'package:hbsalon/presentation/magazine/style_select_screen.dart';
 import 'package:hbsalon/presentation/home/home_screen.dart';
 
 import '../../initialize/app_startup_provider.dart';

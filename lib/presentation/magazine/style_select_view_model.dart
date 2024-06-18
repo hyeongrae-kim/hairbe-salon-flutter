@@ -6,8 +6,7 @@ import 'package:hbsalon/data/dto/view/style_image_dto.dart';
 import 'package:hbsalon/data/dto/view/style_image_list_dto.dart';
 import 'package:hbsalon/data/repository/view_repository_impl.dart';
 import 'package:hbsalon/domain/model/style_photo_model.dart';
-import 'package:hbsalon/presentation/hair_editor/style_select_screen.dart';
-import 'package:hbsalon/presentation/hair_editor/style_select_state.dart';
+import 'package:hbsalon/presentation/magazine/style_select_state.dart';
 import 'package:hbsalon/presentation/home/gender.dart';
 import 'package:hbsalon/presentation/home/home_view_model.dart';
 
@@ -17,21 +16,6 @@ class StyleSelectViewModelNotifier extends AsyncNotifier<StyleSelectState> {
   @override
   FutureOr<StyleSelectState> build() async {
     return await fetchData();
-    // 임시 변수들
-    // List<List<StylePhotoModel>> photoList = [];
-    // List<String> styleNameList = ['레이어드 컷', '사이드 뱅', '슬릭컷', '히피펌', '리프컷', '원렝스 컷'];
-    // for (int i = 0; i < 6; i++) {
-    //   List<StylePhotoModel> tmpList = [];
-    //   for (String url in imageUrls) {
-    //     tmpList.add(StylePhotoModel(styleName: styleNameList[i], imgUrl: url, id: i));
-    //   }
-    //   photoList.add(tmpList);
-    // }
-    //
-    // return StyleSelectState(
-    //   photoList: photoList,
-    //   selectedList: [],
-    // );
   }
 
   void selectStyle(int rowIdx, int colIdx) async {
@@ -73,27 +57,31 @@ class StyleSelectViewModelNotifier extends AsyncNotifier<StyleSelectState> {
   Future<StyleSelectState> fetchData() async {
     final viewRepository = ref.read(viewRepositoryProvider);
     final Gender gender = ref.read(genderStateProvider);
-    final StyleImageListDto styleImageListDto = await viewRepository.getMagazineHotView(0, gender.en);
+    final StyleImageListDto styleImageListDto = await viewRepository.getMagazineHotView(1, gender.en);
     final List<StyleImageDto> data = styleImageListDto.styleImageLists;
-    ref.read(assetPhotosProvider.notifier).update((state) => []);
 
     List<List<StylePhotoModel>> photoList = [];
-    List<String> inspectCategory = [];
 
 
     return StyleSelectState(
       photoList: photoList,
       selectedList: [],
     );
-  }
-
-  int _compareStyleNames(String a, String b) {
-    const order = ['단발', '레이어드컷', '히피펌', '물결펌'];
-    int indexA = order.indexOf(a);
-    int indexB = order.indexOf(b);
-    if (indexA == -1) indexA = order.length; // Not found, send to the end
-    if (indexB == -1) indexB = order.length; // Not found, send to the end
-    return indexA.compareTo(indexB);
+    // 임시 변수들
+    // List<List<StylePhotoModel>> photoList = [];
+    // List<String> styleNameList = ['레이어드 컷', '사이드 뱅', '슬릭컷', '히피펌', '리프컷', '원렝스 컷'];
+    // for (int i = 0; i < 6; i++) {
+    //   List<StylePhotoModel> tmpList = [];
+    //   for (String url in imageUrls) {
+    //     tmpList.add(StylePhotoModel(styleName: styleNameList[i], imgUrl: url, id: i));
+    //   }
+    //   photoList.add(tmpList);
+    // }
+    //
+    // return StyleSelectState(
+    //   photoList: photoList,
+    //   selectedList: [],
+    // );
   }
 
   Future<void> reload() async {
