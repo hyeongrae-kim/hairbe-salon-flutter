@@ -8,15 +8,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/domain/model/style_photo_model.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
-import 'package:hbsalon/presentation/hair_editor/style_select_state.dart';
-import 'package:hbsalon/presentation/hair_editor/style_select_view_model.dart';
+import 'package:hbsalon/presentation/magazine/style_select_state.dart';
+import 'package:hbsalon/presentation/magazine/style_select_view_model.dart';
 import 'package:hbsalon/presentation/home/home_view_model.dart';
 import 'package:hbsalon/presentation/ui/calculate_widget_size_util.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
 import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
-
-final assetPhotosProvider = StateProvider<List<Point>>((ref) => []);
 
 class StyleSelectScreen extends ConsumerStatefulWidget {
   static String get routeName => '/style_select_screen';
@@ -346,17 +344,6 @@ class _StyleSelectScreenState extends ConsumerState<StyleSelectScreen> {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) {
-                if(photos[index].imgUrl.contains('asset/images/editor')){
-                  final li = ref.read(assetPhotosProvider);
-                  if(!li.contains(Point(row, index))){
-                    if(photos[index].styleName == '레이어드컷'){
-                      li.insert(0, Point(row, index));
-                    } else{
-                      li.add(Point(row, index));
-                    }
-                    ref.read(assetPhotosProvider.notifier).update((state) => li);
-                  }
-                }
                 return GestureDetector(
                     onTap: () => ref.read(styleSelectViewModelProvider.notifier).selectStyle(row, index),
                     child: Stack(children: [
