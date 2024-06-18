@@ -20,7 +20,11 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 
   // Counting pointers (number of user fingers on screen)
   int _pointers = 0;
-  int _currentCameraIndex = 2;
+  CameraDescription? _currentCameraDescription;
+
+  bool _showFlashMenu = false;
+  String? _cameraErrorMessage;
+  bool _loading = false;
 
   @override
   void initState() {
@@ -92,12 +96,22 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       _cameras = value;
       if(_cameras.isEmpty){
         /// Todo: log Error and show Error dialog
+        _cameraErrorMessage = '사용 가능한 카메라가 없습니다.';
+        Future.microtask(() => setState(() {}));
+        return;
       } else if(_cameras.length==1){
-        _currentCameraIndex = 0;
+        _currentCameraDescription = _cameras[0];
+      } else{
+        for (final cd in _cameras) {
+          if (cd.lensDirection == CameraLensDirection.front) _currentCameraDescription = cd;
+        }
+        _currentCameraDescription ??= _cameras[0];
       }
-      _initializeCameraController(_cameras[_currentCameraIndex]);
+      _initializeCameraController(_currentCameraDescription!);
     }).catchError((Object e){
       /// Todo: log Error and show Error dialog
+      _cameraErrorMessage = '카메라 초기화 중 에러가 발생했습니다.';
+      Future.microtask(() => setState(() {}));
     });
   }
 
@@ -137,7 +151,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   Future<void> _initializeCameraController(CameraDescription cameraDescription) async {
     final CameraController cameraController = CameraController(
       cameraDescription,
-      ResolutionPreset.high,
+      ResolutionPreset.max,
       enableAudio: false,
       imageFormatGroup: ImageFormatGroup.jpeg,
     );
@@ -146,11 +160,11 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 
     // If the controller is updated then update the UI.
     cameraController.addListener(() {
-      if (mounted) {
-        setState(() {});
-      }
+      if (mounted) setState(() {});
       if (cameraController.value.hasError) {
         showInSnackBar('Camera error ${cameraController.value.errorDescription}');
+        _cameraErrorMessage = cameraController.value.errorDescription;
+        Future.microtask(() => setState(() {}));
       }
     });
 
@@ -164,12 +178,18 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       switch (e.code) {
         case 'CameraAccessDenied':
           showInSnackBar('You have denied camera access.');
+          _cameraErrorMessage = '카메라 접근 권한이 거부되었습니다.';
+          Future.microtask(() => setState(() {}));
         case 'CameraAccessDeniedWithoutPrompt':
           // iOS only
           showInSnackBar('Please go to Settings app to enable camera access.');
+          _cameraErrorMessage = '카메라 접근 권한이 거부되었습니다.';
+          Future.microtask(() => setState(() {}));
         case 'CameraAccessRestricted':
           // iOS only
           showInSnackBar('Camera access is restricted.');
+          _cameraErrorMessage = '카메라 접근이 제한되었습니다.';
+          Future.microtask(() => setState(() {}));
         case 'AudioAccessDenied':
           showInSnackBar('You have denied audio access.');
         case 'AudioAccessDeniedWithoutPrompt':
@@ -180,13 +200,13 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           showInSnackBar('Audio access is restricted.');
         default:
           _showCameraException(e);
+          _cameraErrorMessage = '카메라 초기화 중 에러가 발생하였습니다.';
+          Future.microtask(() => setState(() {}));
           break;
       }
     }
 
-    if (mounted) {
-      setState(() {});
-    }
+    if (mounted) setState(() {});
   }
 
   void _showCameraException(CameraException e) {
