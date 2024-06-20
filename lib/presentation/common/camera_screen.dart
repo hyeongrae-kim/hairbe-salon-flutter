@@ -67,48 +67,123 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     final CameraController? cameraController = controller;
 
     if (cameraController == null || !cameraController.value.isInitialized) {
-      return Container(
-        color: Colors.black,
-        width: double.infinity,
-        height: double.infinity,
-      );
+      return Container(color: Colors.black, width: double.infinity, height: double.infinity);
     } else {
-      return Listener(
-        onPointerDown: (_) => _pointers++,
-        onPointerUp: (_) => _pointers--,
-        child: CameraPreview(
-          controller!,
-          child: LayoutBuilder(builder: (BuildContext context, BoxConstraints constraints) {
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onScaleStart: _handleScaleStart,
-              onScaleUpdate: _handleScaleUpdate,
-              onTapDown: (TapDownDetails details) => onViewFinderTap(details, constraints),
-            );
-          }),
+      return Scaffold(
+        backgroundColor: Colors.black,
+        body: Stack(
+          children: [
+            Positioned.fill(
+                child: Listener(
+                    onPointerDown: (_) => _pointers++,
+                    onPointerUp: (_) => _pointers--,
+                    child: CameraPreview(controller!, child: LayoutBuilder(builder: (BuildContext context, BoxConstraints constraints) {
+                      return GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onScaleStart: _handleScaleStart,
+                        onScaleUpdate: _handleScaleUpdate,
+                      );
+                    })))),
+            Positioned(right: 20, bottom: 0, top: 0, child: _controlBar()),
+          ],
         ),
       );
     }
   }
 
+  Widget _controlBar() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              GestureDetector(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.5),
+                    shape: BoxShape.circle,
+                  ),
+                  width: 45.0,
+                  height: 45.0,
+                  child: const Icon(Icons.flash_on_rounded, color: Colors.white, size: 25.0),
+                ),
+              ),
+              const SizedBox(height: 10.0),
+              GestureDetector(
+                onTap: _rotateCamera,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.5),
+                    shape: BoxShape.circle,
+                  ),
+                  width: 45.0,
+                  height: 45.0,
+                  child: const Icon(Icons.flip_camera_android_rounded, color: Colors.white, size: 25.0),
+                ),
+              ),
+              const SizedBox(height: 30.0),
+            ],
+          ),
+        ),
+        Stack(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.transparent,
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white, width: 5.0),
+              ),
+              width: 80.0,
+              height: 80.0,
+            ),
+            Positioned.fill(
+              child: Center(
+                child: Container(
+                  decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                  width: 65.0,
+                  height: 65.0,
+                ),
+              ),
+            ),
+          ],
+        ),
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Text('취소' , style: TextStyle(
+                color: Colors.black,
+                fontSize: 20.0,
+                fontWeight: FontWeight.w500,
+              ),),
+              const SizedBox(height: 30.0),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Future<void> getAvailableCameras() async {
     await availableCameras().then((value) {
       _cameras = value;
-      if(_cameras.isEmpty){
+      if (_cameras.isEmpty) {
         /// Todo: log Error and show Error dialog
         _cameraErrorMessage = '사용 가능한 카메라가 없습니다.';
         Future.microtask(() => setState(() {}));
         return;
-      } else if(_cameras.length==1){
+      } else if (_cameras.length == 1) {
         _currentCameraDescription = _cameras[0];
-      } else{
+      } else {
         for (final cd in _cameras) {
           if (cd.lensDirection == CameraLensDirection.front) _currentCameraDescription = cd;
         }
         _currentCameraDescription ??= _cameras[0];
       }
       _initializeCameraController(_currentCameraDescription!);
-    }).catchError((Object e){
+    }).catchError((Object e) {
       /// Todo: log Error and show Error dialog
       _cameraErrorMessage = '카메라 초기화 중 에러가 발생했습니다.';
       Future.microtask(() => setState(() {}));
@@ -131,21 +206,6 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 
   void showInSnackBar(String message) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  void onViewFinderTap(TapDownDetails details, BoxConstraints constraints) {
-    if (controller == null) {
-      return;
-    }
-
-    final CameraController cameraController = controller!;
-
-    final Offset offset = Offset(
-      details.localPosition.dx / constraints.maxWidth,
-      details.localPosition.dy / constraints.maxHeight,
-    );
-    cameraController.setExposurePoint(offset);
-    cameraController.setFocusPoint(offset);
   }
 
   Future<void> _initializeCameraController(CameraDescription cameraDescription) async {
@@ -207,6 +267,24 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     }
 
     if (mounted) setState(() {});
+  }
+
+  Future<void> _rotateCamera() async {
+    if (_cameras.length == 1) return;
+    CameraDescription? temp;
+    if (_currentCameraDescription!.lensDirection == CameraLensDirection.front) {
+      for (final cd in _cameras) {
+        if (cd.lensDirection == CameraLensDirection.back) temp = cd;
+      }
+      if (temp == null) return;
+    } else {
+      for (final cd in _cameras) {
+        if (cd.lensDirection == CameraLensDirection.front) temp = cd;
+      }
+      if (temp == null) return;
+    }
+    _currentCameraDescription = temp;
+    await _initializeCameraController(_currentCameraDescription!);
   }
 
   void _showCameraException(CameraException e) {
