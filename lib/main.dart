@@ -10,7 +10,9 @@ import 'core/buildconfig/build_config.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: [SystemUiOverlay.bottom]);
+
+  /// full screen UI
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
   FirebaseOptions currentPlatform = await BuildConfig.initializeFirebaseOption();
   await Firebase.initializeApp(options: currentPlatform);

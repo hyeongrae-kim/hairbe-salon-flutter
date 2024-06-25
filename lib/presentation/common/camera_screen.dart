@@ -1,5 +1,12 @@
+import 'dart:io';
+
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hbsalon/presentation/onboarding/loading_screen.dart';
+import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
+import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
+import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
 
 class CameraScreen extends StatefulWidget {
   static String get routeName => '/camera';
@@ -18,13 +25,13 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   double _currentScale = 1.0;
   double _baseScale = 1.0;
 
+  XFile? _imageFile;
+
   // Counting pointers (number of user fingers on screen)
   int _pointers = 0;
   CameraDescription? _currentCameraDescription;
 
-  bool _showFlashMenu = false;
   String? _cameraErrorMessage;
-  bool _loading = false;
 
   @override
   void initState() {
@@ -36,6 +43,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    if (controller != null) controller!.dispose();
     super.dispose();
   }
 
@@ -60,7 +68,53 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 
   @override
   Widget build(BuildContext context) {
-    return _cameraPreviewWidget();
+    final screenH = MediaQuery.sizeOf(context).height;
+    if (_cameraErrorMessage == null) {
+      return _cameraPreviewWidget();
+    } else {
+      return Scaffold(
+        backgroundColor: Colors.black,
+        body: Center(
+          child: Container(
+            width: screenH / 2,
+            height: (screenH / 2) * 3 / 4,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: HbRounds.borderRadiusXl,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(),
+                  Text(
+                    _cameraErrorMessage!,
+                    style: const TextStyle(
+                      fontSize: 17.0,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  HbResponsiveButton(
+                    onTap: () => context.pop(),
+                    color: Colors.black,
+                    borderRadius: HbRounds.borderRadiusL,
+                    btnText: '이전으로',
+                    btnTextStyle: const TextStyle(
+                      fontSize: 17.0,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    btnSize: 15.0,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
   }
 
   Widget _cameraPreviewWidget() {
@@ -73,25 +127,80 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         backgroundColor: Colors.black,
         body: Stack(
           children: [
-            Positioned.fill(
-                child: Listener(
-                    onPointerDown: (_) => _pointers++,
-                    onPointerUp: (_) => _pointers--,
-                    child: CameraPreview(controller!, child: LayoutBuilder(builder: (BuildContext context, BoxConstraints constraints) {
-                      return GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onScaleStart: _handleScaleStart,
-                        onScaleUpdate: _handleScaleUpdate,
-                      );
-                    })))),
-            Positioned(right: 20, bottom: 0, top: 0, child: _controlBar()),
+            if (_imageFile == null)
+              Listener(
+                  onPointerDown: (_) => _pointers++,
+                  onPointerUp: (_) => _pointers--,
+                  child: Center(
+                    child: CameraPreview(controller!, child: LayoutBuilder(
+                      builder: (BuildContext context, BoxConstraints constraints) {
+                        return GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onScaleStart: _handleScaleStart,
+                          onScaleUpdate: _handleScaleUpdate,
+                        );
+                      },
+                    )),
+                  )),
+            if (_imageFile == null) Positioned(right: 20, bottom: 0, top: 0, child: _controlBar()),
+            if (_imageFile != null) Center(child: _resultImage()),
+            if (_imageFile != null) Positioned(bottom: 0, left: 0, right: 0, child: _resultImageControlBar()),
           ],
         ),
       );
     }
   }
 
+  Widget _resultImage() {
+    if (controller!.description.lensDirection == CameraLensDirection.front) {
+      return Transform(
+        alignment: Alignment.center,
+        transform: Matrix4.rotationY(3.14),
+        child: Image.file(
+          File(_imageFile!.path),
+          fit: BoxFit.cover,
+        ),
+      );
+    } else {
+      return Image.file(
+        File(_imageFile!.path),
+        fit: BoxFit.cover,
+      );
+    }
+  }
+
+  Widget _resultImageControlBar() {
+    return Container(
+      color: Colors.black.withOpacity(0.5),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            GestureDetector(
+              onTap: () {
+                _imageFile = null;
+                setState(() {});
+              },
+              child: Text('다시찍기', style: HbTypos.cameraTextBtn),
+            ),
+            GestureDetector(
+              onTap: () {
+                // 사진 생성 요청 및 대기화면으로 이동
+                context.pop();
+                context.push(LoadingScreen.routeName);
+              },
+              child: Text('확인', style: HbTypos.cameraTextBtn),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _controlBar() {
+    FlashMode? flashMode = controller?.value.flashMode;
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -100,64 +209,79 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               GestureDetector(
+                onTap: () async {
+                  if (controller == null) return;
+                  if(flashMode == FlashMode.always){
+                    await controller!.setFlashMode(FlashMode.off);
+                  } else if(flashMode == FlashMode.off){
+                    await controller!.setFlashMode(FlashMode.auto);
+                  } else if(flashMode == FlashMode.auto){
+                    await controller!.setFlashMode(FlashMode.always);
+                  }
+                  setState(() {});
+                },
                 child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.5),
-                    shape: BoxShape.circle,
-                  ),
+                  decoration: BoxDecoration(color: Colors.white.withOpacity(0.3), shape: BoxShape.circle),
                   width: 45.0,
                   height: 45.0,
-                  child: const Icon(Icons.flash_on_rounded, color: Colors.white, size: 25.0),
+                  child: Icon(
+                    flashMode == FlashMode.auto
+                        ? Icons.flash_auto_rounded
+                        : flashMode == FlashMode.off
+                            ? Icons.flash_off_rounded
+                            : Icons.flash_on_rounded,
+                    color: Colors.white,
+                    size: 22.0,
+                  ),
                 ),
               ),
-              const SizedBox(height: 10.0),
+              const SizedBox(height: 15.0),
               GestureDetector(
                 onTap: _rotateCamera,
                 child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.5),
-                    shape: BoxShape.circle,
-                  ),
+                  decoration: BoxDecoration(color: Colors.white.withOpacity(0.3), shape: BoxShape.circle),
                   width: 45.0,
                   height: 45.0,
-                  child: const Icon(Icons.flip_camera_android_rounded, color: Colors.white, size: 25.0),
+                  child: const Icon(Icons.flip_camera_android_rounded, color: Colors.white, size: 22.0),
                 ),
               ),
               const SizedBox(height: 30.0),
             ],
           ),
         ),
-        Stack(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.transparent,
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 5.0),
+        GestureDetector(
+          onTap: _takePhoto,
+          child: Stack(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.transparent,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white, width: 5.0),
+                ),
+                width: 70.0,
+                height: 70.0,
               ),
-              width: 80.0,
-              height: 80.0,
-            ),
-            Positioned.fill(
-              child: Center(
-                child: Container(
-                  decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                  width: 65.0,
-                  height: 65.0,
+              Positioned.fill(
+                child: Center(
+                  child: Container(
+                    decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                    width: 55.0,
+                    height: 55.0,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         Expanded(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Text('취소' , style: TextStyle(
-                color: Colors.black,
-                fontSize: 20.0,
-                fontWeight: FontWeight.w500,
-              ),),
+              GestureDetector(
+                onTap: () => context.pop(),
+                child: Text('취소', style: HbTypos.cameraTextBtn),
+              ),
               const SizedBox(height: 30.0),
             ],
           ),
@@ -222,7 +346,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     cameraController.addListener(() {
       if (mounted) setState(() {});
       if (cameraController.value.hasError) {
-        showInSnackBar('Camera error ${cameraController.value.errorDescription}');
+        showInSnackBar('Camera error: ${cameraController.value.errorDescription}');
         _cameraErrorMessage = cameraController.value.errorDescription;
         Future.microtask(() => setState(() {}));
       }
@@ -237,35 +361,43 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     } on CameraException catch (e) {
       switch (e.code) {
         case 'CameraAccessDenied':
-          showInSnackBar('You have denied camera access.');
-          _cameraErrorMessage = '카메라 접근 권한이 거부되었습니다.';
+          _cameraErrorMessage = '카메라 접근 권한이\n거부되었습니다.';
           Future.microtask(() => setState(() {}));
         case 'CameraAccessDeniedWithoutPrompt':
           // iOS only
-          showInSnackBar('Please go to Settings app to enable camera access.');
-          _cameraErrorMessage = '카메라 접근 권한이 거부되었습니다.';
+          _cameraErrorMessage = '카메라 접근 권한이\n거부되었습니다.';
           Future.microtask(() => setState(() {}));
         case 'CameraAccessRestricted':
           // iOS only
-          showInSnackBar('Camera access is restricted.');
           _cameraErrorMessage = '카메라 접근이 제한되었습니다.';
           Future.microtask(() => setState(() {}));
-        case 'AudioAccessDenied':
-          showInSnackBar('You have denied audio access.');
-        case 'AudioAccessDeniedWithoutPrompt':
-          // iOS only
-          showInSnackBar('Please go to Settings app to enable audio access.');
-        case 'AudioAccessRestricted':
-          // iOS only
-          showInSnackBar('Audio access is restricted.');
         default:
-          _showCameraException(e);
-          _cameraErrorMessage = '카메라 초기화 중 에러가 발생하였습니다.';
+          _cameraErrorMessage = '카메라 초기화 중\n에러가 발생하였습니다.';
           Future.microtask(() => setState(() {}));
           break;
       }
     }
 
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _takePhoto() async {
+    if (controller == null || controller!.value.isTakingPicture) return;
+    _imageFile = await controller!.takePicture();
+
+    // Uint8List bytes = File(_imageFile!.path).readAsBytesSync();
+    // img.Image? image = img.decodeImage(bytes);
+
+    // if (image == null) {
+    //   _cameraErrorMessage = '촬영한 이미지를 불러올 수 없습니다.';
+    // } else {
+    // image 회전 오류 수정 및 셀카모드 좌우 반전
+    // image = img.bakeOrientation(image);
+    // if (_currentCameraDescription!.lensDirection == CameraLensDirection.front) {
+    //   image = img.flipHorizontal(image);
+    // File(_imageFile!.path).writeAsBytesSync(img.encodeJpg(image), mode: FileMode.write);
+    // }
+    // }
     if (mounted) setState(() {});
   }
 
