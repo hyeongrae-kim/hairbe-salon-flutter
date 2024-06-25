@@ -13,6 +13,8 @@ class HbColor {
   static Color deepDarkGrey = const Color(0xFFA4A4A4);
   static Color skeletonGrey = const Color(0xFFF6F4F7);
 
+  static Color unableBtnDark = const Color(0xFF868686);
+
   static List<Color> tagColors = [
     const Color(0xFFD8A5A5),
     const Color(0xFFEFBA8A),
