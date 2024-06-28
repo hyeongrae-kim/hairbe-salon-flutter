@@ -17,9 +17,7 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$HomeState {
   String get backgroundImageUrl => throw _privateConstructorUsedError;
-  String get designerButtonImageUrl => throw _privateConstructorUsedError;
-  String get koTitle => throw _privateConstructorUsedError;
-  String get enTitle => throw _privateConstructorUsedError;
+  String get title => throw _privateConstructorUsedError;
   String get subTitle => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
@@ -32,12 +30,7 @@ abstract class $HomeStateCopyWith<$Res> {
   factory $HomeStateCopyWith(HomeState value, $Res Function(HomeState) then) =
       _$HomeStateCopyWithImpl<$Res, HomeState>;
   @useResult
-  $Res call(
-      {String backgroundImageUrl,
-      String designerButtonImageUrl,
-      String koTitle,
-      String enTitle,
-      String subTitle});
+  $Res call({String backgroundImageUrl, String title, String subTitle});
 }
 
 /// @nodoc
@@ -54,9 +47,7 @@ class _$HomeStateCopyWithImpl<$Res, $Val extends HomeState>
   @override
   $Res call({
     Object? backgroundImageUrl = null,
-    Object? designerButtonImageUrl = null,
-    Object? koTitle = null,
-    Object? enTitle = null,
+    Object? title = null,
     Object? subTitle = null,
   }) {
     return _then(_value.copyWith(
@@ -64,17 +55,9 @@ class _$HomeStateCopyWithImpl<$Res, $Val extends HomeState>
           ? _value.backgroundImageUrl
           : backgroundImageUrl // ignore: cast_nullable_to_non_nullable
               as String,
-      designerButtonImageUrl: null == designerButtonImageUrl
-          ? _value.designerButtonImageUrl
-          : designerButtonImageUrl // ignore: cast_nullable_to_non_nullable
-              as String,
-      koTitle: null == koTitle
-          ? _value.koTitle
-          : koTitle // ignore: cast_nullable_to_non_nullable
-              as String,
-      enTitle: null == enTitle
-          ? _value.enTitle
-          : enTitle // ignore: cast_nullable_to_non_nullable
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
               as String,
       subTitle: null == subTitle
           ? _value.subTitle
@@ -92,12 +75,7 @@ abstract class _$$HomeStateImplCopyWith<$Res>
       __$$HomeStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {String backgroundImageUrl,
-      String designerButtonImageUrl,
-      String koTitle,
-      String enTitle,
-      String subTitle});
+  $Res call({String backgroundImageUrl, String title, String subTitle});
 }
 
 /// @nodoc
@@ -112,9 +90,7 @@ class __$$HomeStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? backgroundImageUrl = null,
-    Object? designerButtonImageUrl = null,
-    Object? koTitle = null,
-    Object? enTitle = null,
+    Object? title = null,
     Object? subTitle = null,
   }) {
     return _then(_$HomeStateImpl(
@@ -122,17 +98,9 @@ class __$$HomeStateImplCopyWithImpl<$Res>
           ? _value.backgroundImageUrl
           : backgroundImageUrl // ignore: cast_nullable_to_non_nullable
               as String,
-      designerButtonImageUrl: null == designerButtonImageUrl
-          ? _value.designerButtonImageUrl
-          : designerButtonImageUrl // ignore: cast_nullable_to_non_nullable
-              as String,
-      koTitle: null == koTitle
-          ? _value.koTitle
-          : koTitle // ignore: cast_nullable_to_non_nullable
-              as String,
-      enTitle: null == enTitle
-          ? _value.enTitle
-          : enTitle // ignore: cast_nullable_to_non_nullable
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
               as String,
       subTitle: null == subTitle
           ? _value.subTitle
@@ -147,25 +115,19 @@ class __$$HomeStateImplCopyWithImpl<$Res>
 class _$HomeStateImpl implements _HomeState {
   _$HomeStateImpl(
       {required this.backgroundImageUrl,
-      required this.designerButtonImageUrl,
-      required this.koTitle,
-      required this.enTitle,
+      required this.title,
       required this.subTitle});
 
   @override
   final String backgroundImageUrl;
   @override
-  final String designerButtonImageUrl;
-  @override
-  final String koTitle;
-  @override
-  final String enTitle;
+  final String title;
   @override
   final String subTitle;
 
   @override
   String toString() {
-    return 'HomeState(backgroundImageUrl: $backgroundImageUrl, designerButtonImageUrl: $designerButtonImageUrl, koTitle: $koTitle, enTitle: $enTitle, subTitle: $subTitle)';
+    return 'HomeState(backgroundImageUrl: $backgroundImageUrl, title: $title, subTitle: $subTitle)';
   }
 
   @override
@@ -175,17 +137,14 @@ class _$HomeStateImpl implements _HomeState {
             other is _$HomeStateImpl &&
             (identical(other.backgroundImageUrl, backgroundImageUrl) ||
                 other.backgroundImageUrl == backgroundImageUrl) &&
-            (identical(other.designerButtonImageUrl, designerButtonImageUrl) ||
-                other.designerButtonImageUrl == designerButtonImageUrl) &&
-            (identical(other.koTitle, koTitle) || other.koTitle == koTitle) &&
-            (identical(other.enTitle, enTitle) || other.enTitle == enTitle) &&
+            (identical(other.title, title) || other.title == title) &&
             (identical(other.subTitle, subTitle) ||
                 other.subTitle == subTitle));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, backgroundImageUrl,
-      designerButtonImageUrl, koTitle, enTitle, subTitle);
+  int get hashCode =>
+      Object.hash(runtimeType, backgroundImageUrl, title, subTitle);
 
   @JsonKey(ignore: true)
   @override
@@ -197,19 +156,13 @@ class _$HomeStateImpl implements _HomeState {
 abstract class _HomeState implements HomeState {
   factory _HomeState(
       {required final String backgroundImageUrl,
-      required final String designerButtonImageUrl,
-      required final String koTitle,
-      required final String enTitle,
+      required final String title,
       required final String subTitle}) = _$HomeStateImpl;
 
   @override
   String get backgroundImageUrl;
   @override
-  String get designerButtonImageUrl;
-  @override
-  String get koTitle;
-  @override
-  String get enTitle;
+  String get title;
   @override
   String get subTitle;
   @override

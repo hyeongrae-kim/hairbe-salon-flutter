@@ -2,10 +2,11 @@ import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/onboarding/loading_screen.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
-import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
 
 class CameraScreen extends StatefulWidget {
@@ -33,17 +34,33 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 
   String? _cameraErrorMessage;
 
+  void _setLandscapeMode() {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+  }
+
+  void _setPortraitMode() {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     getAvailableCameras();
+    _setLandscapeMode();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     if (controller != null) controller!.dispose();
+    _setPortraitMode();
     super.dispose();
   }
 
@@ -80,7 +97,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
             height: (screenH / 2) * 3 / 4,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: HbRounds.borderRadiusXl,
+              borderRadius: HbRound.borderRadiusXl,
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
@@ -99,7 +116,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                   HbResponsiveButton(
                     onTap: () => context.pop(),
                     color: Colors.black,
-                    borderRadius: HbRounds.borderRadiusL,
+                    borderRadius: HbRound.borderRadiusL,
                     btnText: '이전으로',
                     btnTextStyle: const TextStyle(
                       fontSize: 17.0,

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:hbsalon/presentation/ui/calculate_widget_size_util.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
-import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 
 class AiStyleButton extends StatefulWidget {
   const AiStyleButton({super.key});
@@ -133,7 +133,7 @@ class _AiStyleButtonState extends State<AiStyleButton> {
                         const Text('AI 추천 스타일', style: TextStyle(fontSize: 28.0, color: Colors.white, fontWeight: FontWeight.w700)),
                         Container(
                           decoration: BoxDecoration(
-                            borderRadius: HbRounds.borderRadiusXl,
+                            borderRadius: HbRound.borderRadiusXl,
                             color: Colors.grey.withOpacity(
                               0.5,
                             ),

@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/magazine/component/ai_style_button.dart';
 import 'package:hbsalon/presentation/magazine/recommended_style_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
-import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 
 class MagazineScreen extends StatefulWidget {
   static String get routeName => '/magazine_screen';
@@ -191,9 +191,9 @@ class _MagazineScreenState extends State<MagazineScreen> with SingleTickerProvid
   }
 
   Widget _body() {
-    final screenW = MediaQuery.sizeOf(context).width;
+    // final screenW = MediaQuery.sizeOf(context).width;
     final double photoSize = MediaQuery.sizeOf(context).width * 0.33;
-    final cardW = (screenW - 15 - 48) / 2;
+    // final cardW = (screenW - 15 - 48) / 2;
     return Expanded(
       child: Stack(
         children: [
@@ -240,7 +240,7 @@ class _MagazineScreenState extends State<MagazineScreen> with SingleTickerProvid
               padding: EdgeInsets.only(left: index % 2 == 0 ? 24.0 : 0, right: index % 2 == 0 ? 0 : 24.0),
               child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: HbRounds.borderRadiusL,
+                  borderRadius: HbRound.borderRadiusL,
                   color: HbColor.midGrey,
                 ),
               ),

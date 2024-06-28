@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class HbRounds {
+class HbRound {
   static double get s => 4;
 
   static double get m => 8;

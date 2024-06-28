@@ -6,9 +6,7 @@ part 'home_state.freezed.dart';
 class HomeState with _$HomeState {
   factory HomeState({
     required String backgroundImageUrl,
-    required String designerButtonImageUrl,
-    required String koTitle,
-    required String enTitle,
+    required String title,
     required String subTitle,
   }) = _HomeState;
 }

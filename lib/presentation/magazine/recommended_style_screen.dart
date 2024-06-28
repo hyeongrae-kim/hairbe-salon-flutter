@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/magazine/style_detail_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_header.dart';
-import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 
 class RecommendedStyleScreen extends StatelessWidget {
   static String get routeName => '/recommended_style';

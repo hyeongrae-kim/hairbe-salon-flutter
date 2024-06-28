@@ -44,9 +44,11 @@ class HbTypos {
     color: Colors.black,
   );
 
-  static TextStyle screenGuideText = TextStyle(
+  /// Btn text style
+  static TextStyle btnSmallText = TextStyle(
     fontFamily: FontInfo.pretend.fontFamily,
-    fontWeight: FontWeight.w300,
-    fontSize: 30.0,
+    fontSize: 17.0,
+    fontWeight: FontWeight.w500,
+    color: Colors.black,
   );
 }

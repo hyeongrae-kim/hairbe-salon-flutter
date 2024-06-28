@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/common/camera_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
-import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 
 class GuideScreen extends StatefulWidget {
   static String get routeName => '/guide_screen';
@@ -15,6 +16,35 @@ class GuideScreen extends StatefulWidget {
 }
 
 class _GuideScreenState extends State<GuideScreen> {
+
+  void _setEnableRotate() {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+  }
+
+  void _setPortraitMode() {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _setEnableRotate();
+  }
+
+  @override
+  void dispose() {
+    _setPortraitMode();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final double screenW = MediaQuery.sizeOf(context).width;
@@ -84,7 +114,7 @@ class _GuideScreenState extends State<GuideScreen> {
             onTap: () {
               if (landscape) context.push(CameraScreen.routeName);
             },
-            borderRadius: HbRounds.borderRadiusL,
+            borderRadius: HbRound.borderRadiusL,
             color: landscape ? HbColor.primaryColor : HbColor.unableBtnDark,
             btnText: '다음',
             btnTextStyle: TextStyle(
