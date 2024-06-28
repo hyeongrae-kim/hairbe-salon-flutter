@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/onboarding/guide_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_header.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
-import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
+import 'package:hbsalon/presentation/ui/size/hb_size.dart';
 import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
 
-class SelectStyleScreen extends StatelessWidget {
+class SelectStyleScreen extends ConsumerWidget {
   static String get routeName => '/select_style';
 
   const SelectStyleScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,10 +39,15 @@ class SelectStyleScreen extends StatelessWidget {
                   childAspectRatio: 1,
                 ),
                 itemBuilder: (context, index) {
-                  return Container(
-                    decoration: BoxDecoration(
-                      color: HbColor.midGrey,
-                      borderRadius: HbRounds.borderRadiusXl,
+                  return GestureDetector(
+                    onTap: (){
+
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: HbColor.midGrey,
+                        borderRadius: HbRound.borderRadiusXl,
+                      ),
                     ),
                   );
                 },
@@ -54,13 +61,9 @@ class SelectStyleScreen extends StatelessWidget {
               onTap: () => context.push(GuideScreen.routeName),
               color: Colors.black,
               btnText: '다음',
-              borderRadius: HbRounds.borderRadiusL,
-              btnTextStyle: const TextStyle(
-                fontSize: 17.0,
-                color: Colors.white,
-                fontWeight: FontWeight.w500,
-              ),
-              btnSize: 15.0,
+              borderRadius: HbRound.borderRadiusL,
+              btnTextStyle: HbTypos.btnSmallText,
+              btnSize: HbSize.btnS.size,
             ),
           ),
         ],

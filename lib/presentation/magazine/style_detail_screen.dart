@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_header.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
-import 'package:hbsalon/presentation/ui/size/hb_rounds.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
 
 class StyleDetailScreen extends StatelessWidget {
@@ -87,7 +87,7 @@ class StyleDetailScreen extends StatelessWidget {
           onTap: () {},
           color: Colors.black,
           btnText: '샘플 버튼',
-          borderRadius: HbRounds.borderRadiusL,
+          borderRadius: HbRound.borderRadiusL,
           btnTextStyle: const TextStyle(
             fontSize: 17.0,
             color: Colors.white,
