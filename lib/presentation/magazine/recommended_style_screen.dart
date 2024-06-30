@@ -52,6 +52,18 @@ class RecommendedStyleScreen extends StatelessWidget {
     final double screenW = MediaQuery.sizeOf(context).width;
     // final double photoW = (screenW-15) / 4;
     final double photoW = screenW/4;
+    String assetPath = 'asset/images/';
+    if(styleName == '레이어드컷'){
+      assetPath = '${assetPath}layered/';
+    } else if(styleName == '히피펌'){
+      assetPath = '${assetPath}hippie/';
+    } else if(styleName == '단발'){
+      assetPath = '${assetPath}bob/';
+    } else if(styleName == '풀뱅'){
+      assetPath = '${assetPath}full/';
+    } else{
+      assetPath = '${assetPath}layered/';
+    }
 
     return SliverToBoxAdapter(
       child: Padding(
@@ -95,7 +107,11 @@ class RecommendedStyleScreen extends StatelessWidget {
                     child: SizedBox(
                       width: photoW,
                       height: photoW,
-                      child: Container(color: HbColor.midGrey),
+                      // child: Container(color: HbColor.midGrey),
+                      child: Image.asset(
+                        '$assetPath${index+1}.webp',
+                        fit: BoxFit.cover,
+                      ),
                       // child: ClipRRect(
                       //   borderRadius: HbRounds.borderRadiusM,
                       // child:CachedNetworkImage(
@@ -108,7 +124,7 @@ class RecommendedStyleScreen extends StatelessWidget {
                 },
                 separatorBuilder: (context, index) => const SizedBox(width: 5.0),
                 // itemCount: photos.length,
-                itemCount: 10,
+                itemCount: 4,
               ),
             ),
             const SizedBox(height: 20.0),
