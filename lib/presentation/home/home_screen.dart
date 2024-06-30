@@ -32,11 +32,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     ]);
   }
 
+  Future<void> _recordScreen() async{
+    await Future.delayed(const Duration(seconds: 3));
+    if(mounted) context.push(GuideScreen.routeName);
+  }
+
   @override
   void initState() {
     super.initState();
     _setPortraitMode();
     WakelockPlus.enable();
+    _recordScreen();
   }
 
   @override

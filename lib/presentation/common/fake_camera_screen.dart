@@ -40,7 +40,7 @@ class _FakeCameraScreenState extends State<FakeCameraScreen> {
   void _setPortraitMode() {
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
+      // DeviceOrientation.portraitDown,
     ]);
   }
 
