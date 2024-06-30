@@ -15,6 +15,44 @@ class LoadingScreen extends StatefulWidget {
 
 class _LoadingScreenState extends State<LoadingScreen> {
   bool _isReady = false;
+  final List<String> hotStyle = [
+    'asset/images/editor/layered_button1.webp',
+    'asset/images/editor/layered_button2.webp',
+    'asset/images/editor/hush_button1.webp',
+    'asset/images/editor/hush_button2.webp',
+    'asset/images/editor/hippie_button1.webp',
+    'asset/images/editor/hippie_button2.webp',
+    'asset/images/editor/bob_button1.webp',
+    'asset/images/editor/bob_button2.webp',
+    'asset/images/editor/tessle_button1.webp',
+    'asset/images/editor/tessle_button2.webp',
+    'asset/images/editor/slick_button1.webp',
+    'asset/images/editor/slick_button2.webp',
+    'asset/images/editor/hime_button1.webp',
+    'asset/images/editor/hime_button2.webp',
+    'asset/images/editor/layered_perm_button1.webp',
+    'asset/images/editor/layered_perm_button2.webp',
+    'asset/images/editor/hush_perm_button1.webp',
+    'asset/images/editor/hush_perm_button2.webp',
+    'asset/images/editor/build_perm_button1.webp',
+    'asset/images/editor/build_perm_button2.webp',
+    'asset/images/editor/jelly_perm_button1.jpg',
+    'asset/images/editor/jelly_perm_button2.jpg',
+    'asset/images/editor/slick_perm_button1.webp',
+    'asset/images/editor/slick_perm_button2.webp',
+    'asset/images/editor/full_button1.webp',
+    'asset/images/editor/full_button2.webp',
+    'asset/images/editor/soft_button1.webp',
+    'asset/images/editor/soft_button2.webp',
+    'asset/images/editor/side_button1.webp',
+    'asset/images/editor/side_button2.webp',
+    'asset/images/editor/long_button1.webp',
+    'asset/images/editor/long_button2.webp',
+    'asset/images/editor/medium_button1.webp',
+    'asset/images/editor/medium_button2.webp',
+    'asset/images/editor/short_button1.webp',
+    'asset/images/editor/short_button2.webp',
+  ];
 
   @override
   void initState() {
@@ -28,7 +66,14 @@ class _LoadingScreenState extends State<LoadingScreen> {
       _isReady = true;
     });
     await Future.delayed(const Duration(milliseconds: 2000));
+    await _preCache();
     if(mounted) context.push(MagazineScreen.routeName);
+  }
+
+  Future<void> _preCache() async {
+    for(final String asset in hotStyle){
+      await precacheImage(AssetImage(asset), context);
+    }
   }
 
   @override

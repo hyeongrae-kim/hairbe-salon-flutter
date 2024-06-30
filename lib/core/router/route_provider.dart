@@ -1,12 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hbsalon/presentation/common/fake_camera_screen.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/home/home_screen.dart';
+import 'package:hbsalon/presentation/magazine/hippie_screen.dart';
 import 'package:hbsalon/presentation/magazine/magazine_screen.dart';
 import 'package:hbsalon/presentation/magazine/recommended_style_screen.dart';
 import 'package:hbsalon/presentation/magazine/style_detail_screen.dart';
 import 'package:hbsalon/presentation/onboarding/guide_screen.dart';
 import 'package:hbsalon/presentation/onboarding/loading_screen.dart';
+import 'package:hbsalon/presentation/onboarding/photo_guide_dialog.dart';
 import 'package:hbsalon/presentation/onboarding/select_style_screen.dart';
 
 import '../../initialize/app_startup_provider.dart';
@@ -70,6 +73,18 @@ final routeProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: LoadingScreen.routeName,
         builder: (context, state) => const LoadingScreen(),
+      ),
+      GoRoute(
+        path: PhotoGuideDialog.routeName,
+        builder: (context, state) => const PhotoGuideDialog(),
+      ),
+      GoRoute(
+        path: FakeCameraScreen.routeName,
+        builder: (context, state) => const FakeCameraScreen(),
+      ),
+      GoRoute(
+        path: HippieScreen.routeName,
+        builder: (context, state) => HippieScreen(),
       ),
     ],
   );

@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hbsalon/presentation/magazine/hippie_screen.dart';
 import 'package:hbsalon/presentation/magazine/style_detail_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_header.dart';
@@ -21,15 +22,15 @@ class RecommendedStyleScreen extends StatelessWidget {
           Expanded(
             child: CustomScrollView(
               slivers: [
-                _styleList(context),
+                _styleList(context, '레이어드컷'),
                 _listDivider(),
-                _styleList(context),
+                _styleList(context, '히피펌'),
                 _listDivider(),
-                _styleList(context),
+                _styleList(context, '단발'),
                 _listDivider(),
-                _styleList(context),
+                _styleList(context, '풀뱅'),
                 _listDivider(),
-                _styleList(context),
+                _styleList(context, '슬릭컷'),
               ],
             ),
           ),
@@ -47,9 +48,10 @@ class RecommendedStyleScreen extends StatelessWidget {
     );
   }
 
-  Widget _styleList(BuildContext context) {
+  Widget _styleList(BuildContext context, String styleName) {
     final double screenW = MediaQuery.sizeOf(context).width;
-    final double photoW = screenW / 4;
+    // final double photoW = (screenW-15) / 4;
+    final double photoW = screenW/4;
 
     return SliverToBoxAdapter(
       child: Padding(
@@ -57,12 +59,21 @@ class RecommendedStyleScreen extends StatelessWidget {
         child: Column(
           children: [
             GestureDetector(
-              onTap: () => context.push(StyleDetailScreen.routeName),
+              onTap: () {
+                // for (final int i; i < 72; i++) {
+                //
+                // }
+                if(styleName=='히피펌'){
+                  context.push(HippieScreen.routeName);
+                } else if(styleName=='레이어드컷'){
+                  context.push(StyleDetailScreen.routeName);
+                }
+              },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Text(
-                    '단발 히피펌',
+                    styleName,
                     style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w500),
                   ),
                   Icon(
@@ -95,7 +106,7 @@ class RecommendedStyleScreen extends StatelessWidget {
                     ),
                   );
                 },
-                separatorBuilder: (context, index) => const SizedBox(width: 10.0),
+                separatorBuilder: (context, index) => const SizedBox(width: 5.0),
                 // itemCount: photos.length,
                 itemCount: 10,
               ),
