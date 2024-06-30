@@ -28,7 +28,7 @@ class StyleDetailScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                _generatedImgList(),
+                _generatedImgList(context),
                 _button(),
                 _listDivider(),
                 const SliverToBoxAdapter(
@@ -59,21 +59,27 @@ class StyleDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _generatedImgList() {
+  Widget _generatedImgList(BuildContext context) {
+    final screenW = MediaQuery.sizeOf(context).width;
+    // final cardW = (screenW-15) / 4;
+    const double cardW = 300;
     return SliverToBoxAdapter(
-      child: SizedBox(
-        height: 300.0,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          itemBuilder: (context, index) {
-            return Container(
-              width: 300.0,
-              height: 300.0,
-              color: HbColor.midGrey,
-            );
-          },
-          separatorBuilder: (_, index) => const SizedBox(width: 10.0),
-          itemCount: 8,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: SizedBox(
+          height: cardW,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemBuilder: (context, index) {
+              return Container(
+                width: cardW,
+                height: cardW,
+                color: HbColor.midGrey,
+              );
+            },
+            separatorBuilder: (_, index) => const SizedBox(width: 5.0),
+            itemCount: 8,
+          ),
         ),
       ),
     );
@@ -107,9 +113,13 @@ class StyleDetailScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: HbColor.midGrey,
             ),
+            child: Image.asset(
+              'asset/images/layered_sample/${index+1}.webp',
+              fit: BoxFit.cover,
+            ),
           );
         },
-        childCount: 20,
+        childCount: 72,
       ),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 4,

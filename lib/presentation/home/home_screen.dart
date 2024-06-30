@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/home/home_state_provider.dart';
+import 'package:hbsalon/presentation/onboarding/guide_screen.dart';
 import 'package:hbsalon/presentation/onboarding/select_style_screen.dart';
 import 'package:hbsalon/presentation/ui/calculate_widget_size_util.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
@@ -106,7 +107,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         Padding(
             padding: EdgeInsets.symmetric(horizontal: screenW / 4),
             child: HbResponsiveButton(
-              onTap: () => context.push(SelectStyleScreen.routeName),
+              onTap: () => context.push(GuideScreen.routeName),
               btnText: '헤어상담 하러가기',
               color: Colors.black,
               borderRadius: HbRound.borderRadiusL,

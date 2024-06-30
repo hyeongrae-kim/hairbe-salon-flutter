@@ -97,6 +97,7 @@ flutter:
   assets:
     - asset/images/
     - asset/images/editor/
+    - asset/images/layered_sample/
     - asset/icons/
 
   # To add assets to your application, add an assets section, like this:
