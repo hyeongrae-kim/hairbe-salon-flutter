@@ -98,6 +98,11 @@ flutter:
     - asset/images/
     - asset/images/editor/
     - asset/images/layered_sample/
+    - asset/images/layered/
+    - asset/images/hippie/
+    - asset/images/bob/
+    - asset/images/full/
+    - asset/images/button/
     - asset/icons/
 
   # To add assets to your application, add an assets section, like this:

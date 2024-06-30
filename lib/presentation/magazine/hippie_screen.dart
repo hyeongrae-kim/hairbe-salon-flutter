@@ -63,7 +63,7 @@ class HippieScreen extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
                     child: Text(
-                      '히피펌을 한 내 모습을 생성하고 있어요',
+                      '히피펌을 한 내 모습을 확인해보세요',
                       style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
                     ),
                   ),
@@ -115,10 +115,13 @@ class HippieScreen extends StatelessWidget {
                 width: cardW,
                 height: cardW,
                 color: HbColor.midGrey,
+                child: Image.asset(
+                  'asset/images/hippie/${index+1}.webp'
+                ),
               );
             },
             separatorBuilder: (_, index) => const SizedBox(width: 5.0),
-            itemCount: 8,
+            itemCount: 11,
           ),
         ),
       ),
@@ -132,7 +135,7 @@ class HippieScreen extends StatelessWidget {
         child: HbResponsiveButton(
           onTap: () {},
           color: Colors.black,
-          btnText: '샘플 버튼',
+          btnText: '히피펌 사진 추가 생성하기',
           borderRadius: HbRound.borderRadiusL,
           btnTextStyle: const TextStyle(
             fontSize: 17.0,

@@ -64,7 +64,7 @@ class _AiStyleButtonState extends State<AiStyleButton> {
                   width: photoSize,
                   height: photoSize,
                   child: Image.asset(
-                    'asset/images/editor/sample${index % 4 + 1}.png',
+                    'asset/images/button/${index % 14 + 1}.webp',
                     fit: BoxFit.cover,
                   ),
                 ),

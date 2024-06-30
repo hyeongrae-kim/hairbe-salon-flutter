@@ -23,7 +23,7 @@ class StyleDetailScreen extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
                     child: Text(
-                      '레이어드 컷을 한 내 모습을 생성하고 있어요',
+                      '레이어드컷을 한 내 모습을 확인해보세요',
                       style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
                     ),
                   ),
@@ -35,7 +35,7 @@ class StyleDetailScreen extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
                     child: Text(
-                      '무이 대치본점의 다양한 레이어드 컷 스타일을 확인해보세요',
+                      '무이 대치본점의 다양한 레이어드컷 스타일을 확인해보세요',
                       style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
                     ),
                   ),
@@ -75,10 +75,13 @@ class StyleDetailScreen extends StatelessWidget {
                 width: cardW,
                 height: cardW,
                 color: HbColor.midGrey,
+                child: Image.asset(
+                  'asset/images/layered/${index+1}.webp'
+                ),
               );
             },
             separatorBuilder: (_, index) => const SizedBox(width: 5.0),
-            itemCount: 8,
+            itemCount: 14,
           ),
         ),
       ),
@@ -92,7 +95,7 @@ class StyleDetailScreen extends StatelessWidget {
         child: HbResponsiveButton(
           onTap: () {},
           color: Colors.black,
-          btnText: '샘플 버튼',
+          btnText: '레이어드컷 사진 추가 생성하기',
           borderRadius: HbRound.borderRadiusL,
           btnTextStyle: const TextStyle(
             fontSize: 17.0,
