@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/common/camera_screen.dart';
+import 'package:hbsalon/presentation/common/fake_camera_screen.dart';
 import 'package:hbsalon/presentation/onboarding/photo_guide_dialog.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
@@ -34,10 +35,18 @@ class _GuideScreenState extends State<GuideScreen> {
     ]);
   }
 
+  Future<void> _recordScreen() async {
+    await Future.delayed(const Duration(milliseconds: 1500));
+    SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft]);
+    await Future.delayed(const Duration(milliseconds: 1500));
+    if(mounted) context.push(FakeCameraScreen.routeName);
+  }
+
   @override
   void initState() {
     super.initState();
-    _setEnableRotate();
+    // _setEnableRotate();
+    _recordScreen();
   }
 
   @override
