@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
-import 'package:hbsalon/presentation/home/home_screen.dart';
-import 'package:hbsalon/presentation/magazine/magazine_screen.dart';
-import 'package:hbsalon/presentation/magazine/recommended_style_screen.dart';
-import 'package:hbsalon/presentation/magazine/style_detail_screen.dart';
-import 'package:hbsalon/presentation/onboarding/guide_screen.dart';
-import 'package:hbsalon/presentation/onboarding/loading_screen.dart';
-import 'package:hbsalon/presentation/onboarding/select_style_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/landing_screen.dart';
+import 'package:hbsalon/presentation/consultation/view/home_screen.dart';
+import 'package:hbsalon/presentation/consultation/view/recommended_style_screen.dart';
+import 'package:hbsalon/presentation/consultation/view/style_detail_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/guide_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/loading_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
 
 import '../../initialize/app_startup_provider.dart';
 import '../../presentation/common/camera_screen.dart';
@@ -22,7 +22,7 @@ final routeProvider = Provider<GoRouter>((ref) {
         if(appStartupState.isLoading){
           return null;
         } else if(appStartupState.hasValue){
-          return HomeScreen.routeName;
+          return LandingScreen.routeName;
         } else{
           return ErrorScreen.routeName;
         }
@@ -32,8 +32,8 @@ final routeProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(
-        path: HomeScreen.routeName,
-        builder: (context, state) => const HomeScreen(),
+        path: LandingScreen.routeName,
+        builder: (context, state) => const LandingScreen(),
       ),
       GoRoute(
         path: ErrorScreen.routeName,
@@ -56,8 +56,8 @@ final routeProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const GuideScreen(),
       ),
       GoRoute(
-        path: MagazineScreen.routeName,
-        builder: (context, state) => const MagazineScreen(),
+        path: HomeScreen.routeName,
+        builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(
         path: RecommendedStyleScreen.routeName,

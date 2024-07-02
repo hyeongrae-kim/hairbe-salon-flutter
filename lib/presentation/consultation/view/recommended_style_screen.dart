@@ -1,0 +1,109 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hbsalon/presentation/consultation/view/style_detail_screen.dart';
+import 'package:hbsalon/presentation/ui/color/hb_color.dart';
+import 'package:hbsalon/presentation/ui/component/hb_header.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
+
+class RecommendedStyleScreen extends StatelessWidget {
+  static String get routeName => '/recommended_style';
+
+  const RecommendedStyleScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Column(
+        children: [
+          const HbHeader(title: 'AI 추천 스타일'),
+          Expanded(
+            child: CustomScrollView(
+              slivers: [
+                _styleList(context),
+                _listDivider(),
+                _styleList(context),
+                _listDivider(),
+                _styleList(context),
+                _listDivider(),
+                _styleList(context),
+                _listDivider(),
+                _styleList(context),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _listDivider() {
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 20.0),
+        child: Divider(thickness: 15.0, color: HbColor.lightGrey),
+      ),
+    );
+  }
+
+  Widget _styleList(BuildContext context) {
+    final double screenW = MediaQuery.sizeOf(context).width;
+    final double photoW = screenW / 4;
+
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: Column(
+          children: [
+            GestureDetector(
+              onTap: () => context.push(StyleDetailScreen.routeName),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    '단발 히피펌',
+                    style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w500),
+                  ),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    size: 30.0,
+                    color: HbColor.deepDarkGrey,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10.0),
+            SizedBox(
+              height: photoW,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                    onTap: () {},
+                    child: SizedBox(
+                      width: photoW,
+                      height: photoW,
+                      child: Container(color: HbColor.midGrey),
+                      // child: ClipRRect(
+                      //   borderRadius: HbRounds.borderRadiusM,
+                      // child:CachedNetworkImage(
+                      //   imageUrl: photos[index].imgUrl,
+                      //   fit: BoxFit.cover,
+                      // ),
+                      // ),
+                    ),
+                  );
+                },
+                separatorBuilder: (context, index) => const SizedBox(width: 10.0),
+                // itemCount: photos.length,
+                itemCount: 10,
+              ),
+            ),
+            const SizedBox(height: 20.0),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -4,7 +4,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hbsalon/presentation/onboarding/loading_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/loading_screen.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
 import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
@@ -135,6 +135,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   }
 
   Widget _cameraPreviewWidget() {
+    final screenH = MediaQuery.sizeOf(context).height;
     final CameraController? cameraController = controller;
 
     if (cameraController == null || !cameraController.value.isInitialized) {
@@ -160,6 +161,17 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                     )),
                   )),
             if (_imageFile == null) Positioned(right: 20, bottom: 0, top: 0, child: _controlBar()),
+            if (_imageFile == null)
+              Center(
+                child: Container(
+                  height: screenH / 1.75,
+                  width: screenH / 2.25,
+                  decoration: const ShapeDecoration(
+                    shape: OvalBorder(side: BorderSide(color: Colors.white, width: 8.0)),
+                    color: Colors.transparent,
+                  ),
+                )
+              ),
             if (_imageFile != null) Center(child: _resultImage()),
             if (_imageFile != null) Positioned(bottom: 0, left: 0, right: 0, child: _resultImageControlBar()),
           ],
@@ -228,11 +240,11 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
               GestureDetector(
                 onTap: () async {
                   if (controller == null) return;
-                  if(flashMode == FlashMode.always){
+                  if (flashMode == FlashMode.always) {
                     await controller!.setFlashMode(FlashMode.off);
-                  } else if(flashMode == FlashMode.off){
+                  } else if (flashMode == FlashMode.off) {
                     await controller!.setFlashMode(FlashMode.auto);
-                  } else if(flashMode == FlashMode.auto){
+                  } else if (flashMode == FlashMode.auto) {
                     await controller!.setFlashMode(FlashMode.always);
                   }
                   setState(() {});
@@ -402,19 +414,6 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     if (controller == null || controller!.value.isTakingPicture) return;
     _imageFile = await controller!.takePicture();
 
-    // Uint8List bytes = File(_imageFile!.path).readAsBytesSync();
-    // img.Image? image = img.decodeImage(bytes);
-
-    // if (image == null) {
-    //   _cameraErrorMessage = '촬영한 이미지를 불러올 수 없습니다.';
-    // } else {
-    // image 회전 오류 수정 및 셀카모드 좌우 반전
-    // image = img.bakeOrientation(image);
-    // if (_currentCameraDescription!.lensDirection == CameraLensDirection.front) {
-    //   image = img.flipHorizontal(image);
-    // File(_imageFile!.path).writeAsBytesSync(img.encodeJpg(image), mode: FileMode.write);
-    // }
-    // }
     if (mounted) setState(() {});
   }
 
