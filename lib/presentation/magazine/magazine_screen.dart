@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/magazine/component/ai_style_button.dart';
+import 'package:hbsalon/presentation/magazine/hippie_screen.dart';
 import 'package:hbsalon/presentation/magazine/recommended_style_screen.dart';
+import 'package:hbsalon/presentation/magazine/style_detail_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 
@@ -313,58 +315,67 @@ class _MagazineScreenState extends State<MagazineScreen> with SingleTickerProvid
       SliverGrid(
         delegate: SliverChildBuilderDelegate(
           (context, index) {
-            return Padding(
-              padding: EdgeInsets.only(left: index % 2 == 0 ? 24.0 : 0, right: index % 2 == 0 ? 0 : 24.0),
-              child: Stack(
-                children: [
-                  Container(
-                    width: cardW,
-                    decoration: BoxDecoration(
-                      borderRadius: HbRound.borderRadiusL,
-                      color: HbColor.midGrey,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.only(topLeft: HbRound.radiusL, bottomLeft: HbRound.radiusL),
-                            child: Image.asset(
-                              assetImages[index * 2],
-                              fit: BoxFit.cover,
+            return GestureDetector(
+              onTap: (){
+                if(styleNames[index] == '레이어드컷'){
+                  context.push(StyleDetailScreen.routeName);
+                } else if(styleNames[index] == '히피펌'){
+                  context.push(HippieScreen.routeName);
+                }
+              },
+              child: Padding(
+                padding: EdgeInsets.only(left: index % 2 == 0 ? 24.0 : 0, right: index % 2 == 0 ? 0 : 24.0),
+                child: Stack(
+                  children: [
+                    Container(
+                      width: cardW,
+                      decoration: BoxDecoration(
+                        borderRadius: HbRound.borderRadiusL,
+                        color: HbColor.midGrey,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.only(topLeft: HbRound.radiusL, bottomLeft: HbRound.radiusL),
+                              child: Image.asset(
+                                assetImages[index * 2],
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
-                        ),
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.only(topRight: HbRound.radiusL, bottomRight: HbRound.radiusL),
-                            child: Image.asset(
-                              assetImages[index * 2 + 1],
-                              fit: BoxFit.cover,
+                          Expanded(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.only(topRight: HbRound.radiusL, bottomRight: HbRound.radiusL),
+                              child: Image.asset(
+                                assetImages[index * 2 + 1],
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  Positioned.fill(
-                      child: Container(
-                          decoration: BoxDecoration(
-                              borderRadius: HbRound.borderRadiusL,
-                              gradient: LinearGradient(begin: Alignment.bottomCenter, end: Alignment.topCenter, colors: [
-                                Colors.black.withOpacity(0.4),
-                                Colors.transparent,
-                                Colors.transparent,
-                                Colors.transparent,
-                              ])))),
-                  Positioned(
-                    bottom: 10.0,
-                    left: 15.0,
-                    child: Text(
-                      styleNames[index],
-                      style: const TextStyle(fontSize: 20.0, color: Colors.white, fontWeight: FontWeight.w600),
+                    Positioned.fill(
+                        child: Container(
+                            decoration: BoxDecoration(
+                                borderRadius: HbRound.borderRadiusL,
+                                gradient: LinearGradient(begin: Alignment.bottomCenter, end: Alignment.topCenter, colors: [
+                                  Colors.black.withOpacity(0.4),
+                                  Colors.transparent,
+                                  Colors.transparent,
+                                  Colors.transparent,
+                                ])))),
+                    Positioned(
+                      bottom: 10.0,
+                      left: 15.0,
+                      child: Text(
+                        styleNames[index],
+                        style: const TextStyle(fontSize: 20.0, color: Colors.white, fontWeight: FontWeight.w600),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
           },

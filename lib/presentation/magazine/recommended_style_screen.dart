@@ -62,7 +62,7 @@ class RecommendedStyleScreen extends StatelessWidget {
     } else if(styleName == '풀뱅'){
       assetPath = '${assetPath}full/';
     } else{
-      assetPath = '${assetPath}layered/';
+      assetPath = '${assetPath}slick/';
     }
 
     return SliverToBoxAdapter(

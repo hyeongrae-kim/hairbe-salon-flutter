@@ -35,18 +35,10 @@ class _GuideScreenState extends State<GuideScreen> {
     ]);
   }
 
-  Future<void> _recordScreen() async {
-    await Future.delayed(const Duration(milliseconds: 1500));
-    SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft]);
-    await Future.delayed(const Duration(milliseconds: 1500));
-    if(mounted) context.push(FakeCameraScreen.routeName);
-  }
-
   @override
   void initState() {
     super.initState();
-    // _setEnableRotate();
-    _recordScreen();
+    _setEnableRotate();
   }
 
   @override
@@ -122,7 +114,7 @@ class _GuideScreenState extends State<GuideScreen> {
           left: 24.0,
           child: HbResponsiveButton(
             onTap: () {
-              if (landscape) context.push(PhotoGuideDialog.routeName);
+              if (landscape) context.push(FakeCameraScreen.routeName);
             },
             borderRadius: HbRound.borderRadiusL,
             color: landscape ? HbColor.primaryColor : HbColor.unableBtnDark,
