@@ -1,10 +1,13 @@
-import 'package:hbsalon/data/dto/view/hair_style_filter_dto.dart';
-import 'package:hbsalon/data/dto/view/salon_home_info_response_dto.dart';
-import 'package:hbsalon/data/dto/view/style_image_list_dto.dart';
+import 'package:hbsalon/domain/entity/hair_style.dart';
+import 'package:hbsalon/presentation/consultation/provider/home_state.dart';
+import 'package:hbsalon/presentation/consultation/provider/recommendation_style_state.dart';
+import 'package:hbsalon/presentation/consultation/provider/style_detail_state.dart';
+import 'package:hbsalon/presentation/onboarding/provider/landing_state.dart';
 
 abstract interface class ViewRepository {
-  Future<StyleImageListDto> getMagazineCategoryView(int salonId, String gender, String categoryName);
-  Future<StyleImageListDto> getMagazineHotView(int salonId, String gender);
-  Future<HairStyleFilterDto> getMagazineStyleView(int salonId, String gender);
-  Future<SalonHomeInfoResponseDto> getSalonHomeInfo(int salonId, String gender);
+  Future<LandingState> getLadingView();
+  Future<List<HairStyle>> getStyleSelectImages();
+  Future<HomeState> getHomeView(int customerId);
+  Future<RecommendationStyleState> getRecommendationStyleView(int customerId);
+  Future<StyleDetailState> getStyleDetailView(int customerId, int hairStyleId);
 }

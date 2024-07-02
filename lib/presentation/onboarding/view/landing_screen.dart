@@ -1,0 +1,118 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hbsalon/presentation/error_screen.dart';
+import 'package:hbsalon/presentation/onboarding/provider/landing_state_provider.dart';
+import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
+import 'package:hbsalon/presentation/ui/color/hb_color.dart';
+import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
+import 'package:hbsalon/presentation/ui/size/hb_size.dart';
+import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+
+class LandingScreen extends ConsumerStatefulWidget {
+  static String get routeName => '/landing_screen';
+
+  const LandingScreen({super.key});
+
+  @override
+  ConsumerState<LandingScreen> createState() => _LandingScreenState();
+}
+
+class _LandingScreenState extends ConsumerState<LandingScreen> {
+  void _setPortraitMode() {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _setPortraitMode();
+    WakelockPlus.enable();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    String backgroundImg = '';
+    String logoImg = ' ';
+    String description = ' ';
+    final landingState = ref.watch(landingStateProvider);
+
+    switch (landingState) {
+      case AsyncData(:final value):
+        backgroundImg = value.backgroundImageUrl;
+        logoImg = value.logoImageUrl;
+        description = value.description;
+      case AsyncError():
+        return const ErrorScreen();
+      case _:
+        return Scaffold(
+          appBar: null,
+          backgroundColor: HbColor.primaryColor,
+          body: const Center(child: CircularProgressIndicator(color: Colors.white)),
+        );
+    }
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: null,
+      body: Column(
+        children: [
+          _backgroundImage(backgroundImg),
+          Expanded(child: _salonTitle(description, logoImg)),
+        ],
+      ),
+    );
+  }
+
+  Widget _backgroundImage(String backgroundImageUrl) {
+    final screenH = MediaQuery.sizeOf(context).height;
+
+    if (backgroundImageUrl.isEmpty) {
+      return Container(height: screenH / 2, color: const Color(0xFFC2BEB6));
+    } else {
+      return Stack(
+        children: [
+          CachedNetworkImage(imageUrl: backgroundImageUrl, width: double.infinity, height: screenH / 2, fit: BoxFit.cover),
+          Positioned.fill(
+              child: Container(
+                  decoration: BoxDecoration(
+                      gradient: LinearGradient(begin: Alignment.bottomCenter, end: Alignment.topCenter, colors: [
+            Colors.white,
+            Colors.white.withOpacity(0.3),
+            Colors.black.withOpacity(0.2),
+            Colors.transparent,
+          ])))),
+        ],
+      );
+    }
+  }
+
+  Widget _salonTitle(String subTitle, String title) {
+    final screenW = MediaQuery.sizeOf(context).width;
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(subTitle, style: HbTypos.subTitle, textAlign: TextAlign.center),
+        Text(title, style: HbTypos.title),
+        Padding(
+            padding: EdgeInsets.symmetric(horizontal: screenW / 4),
+            child: HbResponsiveButton(
+              onTap: () => context.push(SelectStyleScreen.routeName),
+              btnText: '헤어상담 하러가기',
+              color: Colors.black,
+              borderRadius: HbRound.borderRadiusL,
+              btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
+              btnSize: HbSize.btnS.size,
+            )),
+      ],
+    );
+  }
+}
