@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:image/image.dart' as img;
 
 class ImageUtils {
-  Future<Uint8List> flipImage({
+  static Future<Uint8List> flipImage({
     File? file,
     Uint8List? data,
   }) async {
@@ -19,7 +19,7 @@ class ImageUtils {
     return image.getBytes();
   }
 
-  Future<Uint8List> fixRotatedImage({
+  static Future<Uint8List> fixRotatedImage({
     File? file,
     Uint8List? data,
   }) async {

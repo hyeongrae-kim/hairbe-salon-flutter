@@ -22,7 +22,7 @@ class ImageRemoteDataSource {
     Response uploadResMask = await dio.put(url,
         data: image.readAsBytesSync(),
         options: Options(
-          contentType: "image/png",
+          contentType: "image/jpeg",
           headers: {
             "Content-Length": image.readAsBytesSync().length,
           },
