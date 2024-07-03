@@ -3,22 +3,24 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
 import 'package:hbsalon/presentation/onboarding/view/loading_screen.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
 import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
 
-class CameraScreen extends StatefulWidget {
+class CameraScreen extends ConsumerStatefulWidget {
   static String get routeName => '/camera';
 
   const CameraScreen({super.key});
 
   @override
-  State<CameraScreen> createState() => _CameraScreenState();
+  ConsumerState<CameraScreen> createState() => _CameraScreenState();
 }
 
-class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver {
+class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBindingObserver {
   List<CameraDescription> _cameras = <CameraDescription>[];
   CameraController? controller;
   double _minAvailableZoom = 1.0;
@@ -214,10 +216,15 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
               child: Text('다시찍기', style: HbTypos.cameraTextBtn),
             ),
             GestureDetector(
-              onTap: () {
+              onTap: () async {
                 // 사진 생성 요청 및 대기화면으로 이동
-                context.pop();
-                context.push(LoadingScreen.routeName);
+                Uint8List data = await _imageFile!.readAsBytes();
+                bool selfie = _currentCameraDescription!.lensDirection==CameraLensDirection.front;
+                ref.read(customerViewModelProvider.notifier).addUserPhoto(data, selfie);
+                if(mounted){
+                  context.pop();
+                  context.push(LoadingScreen.routeName);
+                }
               },
               child: Text('확인', style: HbTypos.cameraTextBtn),
             ),

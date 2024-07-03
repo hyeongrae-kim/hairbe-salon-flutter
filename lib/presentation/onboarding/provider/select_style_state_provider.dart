@@ -2,25 +2,20 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/data/repository/view_repository_impl.dart';
+import 'package:hbsalon/domain/entity/hair_style.dart';
 import 'package:hbsalon/domain/repository/view_repository.dart';
-import 'package:hbsalon/presentation/onboarding/provider/select_style_state.dart';
 
-final selectStyleStateProvider = AsyncNotifierProvider<SelectStyleStateNotifier, SelectStyleState>(SelectStyleStateNotifier.new);
+final selectStyleStateProvider = AsyncNotifierProvider<SelectStyleStateNotifier, List<HairStyle>>(SelectStyleStateNotifier.new);
 
-class SelectStyleStateNotifier extends AsyncNotifier<SelectStyleState> {
+class SelectStyleStateNotifier extends AsyncNotifier<List<HairStyle>> {
   @override
-  FutureOr<SelectStyleState> build() async {
+  FutureOr<List<HairStyle>> build() async {
     return await fetchData();
   }
 
-  Future<SelectStyleState> fetchData() async {
+  Future<List<HairStyle>> fetchData() async {
     final ViewRepository viewRepository = ref.read(viewRepositoryProvider);
     final images = await viewRepository.getStyleSelectImages();
-
-    return SelectStyleState(styleImages: images, selectedStyleImages: []);
-  }
-
-  void selectStyle(){
-
+    return images;
   }
 }

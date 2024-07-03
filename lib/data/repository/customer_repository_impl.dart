@@ -31,6 +31,6 @@ class CustomerRepositoryImpl implements CustomerRepository {
       ),
     );
 
-    return resp.eta;
+    return resp.customerId;
   }
 }
