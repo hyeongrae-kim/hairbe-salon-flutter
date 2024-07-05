@@ -15,7 +15,7 @@ class RecommendationStyleStateNotifier extends AsyncNotifier<RecommendationStyle
 
   Future<RecommendationStyleState> fetchData() async {
     final viewRepository = ref.read(viewRepositoryProvider);
-    final resp = await viewRepository.getRecommendationStyleView(1);
+    final resp = await viewRepository.getRecommendationStyleView();
     return resp;
   }
 }

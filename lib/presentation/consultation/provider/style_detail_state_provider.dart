@@ -15,7 +15,7 @@ class StyleDetailStateNotifier extends AsyncNotifier<StyleDetailState> {
 
   Future<StyleDetailState> fetchData() async {
     final viewRepository = ref.read(viewRepositoryProvider);
-    final resp = await viewRepository.getStyleDetailView(1, 1);
+    final resp = await viewRepository.getStyleDetailView(1);
     return resp;
   }
 }

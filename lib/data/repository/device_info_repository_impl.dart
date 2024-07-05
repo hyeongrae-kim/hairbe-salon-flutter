@@ -25,7 +25,7 @@ class DeviceInfoRepositoryImpl implements DeviceInfoRepository{
 
   @override
   Future<int> registerDevice() async {
-    final resp = await deviceInfoRemoteDataSource.issueDeviceId();
+    final resp = await deviceInfoRemoteDataSource.issueDeviceId(designerId: 1);
     int id =  resp.device_id;
     await deviceInfoLocalDataSource.setDeviceId(id);
 

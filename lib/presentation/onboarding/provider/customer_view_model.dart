@@ -1,8 +1,9 @@
-import 'dart:typed_data';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/domain/entity/hair_style.dart';
 import 'package:hbsalon/domain/usecase/register_customer_usecase.dart';
+import 'package:hbsalon/presentation/onboarding/gender.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_selection_state.dart';
 import 'package:hbsalon/utils/image_utils.dart';
 
@@ -11,29 +12,37 @@ final customerViewModelProvider = NotifierProvider<CustomerViewModelNotifier, Cu
 class CustomerViewModelNotifier extends Notifier<CustomerSelectionState> {
   @override
   CustomerSelectionState build() {
-    return CustomerSelectionState(styleImages: [], userPhoto: null);
+    return CustomerSelectionState(styleImages: []);
   }
 
   void selectStyle(HairStyle hairStyle){
-
-  }
-
-  void unSelectStyle(){
-
-  }
-
-  Future<void> addUserPhoto(Uint8List imgData, bool selfie) async {
-    if(selfie){
-      imgData = await ImageUtils.flipImage(data: imgData);
-    } else {
-      imgData = await ImageUtils.fixRotatedImage(data: imgData);
+    if(state.styleImages.contains(hairStyle)) {
+      final List<HairStyle> newStyleImages = List.from(state.styleImages);
+      state = state.copyWith(styleImages: newStyleImages.where((element) => element.id != hairStyle.id).toList());
+    } else{
+      if(state.styleImages.length < 3){
+        final List<HairStyle> newStyleImages = List.from(state.styleImages);
+        newStyleImages.add(hairStyle);
+        state = state.copyWith(styleImages: newStyleImages);
+      }
     }
-    state = state.copyWith(userPhoto: imgData);
-    registerCustomer();
   }
 
-  void registerCustomer() async {
+  Future<void> addUserPhoto(File imgFile, bool selfie) async {
+    if(selfie){
+      await ImageUtils.flipImage(imgFile);
+    } else {
+      await ImageUtils.fixRotatedImage(imgFile);
+    }
+    // registerCustomer();
+  }
+
+  void registerCustomer(File imgFile) async {
     RegisterCustomerUseCase registerCustomerUseCase = ref.read(registerCustomerUseCaseProvider);
-    final int customerId = await registerCustomerUseCase(imageData: state.userPhoto!, selectedStyle: state.styleImages.map((e) => e.id).toList());
+    final int eta = await registerCustomerUseCase(imgFile: imgFile, selectedStyle: state.styleImages.map((e) => e.id).toList());
+  }
+
+  void selectGender(Gender gender) {
+    state = state.copyWith(gender: gender);
   }
 }

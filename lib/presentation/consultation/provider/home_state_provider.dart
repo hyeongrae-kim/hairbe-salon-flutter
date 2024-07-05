@@ -15,7 +15,7 @@ class HomeStateNotifier extends AsyncNotifier<HomeState>{
 
   Future<HomeState> fetchData() async {
     final ViewRepository viewRepository = ref.read(viewRepositoryProvider);
-    final resp = await viewRepository.getHomeView(1);
+    final resp = await viewRepository.getHomeView();
     return resp;
   }
 }

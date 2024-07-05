@@ -19,7 +19,9 @@ abstract class DeviceInfoRemoteDataSource {
   factory DeviceInfoRemoteDataSource(Dio dio, {String baseUrl}) = _DeviceInfoRemoteDataSource;
 
   @POST('/issue-id')
-  Future<DeviceIdDto> issueDeviceId();
+  Future<DeviceIdDto> issueDeviceId({
+    @Query('designerId') required int designerId,
+  });
 
   @PUT('/fcm-update')
   Future<TokenUpdateResponse> updateToken({

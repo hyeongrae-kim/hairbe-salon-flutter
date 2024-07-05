@@ -19,9 +19,9 @@ class _DeviceInfoRemoteDataSource implements DeviceInfoRemoteDataSource {
   String? baseUrl;
 
   @override
-  Future<DeviceIdDto> issueDeviceId() async {
+  Future<DeviceIdDto> issueDeviceId({required int designerId}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'designerId': designerId};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio

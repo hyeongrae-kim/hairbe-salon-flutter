@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/data/repository/customer_repository_impl.dart';
 import 'package:hbsalon/data/repository/image_repository_impl.dart';
@@ -19,8 +18,8 @@ class RegisterCustomerUseCase {
 
   RegisterCustomerUseCase(this.customerRepository, this.imageRepository);
 
-  Future<int> call({required Uint8List imageData, required List<int> selectedStyle}) async {
-    final imgPath = await imageRepository.saveImage(imageData);
+  Future<int> call({required File imgFile, required List<int> selectedStyle}) async {
+    final imgPath = await imageRepository.saveImage(imgFile.readAsBytesSync());
 
     final uploadUrl = await imageRepository.getImageUploadUrl();
     await imageRepository.uploadImageToUrl(uploadUrl, File(imgPath));

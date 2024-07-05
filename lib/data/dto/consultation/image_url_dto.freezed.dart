@@ -21,6 +21,7 @@ ImageUrlDto _$ImageUrlDtoFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$ImageUrlDto {
   String get imageUrl => throw _privateConstructorUsedError;
+  bool? get isFaceSwap => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -34,7 +35,7 @@ abstract class $ImageUrlDtoCopyWith<$Res> {
           ImageUrlDto value, $Res Function(ImageUrlDto) then) =
       _$ImageUrlDtoCopyWithImpl<$Res, ImageUrlDto>;
   @useResult
-  $Res call({String imageUrl});
+  $Res call({String imageUrl, bool? isFaceSwap});
 }
 
 /// @nodoc
@@ -51,12 +52,17 @@ class _$ImageUrlDtoCopyWithImpl<$Res, $Val extends ImageUrlDto>
   @override
   $Res call({
     Object? imageUrl = null,
+    Object? isFaceSwap = freezed,
   }) {
     return _then(_value.copyWith(
       imageUrl: null == imageUrl
           ? _value.imageUrl
           : imageUrl // ignore: cast_nullable_to_non_nullable
               as String,
+      isFaceSwap: freezed == isFaceSwap
+          ? _value.isFaceSwap
+          : isFaceSwap // ignore: cast_nullable_to_non_nullable
+              as bool?,
     ) as $Val);
   }
 }
@@ -69,7 +75,7 @@ abstract class _$$ImageUrlDtoImplCopyWith<$Res>
       __$$ImageUrlDtoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String imageUrl});
+  $Res call({String imageUrl, bool? isFaceSwap});
 }
 
 /// @nodoc
@@ -84,12 +90,17 @@ class __$$ImageUrlDtoImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? imageUrl = null,
+    Object? isFaceSwap = freezed,
   }) {
     return _then(_$ImageUrlDtoImpl(
       imageUrl: null == imageUrl
           ? _value.imageUrl
           : imageUrl // ignore: cast_nullable_to_non_nullable
               as String,
+      isFaceSwap: freezed == isFaceSwap
+          ? _value.isFaceSwap
+          : isFaceSwap // ignore: cast_nullable_to_non_nullable
+              as bool?,
     ));
   }
 }
@@ -97,17 +108,19 @@ class __$$ImageUrlDtoImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$ImageUrlDtoImpl implements _ImageUrlDto {
-  _$ImageUrlDtoImpl({required this.imageUrl});
+  _$ImageUrlDtoImpl({required this.imageUrl, this.isFaceSwap});
 
   factory _$ImageUrlDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$ImageUrlDtoImplFromJson(json);
 
   @override
   final String imageUrl;
+  @override
+  final bool? isFaceSwap;
 
   @override
   String toString() {
-    return 'ImageUrlDto(imageUrl: $imageUrl)';
+    return 'ImageUrlDto(imageUrl: $imageUrl, isFaceSwap: $isFaceSwap)';
   }
 
   @override
@@ -116,12 +129,14 @@ class _$ImageUrlDtoImpl implements _ImageUrlDto {
         (other.runtimeType == runtimeType &&
             other is _$ImageUrlDtoImpl &&
             (identical(other.imageUrl, imageUrl) ||
-                other.imageUrl == imageUrl));
+                other.imageUrl == imageUrl) &&
+            (identical(other.isFaceSwap, isFaceSwap) ||
+                other.isFaceSwap == isFaceSwap));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, imageUrl);
+  int get hashCode => Object.hash(runtimeType, imageUrl, isFaceSwap);
 
   @JsonKey(ignore: true)
   @override
@@ -138,13 +153,17 @@ class _$ImageUrlDtoImpl implements _ImageUrlDto {
 }
 
 abstract class _ImageUrlDto implements ImageUrlDto {
-  factory _ImageUrlDto({required final String imageUrl}) = _$ImageUrlDtoImpl;
+  factory _ImageUrlDto(
+      {required final String imageUrl,
+      final bool? isFaceSwap}) = _$ImageUrlDtoImpl;
 
   factory _ImageUrlDto.fromJson(Map<String, dynamic> json) =
       _$ImageUrlDtoImpl.fromJson;
 
   @override
   String get imageUrl;
+  @override
+  bool? get isFaceSwap;
   @override
   @JsonKey(ignore: true)
   _$$ImageUrlDtoImplCopyWith<_$ImageUrlDtoImpl> get copyWith =>
