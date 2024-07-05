@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
+import 'package:hbsalon/presentation/home/gender.dart';
+import 'package:hbsalon/presentation/home/gender_state_provider.dart';
 import 'package:hbsalon/presentation/home/home_state_provider.dart';
 import 'package:hbsalon/presentation/onboarding/guide_screen.dart';
 import 'package:hbsalon/presentation/onboarding/select_style_screen.dart';
@@ -104,16 +106,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       children: [
         Text(subTitle, style: HbTypos.subTitle, textAlign: TextAlign.center),
         Text(title, style: HbTypos.title),
-        Padding(
-            padding: EdgeInsets.symmetric(horizontal: screenW / 4),
-            child: HbResponsiveButton(
-              onTap: () => context.push(GuideScreen.routeName),
-              btnText: '헤어상담 하러가기',
-              color: Colors.black,
-              borderRadius: HbRound.borderRadiusL,
-              btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
-              btnSize: HbSize.btnS.size,
-            )),
+        Column(
+          children: [
+            Padding(
+                padding: EdgeInsets.symmetric(horizontal: screenW / 4),
+                child: HbResponsiveButton(
+                  onTap: () {
+                    ref.read(genderStateProvider.notifier).update((state) => Gender.woman);
+                    context.push(GuideScreen.routeName);
+                  },
+                  btnText: '여자 헤어상담 하러가기',
+                  color: Colors.black,
+                  borderRadius: HbRound.borderRadiusL,
+                  btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
+                  btnSize: HbSize.btnS.size,
+                )),
+            const SizedBox(height: 10.0),
+            Padding(
+                padding: EdgeInsets.symmetric(horizontal: screenW / 4),
+                child: HbResponsiveButton(
+                  onTap: () {
+                    ref.read(genderStateProvider.notifier).update((state) => Gender.man);
+                    context.push(GuideScreen.routeName);
+                  },
+                  btnText: '남자 헤어상담 하러가기',
+                  color: HbColor.midGrey,
+                  borderRadius: HbRound.borderRadiusL,
+                  btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.black),
+                  btnSize: HbSize.btnS.size,
+                )),
+          ],
+        ),
       ],
     );
   }

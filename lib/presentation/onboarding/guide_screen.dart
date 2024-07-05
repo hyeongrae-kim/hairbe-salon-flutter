@@ -114,7 +114,7 @@ class _GuideScreenState extends State<GuideScreen> {
           left: 24.0,
           child: HbResponsiveButton(
             onTap: () {
-              if (landscape) context.push(FakeCameraScreen.routeName);
+              if (landscape) context.push(PhotoGuideDialog.routeName);
             },
             borderRadius: HbRound.borderRadiusL,
             color: landscape ? HbColor.primaryColor : HbColor.unableBtnDark,
