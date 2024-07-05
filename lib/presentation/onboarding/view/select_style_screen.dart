@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hbsalon/domain/entity/hair_style.dart';
+import 'package:hbsalon/presentation/error_screen.dart';
+import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
+import 'package:hbsalon/presentation/onboarding/provider/select_style_state_provider.dart';
 import 'package:hbsalon/presentation/onboarding/view/guide_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_header.dart';
@@ -16,6 +20,23 @@ class SelectStyleScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final selectStyleState = ref.watch(selectStyleStateProvider);
+    final customerState = ref.watch(customerViewModelProvider);
+
+    switch (selectStyleState) {
+      case AsyncData(:final value):
+        return selectStyleView(value, context, ref);
+      case AsyncError():
+        return const ErrorScreen();
+      case _:
+        return const Scaffold(
+          backgroundColor: Colors.white,
+          body: Center(child: CircularProgressIndicator(color: Colors.black)),
+        );
+    }
+  }
+
+  Widget selectStyleView(List<HairStyle> styles, BuildContext context, WidgetRef ref){
     return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,9 +61,7 @@ class SelectStyleScreen extends ConsumerWidget {
                 ),
                 itemBuilder: (context, index) {
                   return GestureDetector(
-                    onTap: (){
-
-                    },
+                    onTap: () => ref.read(customerViewModelProvider.notifier).selectStyle(styles[index]),
                     child: Container(
                       decoration: BoxDecoration(
                         color: HbColor.midGrey,
@@ -51,7 +70,7 @@ class SelectStyleScreen extends ConsumerWidget {
                     ),
                   );
                 },
-                itemCount: 12,
+                itemCount: styles.length,
               ),
             ),
           ),

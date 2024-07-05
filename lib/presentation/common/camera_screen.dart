@@ -165,15 +165,14 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
             if (_imageFile == null) Positioned(right: 20, bottom: 0, top: 0, child: _controlBar()),
             if (_imageFile == null)
               Center(
-                child: Container(
-                  height: screenH / 1.75,
-                  width: screenH / 2.25,
-                  decoration: const ShapeDecoration(
-                    shape: OvalBorder(side: BorderSide(color: Colors.white, width: 8.0)),
-                    color: Colors.transparent,
-                  ),
-                )
-              ),
+                  child: Container(
+                height: screenH / 1.75,
+                width: screenH / 2.25,
+                decoration: const ShapeDecoration(
+                  shape: OvalBorder(side: BorderSide(color: Colors.white, width: 8.0)),
+                  color: Colors.transparent,
+                ),
+              )),
             if (_imageFile != null) Center(child: _resultImage()),
             if (_imageFile != null) Positioned(bottom: 0, left: 0, right: 0, child: _resultImageControlBar()),
           ],
@@ -218,13 +217,11 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
             GestureDetector(
               onTap: () async {
                 // 사진 생성 요청 및 대기화면으로 이동
-                Uint8List data = await _imageFile!.readAsBytes();
-                bool selfie = _currentCameraDescription!.lensDirection==CameraLensDirection.front;
-                ref.read(customerViewModelProvider.notifier).addUserPhoto(data, selfie);
-                if(mounted){
-                  context.pop();
-                  context.push(LoadingScreen.routeName);
-                }
+                bool selfie = _currentCameraDescription!.lensDirection == CameraLensDirection.front;
+                ref.read(customerViewModelProvider.notifier).addUserPhoto(File(_imageFile!.path), selfie);
+
+                context.pop();
+                context.push(LoadingScreen.routeName);
               },
               child: Text('확인', style: HbTypos.cameraTextBtn),
             ),

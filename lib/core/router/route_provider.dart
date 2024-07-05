@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hbsalon/presentation/common/test_screen.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/onboarding/view/landing_screen.dart';
 import 'package:hbsalon/presentation/consultation/view/home_screen.dart';
@@ -70,6 +71,10 @@ final routeProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: LoadingScreen.routeName,
         builder: (context, state) => const LoadingScreen(),
+      ),
+      GoRoute(
+        path: TestScreen.routeName,
+        builder: (context, state) => const TestScreen(),
       ),
     ],
   );

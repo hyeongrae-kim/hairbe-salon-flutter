@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/data/datasource/consultation_remote_datasource.dart';
+import 'package:hbsalon/data/datasource/customer/customer_local_datasource.dart';
 import 'package:hbsalon/data/datasource/device/device_info_local_datasource.dart';
 import 'package:hbsalon/data/datasource/register_remote_datasource.dart';
 import 'package:hbsalon/data/dto/register/landing_view_dto.dart';
@@ -16,21 +17,33 @@ final viewRepositoryProvider = Provider<ViewRepository>((ref) {
   ConsultationRemoteDataSource consultationRemoteDataSource = ref.watch(consultationRemoteDataSourceProvider);
   RegisterRemoteDataSource registerRemoteDataSource = ref.watch(registerRemoteDataSourceProvider);
   DeviceInfoLocalDataSource deviceInfoLocalDataSource = ref.watch(deviceInfoLocalDataSourceProvider);
+  CustomerLocalDataSource customerLocalDataSource = ref.watch(customerLocalDataSourceProvider);
 
-  return ViewRepositoryImpl._(consultationRemoteDataSource, registerRemoteDataSource, deviceInfoLocalDataSource);
+  return ViewRepositoryImpl._(
+    consultationRemoteDataSource,
+    registerRemoteDataSource,
+    deviceInfoLocalDataSource,
+    customerLocalDataSource,
+  );
 });
 
 class ViewRepositoryImpl implements ViewRepository {
   final ConsultationRemoteDataSource consultationRemoteDataSource;
   final RegisterRemoteDataSource registerRemoteDataSource;
   final DeviceInfoLocalDataSource deviceInfoLocalDataSource;
+  final CustomerLocalDataSource customerLocalDataSource;
 
-  ViewRepositoryImpl._(this.consultationRemoteDataSource, this.registerRemoteDataSource, this.deviceInfoLocalDataSource);
+  ViewRepositoryImpl._(
+    this.consultationRemoteDataSource,
+    this.registerRemoteDataSource,
+    this.deviceInfoLocalDataSource,
+    this.customerLocalDataSource,
+  );
 
   @override
   Future<LandingState> getLadingView() async {
     int? deviceId = deviceInfoLocalDataSource.getDeviceId();
-    if(deviceId==null) throw Exception('local id error');
+    if (deviceId == null) throw Exception('local id error');
 
     final LandingViewDto resp = await registerRemoteDataSource.getLandingViewData(deviceId);
 
@@ -44,7 +57,7 @@ class ViewRepositoryImpl implements ViewRepository {
   @override
   Future<List<HairStyle>> getStyleSelectImages() async {
     int? deviceId = deviceInfoLocalDataSource.getDeviceId();
-    if(deviceId==null) throw Exception('local id error');
+    if (deviceId == null) throw Exception('local id error');
 
     final resp = await registerRemoteDataSource.getStylePickViewDto(deviceId);
 
@@ -56,7 +69,10 @@ class ViewRepositoryImpl implements ViewRepository {
   }
 
   @override
-  Future<HomeState> getHomeView(int customerId) async {
+  Future<HomeState> getHomeView() async {
+    int? customerId = customerLocalDataSource.getCustomerId();
+    if(customerId==null) throw Exception('cant find customer id');
+
     final resp = await consultationRemoteDataSource.getHomeViewData(customerId);
     final Salon salon = Salon(
       salonName: resp.defaultData.salonInfo.salonName,
@@ -78,7 +94,10 @@ class ViewRepositoryImpl implements ViewRepository {
   }
 
   @override
-  Future<RecommendationStyleState> getRecommendationStyleView(int customerId) async {
+  Future<RecommendationStyleState> getRecommendationStyleView() async {
+    int? customerId = customerLocalDataSource.getCustomerId();
+    if(customerId==null) throw Exception('cant find customer id');
+
     final resp = await consultationRemoteDataSource.getAiRecommendationData(customerId);
 
     return RecommendationStyleState(
@@ -88,8 +107,12 @@ class ViewRepositoryImpl implements ViewRepository {
   }
 
   @override
-  Future<StyleDetailState> getStyleDetailView(int customerId, int hairStyleId) async {
+  Future<StyleDetailState> getStyleDetailView(int hairStyleId) async {
+    int? customerId = customerLocalDataSource.getCustomerId();
+    if(customerId==null) throw Exception('cant find customer id');
+
     final resp = await consultationRemoteDataSource.getStyleViewData(customerId, hairStyleId);
+
     return StyleDetailState(
       salonImages: resp.defaultImages.salonImages.map((e) => e.imageUrl).toList(),
       designerImages: resp.defaultImages.designerImages.map((e) => e.imageUrl).toList(),

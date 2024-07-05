@@ -7,7 +7,7 @@ import 'package:hbsalon/presentation/onboarding/provider/landing_state.dart';
 abstract interface class ViewRepository {
   Future<LandingState> getLadingView();
   Future<List<HairStyle>> getStyleSelectImages();
-  Future<HomeState> getHomeView(int customerId);
-  Future<RecommendationStyleState> getRecommendationStyleView(int customerId);
-  Future<StyleDetailState> getStyleDetailView(int customerId, int hairStyleId);
+  Future<HomeState> getHomeView();
+  Future<RecommendationStyleState> getRecommendationStyleView();
+  Future<StyleDetailState> getStyleDetailView(int hairStyleId);
 }

@@ -7,6 +7,7 @@ part 'image_url_dto.freezed.dart';
 class ImageUrlDto with _$ImageUrlDto {
   factory ImageUrlDto({
     required String imageUrl,
+    bool? isFaceSwap,
   }) = _ImageUrlDto;
 
   factory ImageUrlDto.fromJson(Map<String, dynamic> json) => _$ImageUrlDtoFromJson(json);

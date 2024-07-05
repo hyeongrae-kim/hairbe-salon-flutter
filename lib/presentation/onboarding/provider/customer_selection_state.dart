@@ -1,14 +1,30 @@
-import 'dart:typed_data';
-
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hbsalon/domain/entity/hair_style.dart';
+import 'package:hbsalon/presentation/onboarding/gender.dart';
 
-part 'customer_selection_state.freezed.dart';
+class CustomerSelectionState {
+  final List<HairStyle> styleImages;
+  final String? customerPhoto;
+  final int? customerId;
+  final Gender? gender;
 
-@freezed
-class CustomerSelectionState with _$CustomerSelectionState {
-  factory CustomerSelectionState({
-    required List<HairStyle> styleImages,
-    required Uint8List? userPhoto,
-  }) = _CustomerSelectionState;
+  CustomerSelectionState({
+    required this.styleImages,
+    this.customerPhoto,
+    this.customerId,
+    this.gender,
+  });
+
+  CustomerSelectionState copyWith({
+    List<HairStyle>? styleImages,
+    String? customerPhoto,
+    int? customerId,
+    Gender? gender,
+  }) {
+    return CustomerSelectionState(
+      styleImages: styleImages ?? this.styleImages,
+      customerPhoto: customerPhoto ?? this.customerPhoto,
+      customerId: customerId ?? this.customerId,
+      gender: gender ?? this.gender,
+    );
+  }
 }
