@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:camera/camera.dart';
@@ -36,6 +37,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
 
   String? _cameraErrorMessage;
 
+  Timer? _throttle;
+
   void _setLandscapeMode() {
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.landscapeLeft,
@@ -63,6 +66,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
     WidgetsBinding.instance.removeObserver(this);
     if (controller != null) controller!.dispose();
     _setPortraitMode();
+    _throttle?.cancel();
     super.dispose();
   }
 
@@ -217,13 +221,13 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
             GestureDetector(
               onTap: () async {
                 // 사진 생성 요청 및 대기화면으로 이동
-                bool selfie = _currentCameraDescription!.lensDirection == CameraLensDirection.front;
-                await ref.read(customerViewModelProvider.notifier).addUserPhoto(File(_imageFile!.path), selfie);
+                if(_throttle != null && _throttle!.isActive) return;
+                confirmPhoto();
 
-                if(mounted){
-                  context.pop();
-                  context.push(LoadingScreen.routeName);
-                }
+                _throttle = Timer(const Duration(milliseconds: 2000), () {
+                  _throttle?.cancel();
+                  _throttle == null;
+                });
               },
               child: Text('확인', style: HbTypos.cameraTextBtn),
             ),
@@ -231,6 +235,16 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
         ),
       ),
     );
+  }
+
+  Future<void> confirmPhoto() async {
+    bool selfie = _currentCameraDescription!.lensDirection == CameraLensDirection.front;
+    await ref.read(customerViewModelProvider.notifier).addUserPhoto(File(_imageFile!.path), selfie);
+
+    if(mounted){
+      context.pop();
+      context.push(LoadingScreen.routeName);
+    }
   }
 
   Widget _controlBar() {
