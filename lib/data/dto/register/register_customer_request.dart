@@ -7,11 +7,13 @@ part 'register_customer_request.g.dart';
 class RegisterCustomerRequest {
   final int deviceId;
   final String customerFaceImageUrl;
+  final String gender;
   final List<HairStyleIdDto> preferredStyleList;
 
   RegisterCustomerRequest({
     required this.deviceId,
     required this.customerFaceImageUrl,
+    required this.gender,
     required this.preferredStyleList,
   });
 

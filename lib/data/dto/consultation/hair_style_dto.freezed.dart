@@ -21,9 +21,11 @@ HairStyleDto _$HairStyleDtoFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$HairStyleDto {
   int get hairStyleId => throw _privateConstructorUsedError;
+  String get category => throw _privateConstructorUsedError;
+  int get categoryOrder => throw _privateConstructorUsedError;
   String get styleName => throw _privateConstructorUsedError;
   int get imageCount => throw _privateConstructorUsedError;
-  String get thumbnailUrl => throw _privateConstructorUsedError;
+  List<ImageUrlDto> get imageList => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -38,7 +40,12 @@ abstract class $HairStyleDtoCopyWith<$Res> {
       _$HairStyleDtoCopyWithImpl<$Res, HairStyleDto>;
   @useResult
   $Res call(
-      {int hairStyleId, String styleName, int imageCount, String thumbnailUrl});
+      {int hairStyleId,
+      String category,
+      int categoryOrder,
+      String styleName,
+      int imageCount,
+      List<ImageUrlDto> imageList});
 }
 
 /// @nodoc
@@ -55,14 +62,24 @@ class _$HairStyleDtoCopyWithImpl<$Res, $Val extends HairStyleDto>
   @override
   $Res call({
     Object? hairStyleId = null,
+    Object? category = null,
+    Object? categoryOrder = null,
     Object? styleName = null,
     Object? imageCount = null,
-    Object? thumbnailUrl = null,
+    Object? imageList = null,
   }) {
     return _then(_value.copyWith(
       hairStyleId: null == hairStyleId
           ? _value.hairStyleId
           : hairStyleId // ignore: cast_nullable_to_non_nullable
+              as int,
+      category: null == category
+          ? _value.category
+          : category // ignore: cast_nullable_to_non_nullable
+              as String,
+      categoryOrder: null == categoryOrder
+          ? _value.categoryOrder
+          : categoryOrder // ignore: cast_nullable_to_non_nullable
               as int,
       styleName: null == styleName
           ? _value.styleName
@@ -72,10 +89,10 @@ class _$HairStyleDtoCopyWithImpl<$Res, $Val extends HairStyleDto>
           ? _value.imageCount
           : imageCount // ignore: cast_nullable_to_non_nullable
               as int,
-      thumbnailUrl: null == thumbnailUrl
-          ? _value.thumbnailUrl
-          : thumbnailUrl // ignore: cast_nullable_to_non_nullable
-              as String,
+      imageList: null == imageList
+          ? _value.imageList
+          : imageList // ignore: cast_nullable_to_non_nullable
+              as List<ImageUrlDto>,
     ) as $Val);
   }
 }
@@ -89,7 +106,12 @@ abstract class _$$HairStyleDtoImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {int hairStyleId, String styleName, int imageCount, String thumbnailUrl});
+      {int hairStyleId,
+      String category,
+      int categoryOrder,
+      String styleName,
+      int imageCount,
+      List<ImageUrlDto> imageList});
 }
 
 /// @nodoc
@@ -104,14 +126,24 @@ class __$$HairStyleDtoImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? hairStyleId = null,
+    Object? category = null,
+    Object? categoryOrder = null,
     Object? styleName = null,
     Object? imageCount = null,
-    Object? thumbnailUrl = null,
+    Object? imageList = null,
   }) {
     return _then(_$HairStyleDtoImpl(
       hairStyleId: null == hairStyleId
           ? _value.hairStyleId
           : hairStyleId // ignore: cast_nullable_to_non_nullable
+              as int,
+      category: null == category
+          ? _value.category
+          : category // ignore: cast_nullable_to_non_nullable
+              as String,
+      categoryOrder: null == categoryOrder
+          ? _value.categoryOrder
+          : categoryOrder // ignore: cast_nullable_to_non_nullable
               as int,
       styleName: null == styleName
           ? _value.styleName
@@ -121,10 +153,10 @@ class __$$HairStyleDtoImplCopyWithImpl<$Res>
           ? _value.imageCount
           : imageCount // ignore: cast_nullable_to_non_nullable
               as int,
-      thumbnailUrl: null == thumbnailUrl
-          ? _value.thumbnailUrl
-          : thumbnailUrl // ignore: cast_nullable_to_non_nullable
-              as String,
+      imageList: null == imageList
+          ? _value._imageList
+          : imageList // ignore: cast_nullable_to_non_nullable
+              as List<ImageUrlDto>,
     ));
   }
 }
@@ -134,9 +166,12 @@ class __$$HairStyleDtoImplCopyWithImpl<$Res>
 class _$HairStyleDtoImpl implements _HairStyleDto {
   _$HairStyleDtoImpl(
       {required this.hairStyleId,
+      required this.category,
+      required this.categoryOrder,
       required this.styleName,
       required this.imageCount,
-      required this.thumbnailUrl});
+      required final List<ImageUrlDto> imageList})
+      : _imageList = imageList;
 
   factory _$HairStyleDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$HairStyleDtoImplFromJson(json);
@@ -144,15 +179,24 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
   @override
   final int hairStyleId;
   @override
+  final String category;
+  @override
+  final int categoryOrder;
+  @override
   final String styleName;
   @override
   final int imageCount;
+  final List<ImageUrlDto> _imageList;
   @override
-  final String thumbnailUrl;
+  List<ImageUrlDto> get imageList {
+    if (_imageList is EqualUnmodifiableListView) return _imageList;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_imageList);
+  }
 
   @override
   String toString() {
-    return 'HairStyleDto(hairStyleId: $hairStyleId, styleName: $styleName, imageCount: $imageCount, thumbnailUrl: $thumbnailUrl)';
+    return 'HairStyleDto(hairStyleId: $hairStyleId, category: $category, categoryOrder: $categoryOrder, styleName: $styleName, imageCount: $imageCount, imageList: $imageList)';
   }
 
   @override
@@ -162,18 +206,28 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
             other is _$HairStyleDtoImpl &&
             (identical(other.hairStyleId, hairStyleId) ||
                 other.hairStyleId == hairStyleId) &&
+            (identical(other.category, category) ||
+                other.category == category) &&
+            (identical(other.categoryOrder, categoryOrder) ||
+                other.categoryOrder == categoryOrder) &&
             (identical(other.styleName, styleName) ||
                 other.styleName == styleName) &&
             (identical(other.imageCount, imageCount) ||
                 other.imageCount == imageCount) &&
-            (identical(other.thumbnailUrl, thumbnailUrl) ||
-                other.thumbnailUrl == thumbnailUrl));
+            const DeepCollectionEquality()
+                .equals(other._imageList, _imageList));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-      runtimeType, hairStyleId, styleName, imageCount, thumbnailUrl);
+      runtimeType,
+      hairStyleId,
+      category,
+      categoryOrder,
+      styleName,
+      imageCount,
+      const DeepCollectionEquality().hash(_imageList));
 
   @JsonKey(ignore: true)
   @override
@@ -192,9 +246,11 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
 abstract class _HairStyleDto implements HairStyleDto {
   factory _HairStyleDto(
       {required final int hairStyleId,
+      required final String category,
+      required final int categoryOrder,
       required final String styleName,
       required final int imageCount,
-      required final String thumbnailUrl}) = _$HairStyleDtoImpl;
+      required final List<ImageUrlDto> imageList}) = _$HairStyleDtoImpl;
 
   factory _HairStyleDto.fromJson(Map<String, dynamic> json) =
       _$HairStyleDtoImpl.fromJson;
@@ -202,11 +258,15 @@ abstract class _HairStyleDto implements HairStyleDto {
   @override
   int get hairStyleId;
   @override
+  String get category;
+  @override
+  int get categoryOrder;
+  @override
   String get styleName;
   @override
   int get imageCount;
   @override
-  String get thumbnailUrl;
+  List<ImageUrlDto> get imageList;
   @override
   @JsonKey(ignore: true)
   _$$HairStyleDtoImplCopyWith<_$HairStyleDtoImpl> get copyWith =>

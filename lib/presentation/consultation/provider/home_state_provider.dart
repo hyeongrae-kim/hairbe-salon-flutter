@@ -13,6 +13,12 @@ class HomeStateNotifier extends AsyncNotifier<HomeState>{
     return await fetchData();
   }
 
+  Future<void> updateWhenFcmArrive() async {
+    state = await AsyncValue.guard(() async {
+      return await fetchData();
+    });
+  }
+
   Future<HomeState> fetchData() async {
     final ViewRepository viewRepository = ref.read(viewRepositoryProvider);
     final resp = await viewRepository.getHomeView();

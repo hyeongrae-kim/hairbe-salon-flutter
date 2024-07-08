@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hbsalon/presentation/ui/calculate_widget_size_util.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
@@ -36,7 +37,6 @@ class _AiStyleButtonState extends State<AiStyleButton> {
           nextPage,
           duration: const Duration(milliseconds: 450),
           curve: Curves.linear,
-          // curve: Curves.easeIn,
         );
       });
     });
@@ -67,9 +67,15 @@ class _AiStyleButtonState extends State<AiStyleButton> {
                 child: SizedBox(
                   width: photoSize,
                   height: photoSize,
-                  child: Image.asset(
-                    'asset/images/editor/sample${index % 4 + 1}.png',
+                  child: CachedNetworkImage(
+                    imageUrl: widget.imageUrlList[index % widget.imageUrlList.length],
                     fit: BoxFit.cover,
+                    placeholder: (context, url) {
+                      return Container(color: HbColor.skeletonGrey);
+                    },
+                    errorWidget: (context, url, error) {
+                      return Container(color: HbColor.skeletonGrey);
+                    },
                   ),
                 ),
               );

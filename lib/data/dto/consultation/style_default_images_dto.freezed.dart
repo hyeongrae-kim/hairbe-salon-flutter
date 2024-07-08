@@ -22,7 +22,6 @@ StyleDefaultImagesDto _$StyleDefaultImagesDtoFromJson(
 /// @nodoc
 mixin _$StyleDefaultImagesDto {
   List<ImageUrlDto> get designerImages => throw _privateConstructorUsedError;
-  List<ImageUrlDto> get salonImages => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -36,7 +35,7 @@ abstract class $StyleDefaultImagesDtoCopyWith<$Res> {
           $Res Function(StyleDefaultImagesDto) then) =
       _$StyleDefaultImagesDtoCopyWithImpl<$Res, StyleDefaultImagesDto>;
   @useResult
-  $Res call({List<ImageUrlDto> designerImages, List<ImageUrlDto> salonImages});
+  $Res call({List<ImageUrlDto> designerImages});
 }
 
 /// @nodoc
@@ -54,16 +53,11 @@ class _$StyleDefaultImagesDtoCopyWithImpl<$Res,
   @override
   $Res call({
     Object? designerImages = null,
-    Object? salonImages = null,
   }) {
     return _then(_value.copyWith(
       designerImages: null == designerImages
           ? _value.designerImages
           : designerImages // ignore: cast_nullable_to_non_nullable
-              as List<ImageUrlDto>,
-      salonImages: null == salonImages
-          ? _value.salonImages
-          : salonImages // ignore: cast_nullable_to_non_nullable
               as List<ImageUrlDto>,
     ) as $Val);
   }
@@ -78,7 +72,7 @@ abstract class _$$StyleDefaultImagesDtoImplCopyWith<$Res>
       __$$StyleDefaultImagesDtoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<ImageUrlDto> designerImages, List<ImageUrlDto> salonImages});
+  $Res call({List<ImageUrlDto> designerImages});
 }
 
 /// @nodoc
@@ -94,16 +88,11 @@ class __$$StyleDefaultImagesDtoImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? designerImages = null,
-    Object? salonImages = null,
   }) {
     return _then(_$StyleDefaultImagesDtoImpl(
       designerImages: null == designerImages
           ? _value._designerImages
           : designerImages // ignore: cast_nullable_to_non_nullable
-              as List<ImageUrlDto>,
-      salonImages: null == salonImages
-          ? _value._salonImages
-          : salonImages // ignore: cast_nullable_to_non_nullable
               as List<ImageUrlDto>,
     ));
   }
@@ -112,11 +101,8 @@ class __$$StyleDefaultImagesDtoImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$StyleDefaultImagesDtoImpl implements _StyleDefaultImagesDto {
-  _$StyleDefaultImagesDtoImpl(
-      {required final List<ImageUrlDto> designerImages,
-      required final List<ImageUrlDto> salonImages})
-      : _designerImages = designerImages,
-        _salonImages = salonImages;
+  _$StyleDefaultImagesDtoImpl({required final List<ImageUrlDto> designerImages})
+      : _designerImages = designerImages;
 
   factory _$StyleDefaultImagesDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$StyleDefaultImagesDtoImplFromJson(json);
@@ -129,17 +115,9 @@ class _$StyleDefaultImagesDtoImpl implements _StyleDefaultImagesDto {
     return EqualUnmodifiableListView(_designerImages);
   }
 
-  final List<ImageUrlDto> _salonImages;
-  @override
-  List<ImageUrlDto> get salonImages {
-    if (_salonImages is EqualUnmodifiableListView) return _salonImages;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_salonImages);
-  }
-
   @override
   String toString() {
-    return 'StyleDefaultImagesDto(designerImages: $designerImages, salonImages: $salonImages)';
+    return 'StyleDefaultImagesDto(designerImages: $designerImages)';
   }
 
   @override
@@ -148,17 +126,13 @@ class _$StyleDefaultImagesDtoImpl implements _StyleDefaultImagesDto {
         (other.runtimeType == runtimeType &&
             other is _$StyleDefaultImagesDtoImpl &&
             const DeepCollectionEquality()
-                .equals(other._designerImages, _designerImages) &&
-            const DeepCollectionEquality()
-                .equals(other._salonImages, _salonImages));
+                .equals(other._designerImages, _designerImages));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_designerImages),
-      const DeepCollectionEquality().hash(_salonImages));
+      runtimeType, const DeepCollectionEquality().hash(_designerImages));
 
   @JsonKey(ignore: true)
   @override
@@ -177,8 +151,7 @@ class _$StyleDefaultImagesDtoImpl implements _StyleDefaultImagesDto {
 
 abstract class _StyleDefaultImagesDto implements StyleDefaultImagesDto {
   factory _StyleDefaultImagesDto(
-          {required final List<ImageUrlDto> designerImages,
-          required final List<ImageUrlDto> salonImages}) =
+          {required final List<ImageUrlDto> designerImages}) =
       _$StyleDefaultImagesDtoImpl;
 
   factory _StyleDefaultImagesDto.fromJson(Map<String, dynamic> json) =
@@ -186,8 +159,6 @@ abstract class _StyleDefaultImagesDto implements StyleDefaultImagesDto {
 
   @override
   List<ImageUrlDto> get designerImages;
-  @override
-  List<ImageUrlDto> get salonImages;
   @override
   @JsonKey(ignore: true)
   _$$StyleDefaultImagesDtoImplCopyWith<_$StyleDefaultImagesDtoImpl>

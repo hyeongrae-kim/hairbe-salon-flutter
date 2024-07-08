@@ -34,12 +34,17 @@ class CustomerViewModelNotifier extends Notifier<CustomerSelectionState> {
     } else {
       await ImageUtils.fixRotatedImage(imgFile);
     }
-    // registerCustomer();
+    state = state.copyWith(customerPhoto: imgFile);
   }
 
-  void registerCustomer(File imgFile) async {
+  Future<void> registerCustomer() async {
     RegisterCustomerUseCase registerCustomerUseCase = ref.read(registerCustomerUseCaseProvider);
-    final int eta = await registerCustomerUseCase(imgFile: imgFile, selectedStyle: state.styleImages.map((e) => e.id).toList());
+
+    if(state.customerPhoto==null || state.gender==null){
+
+    } else{
+      final int eta = await registerCustomerUseCase(imgFile: state.customerPhoto!, selectedStyle: state.styleImages.map((e) => e.id).toList(), gender: state.gender!);
+    }
   }
 
   void selectGender(Gender gender) {

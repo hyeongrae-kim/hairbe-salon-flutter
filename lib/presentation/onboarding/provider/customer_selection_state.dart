@@ -1,9 +1,11 @@
+import 'dart:io';
+
 import 'package:hbsalon/domain/entity/hair_style.dart';
 import 'package:hbsalon/presentation/onboarding/gender.dart';
 
 class CustomerSelectionState {
   final List<HairStyle> styleImages;
-  final String? customerPhoto;
+  final File? customerPhoto;
   final int? customerId;
   final Gender? gender;
 
@@ -16,7 +18,7 @@ class CustomerSelectionState {
 
   CustomerSelectionState copyWith({
     List<HairStyle>? styleImages,
-    String? customerPhoto,
+    File? customerPhoto,
     int? customerId,
     Gender? gender,
   }) {

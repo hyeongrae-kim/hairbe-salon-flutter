@@ -19,21 +19,21 @@ class _ConsultationRemoteDataSource implements ConsultationRemoteDataSource {
   String? baseUrl;
 
   @override
-  Future<List<RecommendationDataDto>> getAiRecommendationData(
+  Future<RecommendationDataListDto> getAiRecommendationData(
       int customerId) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<List<dynamic>>(
-        _setStreamType<List<RecommendationDataDto>>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<RecommendationDataListDto>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              '/recommendation/${customerId}',
+              '/ai-recommendation/${customerId}',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -42,10 +42,7 @@ class _ConsultationRemoteDataSource implements ConsultationRemoteDataSource {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    var value = _result.data!
-        .map((dynamic i) =>
-            RecommendationDataDto.fromJson(i as Map<String, dynamic>))
-        .toList();
+    final value = RecommendationDataListDto.fromJson(_result.data!);
     return value;
   }
 

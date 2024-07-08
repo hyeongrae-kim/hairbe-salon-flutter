@@ -13,7 +13,7 @@ _$RecommendationDataDtoImpl _$$RecommendationDataDtoImplFromJson(
       styleName: json['styleName'] as String,
       category: json['category'] as String,
       imageDataList: (json['imageDataList'] as List<dynamic>)
-          .map((e) => ImageUrlDto.fromJson(e as Map<String, dynamic>))
+          .map((e) => AiImageUrlDto.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 

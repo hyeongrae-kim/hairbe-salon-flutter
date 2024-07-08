@@ -21,7 +21,7 @@ HomeDefaultDataDto _$HomeDefaultDataDtoFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$HomeDefaultDataDto {
   SalonInfoDto get salonInfo => throw _privateConstructorUsedError;
-  List<HairStylesDto> get styles => throw _privateConstructorUsedError;
+  StylesByCategory get stylesByCategory => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -35,9 +35,10 @@ abstract class $HomeDefaultDataDtoCopyWith<$Res> {
           HomeDefaultDataDto value, $Res Function(HomeDefaultDataDto) then) =
       _$HomeDefaultDataDtoCopyWithImpl<$Res, HomeDefaultDataDto>;
   @useResult
-  $Res call({SalonInfoDto salonInfo, List<HairStylesDto> styles});
+  $Res call({SalonInfoDto salonInfo, StylesByCategory stylesByCategory});
 
   $SalonInfoDtoCopyWith<$Res> get salonInfo;
+  $StylesByCategoryCopyWith<$Res> get stylesByCategory;
 }
 
 /// @nodoc
@@ -54,17 +55,17 @@ class _$HomeDefaultDataDtoCopyWithImpl<$Res, $Val extends HomeDefaultDataDto>
   @override
   $Res call({
     Object? salonInfo = null,
-    Object? styles = null,
+    Object? stylesByCategory = null,
   }) {
     return _then(_value.copyWith(
       salonInfo: null == salonInfo
           ? _value.salonInfo
           : salonInfo // ignore: cast_nullable_to_non_nullable
               as SalonInfoDto,
-      styles: null == styles
-          ? _value.styles
-          : styles // ignore: cast_nullable_to_non_nullable
-              as List<HairStylesDto>,
+      stylesByCategory: null == stylesByCategory
+          ? _value.stylesByCategory
+          : stylesByCategory // ignore: cast_nullable_to_non_nullable
+              as StylesByCategory,
     ) as $Val);
   }
 
@@ -73,6 +74,14 @@ class _$HomeDefaultDataDtoCopyWithImpl<$Res, $Val extends HomeDefaultDataDto>
   $SalonInfoDtoCopyWith<$Res> get salonInfo {
     return $SalonInfoDtoCopyWith<$Res>(_value.salonInfo, (value) {
       return _then(_value.copyWith(salonInfo: value) as $Val);
+    });
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $StylesByCategoryCopyWith<$Res> get stylesByCategory {
+    return $StylesByCategoryCopyWith<$Res>(_value.stylesByCategory, (value) {
+      return _then(_value.copyWith(stylesByCategory: value) as $Val);
     });
   }
 }
@@ -85,10 +94,12 @@ abstract class _$$HomeDefaultDataDtoImplCopyWith<$Res>
       __$$HomeDefaultDataDtoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({SalonInfoDto salonInfo, List<HairStylesDto> styles});
+  $Res call({SalonInfoDto salonInfo, StylesByCategory stylesByCategory});
 
   @override
   $SalonInfoDtoCopyWith<$Res> get salonInfo;
+  @override
+  $StylesByCategoryCopyWith<$Res> get stylesByCategory;
 }
 
 /// @nodoc
@@ -103,17 +114,17 @@ class __$$HomeDefaultDataDtoImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? salonInfo = null,
-    Object? styles = null,
+    Object? stylesByCategory = null,
   }) {
     return _then(_$HomeDefaultDataDtoImpl(
       salonInfo: null == salonInfo
           ? _value.salonInfo
           : salonInfo // ignore: cast_nullable_to_non_nullable
               as SalonInfoDto,
-      styles: null == styles
-          ? _value._styles
-          : styles // ignore: cast_nullable_to_non_nullable
-              as List<HairStylesDto>,
+      stylesByCategory: null == stylesByCategory
+          ? _value.stylesByCategory
+          : stylesByCategory // ignore: cast_nullable_to_non_nullable
+              as StylesByCategory,
     ));
   }
 }
@@ -122,25 +133,19 @@ class __$$HomeDefaultDataDtoImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$HomeDefaultDataDtoImpl implements _HomeDefaultDataDto {
   _$HomeDefaultDataDtoImpl(
-      {required this.salonInfo, required final List<HairStylesDto> styles})
-      : _styles = styles;
+      {required this.salonInfo, required this.stylesByCategory});
 
   factory _$HomeDefaultDataDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$HomeDefaultDataDtoImplFromJson(json);
 
   @override
   final SalonInfoDto salonInfo;
-  final List<HairStylesDto> _styles;
   @override
-  List<HairStylesDto> get styles {
-    if (_styles is EqualUnmodifiableListView) return _styles;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_styles);
-  }
+  final StylesByCategory stylesByCategory;
 
   @override
   String toString() {
-    return 'HomeDefaultDataDto(salonInfo: $salonInfo, styles: $styles)';
+    return 'HomeDefaultDataDto(salonInfo: $salonInfo, stylesByCategory: $stylesByCategory)';
   }
 
   @override
@@ -150,13 +155,13 @@ class _$HomeDefaultDataDtoImpl implements _HomeDefaultDataDto {
             other is _$HomeDefaultDataDtoImpl &&
             (identical(other.salonInfo, salonInfo) ||
                 other.salonInfo == salonInfo) &&
-            const DeepCollectionEquality().equals(other._styles, _styles));
+            (identical(other.stylesByCategory, stylesByCategory) ||
+                other.stylesByCategory == stylesByCategory));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, salonInfo, const DeepCollectionEquality().hash(_styles));
+  int get hashCode => Object.hash(runtimeType, salonInfo, stylesByCategory);
 
   @JsonKey(ignore: true)
   @override
@@ -175,8 +180,9 @@ class _$HomeDefaultDataDtoImpl implements _HomeDefaultDataDto {
 
 abstract class _HomeDefaultDataDto implements HomeDefaultDataDto {
   factory _HomeDefaultDataDto(
-      {required final SalonInfoDto salonInfo,
-      required final List<HairStylesDto> styles}) = _$HomeDefaultDataDtoImpl;
+          {required final SalonInfoDto salonInfo,
+          required final StylesByCategory stylesByCategory}) =
+      _$HomeDefaultDataDtoImpl;
 
   factory _HomeDefaultDataDto.fromJson(Map<String, dynamic> json) =
       _$HomeDefaultDataDtoImpl.fromJson;
@@ -184,7 +190,7 @@ abstract class _HomeDefaultDataDto implements HomeDefaultDataDto {
   @override
   SalonInfoDto get salonInfo;
   @override
-  List<HairStylesDto> get styles;
+  StylesByCategory get stylesByCategory;
   @override
   @JsonKey(ignore: true)
   _$$HomeDefaultDataDtoImplCopyWith<_$HomeDefaultDataDtoImpl> get copyWith =>

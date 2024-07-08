@@ -8,6 +8,7 @@ part 'home_state.freezed.dart';
 class HomeState with _$HomeState {
   factory HomeState({
     required Salon salon,
+    required List<String> categories,
     required List<HairStyleCategory> styles,
     required List<String> customerImages,
   }) = _HomeState;

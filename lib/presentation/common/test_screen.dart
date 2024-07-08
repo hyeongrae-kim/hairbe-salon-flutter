@@ -12,7 +12,7 @@ class TestScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final customer = ref.read(customerViewModelProvider);
     return Scaffold(
-      body: Image.file(File(customer.customerPhoto!)),
+      body: Image.network('REDACTED_S3_URL'),
     );
   }
 }

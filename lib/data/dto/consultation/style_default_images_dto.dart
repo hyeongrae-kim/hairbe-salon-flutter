@@ -8,7 +8,6 @@ part 'style_default_images_dto.freezed.dart';
 class StyleDefaultImagesDto with _$StyleDefaultImagesDto {
   factory StyleDefaultImagesDto({
     required List<ImageUrlDto> designerImages,
-    required List<ImageUrlDto> salonImages,
   }) = _StyleDefaultImagesDto;
 
   factory StyleDefaultImagesDto.fromJson(Map<String, dynamic> json) => _$StyleDefaultImagesDtoFromJson(json);

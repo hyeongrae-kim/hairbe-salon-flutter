@@ -12,14 +12,10 @@ _$StyleDefaultImagesDtoImpl _$$StyleDefaultImagesDtoImplFromJson(
       designerImages: (json['designerImages'] as List<dynamic>)
           .map((e) => ImageUrlDto.fromJson(e as Map<String, dynamic>))
           .toList(),
-      salonImages: (json['salonImages'] as List<dynamic>)
-          .map((e) => ImageUrlDto.fromJson(e as Map<String, dynamic>))
-          .toList(),
     );
 
 Map<String, dynamic> _$$StyleDefaultImagesDtoImplToJson(
         _$StyleDefaultImagesDtoImpl instance) =>
     <String, dynamic>{
       'designerImages': instance.designerImages,
-      'salonImages': instance.salonImages,
     };

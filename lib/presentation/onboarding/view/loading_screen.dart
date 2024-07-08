@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/common/test_screen.dart';
 import 'package:hbsalon/presentation/consultation/view/home_screen.dart';
+import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
-class LoadingScreen extends StatefulWidget {
+class LoadingScreen extends ConsumerStatefulWidget {
   static String get routeName => '/loading';
 
   const LoadingScreen({super.key});
 
   @override
-  State<LoadingScreen> createState() => _LoadingScreenState();
+  ConsumerState<LoadingScreen> createState() => _LoadingScreenState();
 }
 
-class _LoadingScreenState extends State<LoadingScreen> {
+class _LoadingScreenState extends ConsumerState<LoadingScreen> {
   bool _isReady = false;
 
   @override
@@ -28,8 +30,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
     setState(() {
       _isReady = true;
     });
-    await Future.delayed(const Duration(milliseconds: 2000));
-    if(mounted) context.push(HomeScreen.routeName);
+    ref.read(customerViewModelProvider.notifier).registerCustomer();
   }
 
   @override

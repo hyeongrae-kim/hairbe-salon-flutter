@@ -31,7 +31,9 @@ abstract class RegisterRemoteDataSource {
   );
 
   @GET('/face-upload-url/{deviceId}')
-  Future<PhotoUploadUrlDto> getPhotoUploadUrl();
+  Future<PhotoUploadUrlDto> getPhotoUploadUrl(
+    @Path() int deviceId,
+  );
 
   @POST('/customer')
   Future<RegisterCustomerResponse> registerCustomer({

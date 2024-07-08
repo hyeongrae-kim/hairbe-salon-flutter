@@ -5,6 +5,7 @@ import 'package:hbsalon/core/dio/dio.dart';
 import 'package:hbsalon/data/dto/consultation/home_view_response_dto.dart';
 import 'package:hbsalon/data/dto/consultation/recommendation_data_dto.dart';
 import 'package:hbsalon/data/dto/consultation/style_view_response_dto.dart';
+import 'package:hbsalon/data/dto/consultation/recommendation_data_list_dto.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'consultation_remote_datasource.g.dart';
@@ -18,8 +19,8 @@ final consultationRemoteDataSourceProvider = Provider((ref) {
 abstract class ConsultationRemoteDataSource {
   factory ConsultationRemoteDataSource(Dio dio, {String baseUrl}) = _ConsultationRemoteDataSource;
 
-  @GET('/recommendation/{customerId}')
-  Future<List<RecommendationDataDto>> getAiRecommendationData(
+  @GET('/ai-recommendation/{customerId}')
+  Future<RecommendationDataListDto> getAiRecommendationData(
     @Path() int customerId,
   );
 

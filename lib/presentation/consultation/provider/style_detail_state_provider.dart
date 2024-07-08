@@ -1,21 +1,26 @@
-
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/data/repository/view_repository_impl.dart';
 import 'package:hbsalon/presentation/consultation/provider/style_detail_state.dart';
 
-final styleDetailStateProvider = AsyncNotifierProvider<StyleDetailStateNotifier, StyleDetailState>(StyleDetailStateNotifier.new);
+final styleDetailStateProvider = AutoDisposeAsyncNotifierProviderFamily<StyleDetailStateNotifier, StyleDetailState, int>(StyleDetailStateNotifier.new);
 
-class StyleDetailStateNotifier extends AsyncNotifier<StyleDetailState> {
+class StyleDetailStateNotifier extends AutoDisposeFamilyAsyncNotifier<StyleDetailState, int> {
   @override
-  FutureOr<StyleDetailState> build() async {
-    return await fetchData();
+  FutureOr<StyleDetailState> build(int arg) async {
+    return await fetchData(arg);
   }
 
-  Future<StyleDetailState> fetchData() async {
+  Future<StyleDetailState> fetchData(int id) async {
     final viewRepository = ref.read(viewRepositoryProvider);
-    final resp = await viewRepository.getStyleDetailView(1);
+    final resp = await viewRepository.getStyleDetailView(id);
     return resp;
+  }
+
+  Future<void> updatePateWhenFcmArrive(int id) async {
+    state = await AsyncValue.guard(() async {
+      return await fetchData(id);
+    });
   }
 }

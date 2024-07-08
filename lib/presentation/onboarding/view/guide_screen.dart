@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/common/camera_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/photo_guide_dialog.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
 import 'package:hbsalon/presentation/ui/size/hb_round.dart';
@@ -112,7 +113,7 @@ class _GuideScreenState extends State<GuideScreen> {
           left: 24.0,
           child: HbResponsiveButton(
             onTap: () {
-              if (landscape) context.push(CameraScreen.routeName);
+              if (landscape) context.push(PhotoGuideDialog.routeName);
             },
             borderRadius: HbRound.borderRadiusL,
             color: landscape ? HbColor.primaryColor : HbColor.unableBtnDark,
