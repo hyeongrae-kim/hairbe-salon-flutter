@@ -180,15 +180,18 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
               onTap: () => context.push('/style_detail/${hairStyle.id}/${hairStyle.styleName}'),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 10.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      hairStyle.styleName,
-                      style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
-                    ),
-                    const Icon(Icons.chevron_right_rounded, size: 30.0, color: Colors.black),
-                  ],
+                child: Container(
+                  color: Colors.transparent,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        hairStyle.styleName,
+                        style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
+                      ),
+                      const Icon(Icons.chevron_right_rounded, size: 30.0, color: Colors.black),
+                    ],
+                  ),
                 ),
               ),
             ),
