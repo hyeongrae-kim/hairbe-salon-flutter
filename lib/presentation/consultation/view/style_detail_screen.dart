@@ -1,46 +1,79 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hbsalon/presentation/consultation/component/image_list_item.dart';
+import 'package:hbsalon/presentation/consultation/provider/style_detail_state.dart';
+import 'package:hbsalon/presentation/consultation/provider/style_detail_state_provider.dart';
+import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_header.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
 import 'package:hbsalon/presentation/ui/size/hb_round.dart';
-import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
+import 'package:shimmer/shimmer.dart';
 
-class StyleDetailScreen extends StatelessWidget {
-  static String get routeName => '/style_detail';
+class StyleDetailScreen extends ConsumerWidget {
+  final int styleId;
+  final String styleName;
 
-  const StyleDetailScreen({super.key});
+  static String get routeName => '/style_detail/:id/:styleName';
+
+  const StyleDetailScreen({
+    required this.styleId,
+    required this.styleName,
+    super.key,
+  });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final viewState = ref.watch(styleDetailStateProvider(styleId));
+
+    switch (viewState) {
+      case AsyncData(:final value):
+        return _detailView(value);
+      case AsyncError():
+        return const ErrorScreen();
+      case _:
+        return const Scaffold(
+          appBar: null,
+          backgroundColor: Colors.white,
+          body: Center(child: CircularProgressIndicator(color: Colors.black)),
+        );
+    }
+  }
+
+  Widget _detailView(StyleDetailState styleDetailState) {
+    final bool generated = styleDetailState.customerImages.isNotEmpty;
+    final String guide = generated ? '$styleName을 한 내 모습을 생성했어요' : '$styleName을 한 내 모습을 생성했어요';
+    final String buttonName = generated ? '$styleName 사진 추가 생성하기' : '$styleName을 한 내 사진 생성해보기';
+
     return Scaffold(
       body: Column(
         children: [
-          const HbHeader(title: '레이어드컷'),
+          HbHeader(title: styleName),
           Expanded(
             child: CustomScrollView(
               slivers: [
-                const SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
-                    child: Text(
-                      '레이어드 컷을 한 내 모습을 생성하고 있어요',
-                      style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ),
-                _generatedImgList(),
-                _button(),
+                if (generated)
+                  SliverToBoxAdapter(
+                      child: Padding(
+                          padding: const EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
+                          child: Text(
+                            guide,
+                            style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
+                          ))),
+                if (generated) _generatedImgList(styleDetailState.customerImages),
+                _button(buttonName),
                 _listDivider(),
-                const SliverToBoxAdapter(
+                SliverToBoxAdapter(
                   child: Padding(
-                    padding: EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
+                    padding: const EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
                     child: Text(
-                      '무이 대치본점의 다양한 레이어드 컷 스타일을 확인해보세요',
-                      style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
+                      '다양한 $styleName 스타일을 확인해보세요',
+                      style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
                     ),
                   ),
                 ),
-                _designerPhotoGridView(),
+                _designerPhotoGridView(styleDetailState.designerImages),
                 const SliverToBoxAdapter(child: SizedBox(height: 100.0)),
               ],
             ),
@@ -59,34 +92,41 @@ class StyleDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _generatedImgList() {
+  Widget _generatedImgList(List<String> images) {
     return SliverToBoxAdapter(
-      child: SizedBox(
-        height: 300.0,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          itemBuilder: (context, index) {
-            return Container(
-              width: 300.0,
-              height: 300.0,
-              color: HbColor.midGrey,
-            );
-          },
-          separatorBuilder: (_, index) => const SizedBox(width: 10.0),
-          itemCount: 8,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: SizedBox(
+          height: 300.0,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemBuilder: (context, index) {
+              final url = images.length > index ? images[index] : "";
+              if (url.isEmpty) {
+                return Shimmer(
+                  gradient: HbColor.shimmerGradient,
+                  child: Container(width: 300.0, height: 300.0, color: HbColor.lightGrey),
+                );
+              } else {
+                return ImageListItem(imageUrl: images[index], width: 300.0);
+              }
+            },
+            separatorBuilder: (_, index) => const SizedBox(width: 10.0),
+            itemCount: 16,
+          ),
         ),
       ),
     );
   }
 
-  Widget _button() {
+  Widget _button(String buttonName) {
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
         child: HbResponsiveButton(
           onTap: () {},
           color: Colors.black,
-          btnText: '샘플 버튼',
+          btnText: buttonName,
           borderRadius: HbRound.borderRadiusL,
           btnTextStyle: const TextStyle(
             fontSize: 17.0,
@@ -99,17 +139,20 @@ class StyleDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _designerPhotoGridView() {
+  Widget _designerPhotoGridView(List<String> images) {
     return SliverGrid(
       delegate: SliverChildBuilderDelegate(
         (context, index) {
-          return Container(
-            decoration: BoxDecoration(
-              color: HbColor.midGrey,
-            ),
+          return CachedNetworkImage(
+            imageUrl: images[index],
+            fit: BoxFit.cover,
+            placeholder: (context, url) => Container(color: HbColor.skeletonGrey),
+            errorWidget: (context, url, error) {
+              return Container(color: HbColor.skeletonGrey);
+            },
           );
         },
-        childCount: 20,
+        childCount: images.length,
       ),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 4,

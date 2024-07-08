@@ -70,51 +70,68 @@ class ViewRepositoryImpl implements ViewRepository {
 
   @override
   Future<HomeState> getHomeView() async {
-    int? customerId = customerLocalDataSource.getCustomerId();
-    if(customerId==null) throw Exception('cant find customer id');
+    try {
+      int? customerId = customerLocalDataSource.getCustomerId();
+      if (customerId == null) throw Exception('cant find customer id');
 
-    final resp = await consultationRemoteDataSource.getHomeViewData(customerId);
-    final Salon salon = Salon(
-      salonName: resp.defaultData.salonInfo.salonName,
-      designerName: resp.defaultData.salonInfo.designerName,
-      description: resp.defaultData.salonInfo.description,
-    );
+      final resp = await consultationRemoteDataSource.getHomeViewData(customerId);
+      final Salon salon = Salon(
+        salonName: resp.defaultData.salonInfo.salonName,
+        backgroundImageUrl: resp.defaultData.salonInfo.backgroundImageUrl,
+        designerName: resp.defaultData.salonInfo.designerName,
+        description: resp.defaultData.salonInfo.description,
+      );
+      final List<String> categories = resp.defaultData.stylesByCategory.categoryList;
+      final List<HairStyleCategory> styles = categories
+          .map((category) => HairStyleCategory(
+                category: category,
+                styleList: resp.defaultData.stylesByCategory.styleList
+                    .where((element) => element.category == category)
+                    .toList()
+                    .map((e) => HairStyle(id: e.hairStyleId, styleName: e.styleName, imageUrlList: e.imageList.map((e) => e.imageUrl).toList()))
+                    .toList(),
+              ))
+          .toList();
 
-    final List<HairStyleCategory> styles = resp.defaultData.styles
-        .map((e) => HairStyleCategory(
-            category: e.category,
-            styleList: e.styleList
-                .map((style) => HairStyle(id: style.hairStyleId, styleName: style.styleName, imageUrlList: [style.thumbnailUrl]))
-                .toList()))
-        .toList();
+      final List<String> customerImages = resp.customerImages.map((e) => e.imageUrl).toList();
 
-    final List<String> customerImages = resp.customerImages.map((e) => e.imageUrl).toList();
-
-    return HomeState(salon: salon, styles: styles, customerImages: customerImages);
+      return HomeState(
+        salon: salon,
+        styles: styles,
+        customerImages: customerImages,
+        categories: categories,
+      );
+    } catch (e) {
+      print(e);
+      throw Exception(e);
+    }
   }
 
   @override
   Future<RecommendationStyleState> getRecommendationStyleView() async {
-    int? customerId = customerLocalDataSource.getCustomerId();
-    if(customerId==null) throw Exception('cant find customer id');
+    try {
+      int? customerId = customerLocalDataSource.getCustomerId();
+      if (customerId == null) throw Exception('cant find customer id');
 
-    final resp = await consultationRemoteDataSource.getAiRecommendationData(customerId);
+      final resp = await consultationRemoteDataSource.getAiRecommendationData(customerId);
 
-    return RecommendationStyleState(
-        recommendationStyles: resp
-            .map((e) => HairStyle(id: e.hairStyleId, styleName: e.styleName, imageUrlList: e.imageDataList.map((data) => data.imageUrl).toList()))
-            .toList());
+      return RecommendationStyleState(
+          recommendationStyles: resp.recommendationDataList
+              .map((e) => HairStyle(id: e.hairStyleId, styleName: e.styleName, imageUrlList: e.imageDataList.map((data) => data.imageUrl).toList()))
+              .toList());
+    } catch (e) {
+      rethrow;
+    }
   }
 
   @override
   Future<StyleDetailState> getStyleDetailView(int hairStyleId) async {
     int? customerId = customerLocalDataSource.getCustomerId();
-    if(customerId==null) throw Exception('cant find customer id');
+    if (customerId == null) throw Exception('cant find customer id');
 
     final resp = await consultationRemoteDataSource.getStyleViewData(customerId, hairStyleId);
 
     return StyleDetailState(
-      salonImages: resp.defaultImages.salonImages.map((e) => e.imageUrl).toList(),
       designerImages: resp.defaultImages.designerImages.map((e) => e.imageUrl).toList(),
       customerImages: resp.customerImages.map((e) => e.imageUrl).toList(),
     );

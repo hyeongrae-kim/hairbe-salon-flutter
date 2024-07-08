@@ -8,6 +8,7 @@ import 'package:hbsalon/presentation/consultation/view/recommended_style_screen.
 import 'package:hbsalon/presentation/consultation/view/style_detail_screen.dart';
 import 'package:hbsalon/presentation/onboarding/view/guide_screen.dart';
 import 'package:hbsalon/presentation/onboarding/view/loading_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/photo_guide_dialog.dart';
 import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
 
 import '../../initialize/app_startup_provider.dart';
@@ -66,7 +67,11 @@ final routeProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: StyleDetailScreen.routeName,
-        builder: (context, state) => const StyleDetailScreen(),
+        builder: (context, state) {
+          final id = state.pathParameters['id']!;
+          final styleName = state.pathParameters['styleName']!;
+          return StyleDetailScreen(styleId: int.parse(id), styleName: styleName);
+        },
       ),
       GoRoute(
         path: LoadingScreen.routeName,
@@ -75,6 +80,10 @@ final routeProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: TestScreen.routeName,
         builder: (context, state) => const TestScreen(),
+      ),
+      GoRoute(
+        path: PhotoGuideDialog.routeName,
+        builder: (context, state) => const PhotoGuideDialog(),
       ),
     ],
   );

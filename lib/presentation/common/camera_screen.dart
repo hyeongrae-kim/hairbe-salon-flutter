@@ -218,10 +218,12 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
               onTap: () async {
                 // 사진 생성 요청 및 대기화면으로 이동
                 bool selfie = _currentCameraDescription!.lensDirection == CameraLensDirection.front;
-                ref.read(customerViewModelProvider.notifier).addUserPhoto(File(_imageFile!.path), selfie);
+                await ref.read(customerViewModelProvider.notifier).addUserPhoto(File(_imageFile!.path), selfie);
 
-                context.pop();
-                context.push(LoadingScreen.routeName);
+                if(mounted){
+                  context.pop();
+                  context.push(LoadingScreen.routeName);
+                }
               },
               child: Text('확인', style: HbTypos.cameraTextBtn),
             ),

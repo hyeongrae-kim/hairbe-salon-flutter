@@ -2,6 +2,12 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/core/router/route_provider.dart';
+import 'package:hbsalon/presentation/consultation/provider/home_state_provider.dart';
+import 'package:hbsalon/presentation/consultation/provider/recommendation_style_state_provider.dart';
+import 'package:hbsalon/presentation/consultation/provider/style_detail_state_provider.dart';
+import 'package:hbsalon/presentation/consultation/view/home_screen.dart';
+import 'package:hbsalon/presentation/consultation/view/recommended_style_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/loading_screen.dart';
 
 final notificationProvider = Provider<NotificationService>((ref) {
   final goRouter = ref.watch(routeProvider);
@@ -28,6 +34,24 @@ class NotificationService {
   }
 
   Future<void> _onForegroundMessage(RemoteMessage message) async {
+    final currentRoutePath = _goRouter.routerDelegate.currentConfiguration.matches.last.matchedLocation;
 
+    if(message.notification != null){
+      if(currentRoutePath == LoadingScreen.routeName){
+        _goRouter.push(HomeScreen.routeName);
+        return;
+      }
+      if(_ref.read(recommendationStyleStateProvider).hasValue){
+        _ref.read(recommendationStyleStateProvider.notifier).updateWhenFcmArrive();
+      }
+      if(currentRoutePath.contains('/style_detail')){
+        final regex = RegExp(r'/style_detail/(\d+)/');
+        final match = regex.firstMatch(currentRoutePath);
+        final int? styleId = match != null ? int.tryParse(match.group(1)!) : null;
+        if(styleId!=null && _ref.read(styleDetailStateProvider(styleId)).hasValue){
+          _ref.read(styleDetailStateProvider(styleId).notifier).updatePateWhenFcmArrive(styleId);
+        }
+      }
+    }
   }
 }

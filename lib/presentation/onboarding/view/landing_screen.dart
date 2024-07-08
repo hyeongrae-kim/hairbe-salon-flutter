@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hbsalon/core/notification/notification_service.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/onboarding/gender.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
 import 'package:hbsalon/presentation/onboarding/provider/landing_state_provider.dart';
+import 'package:hbsalon/presentation/onboarding/view/guide_screen.dart';
 import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
@@ -37,6 +39,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
     super.initState();
     _setPortraitMode();
     WakelockPlus.enable();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(notificationProvider).initialize();
+    });
   }
 
   @override
@@ -44,6 +49,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
     String backgroundImg = '';
     String logoImg = ' ';
     String description = ' ';
+    final notification = ref.watch(notificationProvider);
     final landingState = ref.watch(landingStateProvider);
 
     switch (landingState) {
@@ -54,10 +60,10 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
       case AsyncError():
         return const ErrorScreen();
       case _:
-        return Scaffold(
+        return const Scaffold(
           appBar: null,
-          backgroundColor: HbColor.primaryColor,
-          body: const Center(child: CircularProgressIndicator(color: Colors.white)),
+          backgroundColor: Colors.black,
+          body: Center(child: CircularProgressIndicator(color: Colors.white)),
         );
     }
 
@@ -81,7 +87,16 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
     } else {
       return Stack(
         children: [
-          CachedNetworkImage(imageUrl: backgroundImageUrl, width: double.infinity, height: screenH / 2, fit: BoxFit.cover),
+          CachedNetworkImage(
+            imageUrl: backgroundImageUrl,
+            width: double.infinity,
+            height: screenH / 2,
+            fit: BoxFit.cover,
+            placeholder: (context, url) => Container(color: HbColor.skeletonGrey),
+            errorWidget: (context, url, error) {
+              return Container(color: HbColor.skeletonGrey);
+            },
+          ),
           Positioned.fill(
               child: Container(
                   decoration: BoxDecoration(
@@ -111,7 +126,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 child: HbResponsiveButton(
                   onTap: () {
                     ref.read(customerViewModelProvider.notifier).selectGender(Gender.woman);
-                    context.push(SelectStyleScreen.routeName);
+                    context.push(GuideScreen.routeName);
                   },
                   btnText: '여자 헤어상담 하러가기',
                   color: Colors.black,
@@ -125,12 +140,12 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 child: HbResponsiveButton(
                   onTap: () {
                     ref.read(customerViewModelProvider.notifier).selectGender(Gender.man);
-                    context.push(SelectStyleScreen.routeName);
+                    context.push(GuideScreen.routeName);
                   },
                   btnText: '남자 헤어상담 하러가기',
-                  color: HbColor.midGrey,
+                  color: Colors.black,
                   borderRadius: HbRound.borderRadiusL,
-                  btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.black),
+                  btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
                   btnSize: HbSize.btnS.size,
                 )),
           ],

@@ -23,6 +23,7 @@ mixin _$SalonInfoDto {
   String get description => throw _privateConstructorUsedError;
   String get salonName => throw _privateConstructorUsedError;
   String get designerName => throw _privateConstructorUsedError;
+  String get backgroundImageUrl => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -36,7 +37,11 @@ abstract class $SalonInfoDtoCopyWith<$Res> {
           SalonInfoDto value, $Res Function(SalonInfoDto) then) =
       _$SalonInfoDtoCopyWithImpl<$Res, SalonInfoDto>;
   @useResult
-  $Res call({String description, String salonName, String designerName});
+  $Res call(
+      {String description,
+      String salonName,
+      String designerName,
+      String backgroundImageUrl});
 }
 
 /// @nodoc
@@ -55,6 +60,7 @@ class _$SalonInfoDtoCopyWithImpl<$Res, $Val extends SalonInfoDto>
     Object? description = null,
     Object? salonName = null,
     Object? designerName = null,
+    Object? backgroundImageUrl = null,
   }) {
     return _then(_value.copyWith(
       description: null == description
@@ -69,6 +75,10 @@ class _$SalonInfoDtoCopyWithImpl<$Res, $Val extends SalonInfoDto>
           ? _value.designerName
           : designerName // ignore: cast_nullable_to_non_nullable
               as String,
+      backgroundImageUrl: null == backgroundImageUrl
+          ? _value.backgroundImageUrl
+          : backgroundImageUrl // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -81,7 +91,11 @@ abstract class _$$SalonInfoDtoImplCopyWith<$Res>
       __$$SalonInfoDtoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String description, String salonName, String designerName});
+  $Res call(
+      {String description,
+      String salonName,
+      String designerName,
+      String backgroundImageUrl});
 }
 
 /// @nodoc
@@ -98,6 +112,7 @@ class __$$SalonInfoDtoImplCopyWithImpl<$Res>
     Object? description = null,
     Object? salonName = null,
     Object? designerName = null,
+    Object? backgroundImageUrl = null,
   }) {
     return _then(_$SalonInfoDtoImpl(
       description: null == description
@@ -112,6 +127,10 @@ class __$$SalonInfoDtoImplCopyWithImpl<$Res>
           ? _value.designerName
           : designerName // ignore: cast_nullable_to_non_nullable
               as String,
+      backgroundImageUrl: null == backgroundImageUrl
+          ? _value.backgroundImageUrl
+          : backgroundImageUrl // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -122,7 +141,8 @@ class _$SalonInfoDtoImpl implements _SalonInfoDto {
   _$SalonInfoDtoImpl(
       {required this.description,
       required this.salonName,
-      required this.designerName});
+      required this.designerName,
+      required this.backgroundImageUrl});
 
   factory _$SalonInfoDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$SalonInfoDtoImplFromJson(json);
@@ -133,10 +153,12 @@ class _$SalonInfoDtoImpl implements _SalonInfoDto {
   final String salonName;
   @override
   final String designerName;
+  @override
+  final String backgroundImageUrl;
 
   @override
   String toString() {
-    return 'SalonInfoDto(description: $description, salonName: $salonName, designerName: $designerName)';
+    return 'SalonInfoDto(description: $description, salonName: $salonName, designerName: $designerName, backgroundImageUrl: $backgroundImageUrl)';
   }
 
   @override
@@ -149,13 +171,15 @@ class _$SalonInfoDtoImpl implements _SalonInfoDto {
             (identical(other.salonName, salonName) ||
                 other.salonName == salonName) &&
             (identical(other.designerName, designerName) ||
-                other.designerName == designerName));
+                other.designerName == designerName) &&
+            (identical(other.backgroundImageUrl, backgroundImageUrl) ||
+                other.backgroundImageUrl == backgroundImageUrl));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, description, salonName, designerName);
+  int get hashCode => Object.hash(
+      runtimeType, description, salonName, designerName, backgroundImageUrl);
 
   @JsonKey(ignore: true)
   @override
@@ -175,7 +199,8 @@ abstract class _SalonInfoDto implements SalonInfoDto {
   factory _SalonInfoDto(
       {required final String description,
       required final String salonName,
-      required final String designerName}) = _$SalonInfoDtoImpl;
+      required final String designerName,
+      required final String backgroundImageUrl}) = _$SalonInfoDtoImpl;
 
   factory _SalonInfoDto.fromJson(Map<String, dynamic> json) =
       _$SalonInfoDtoImpl.fromJson;
@@ -186,6 +211,8 @@ abstract class _SalonInfoDto implements SalonInfoDto {
   String get salonName;
   @override
   String get designerName;
+  @override
+  String get backgroundImageUrl;
   @override
   @JsonKey(ignore: true)
   _$$SalonInfoDtoImplCopyWith<_$SalonInfoDtoImpl> get copyWith =>

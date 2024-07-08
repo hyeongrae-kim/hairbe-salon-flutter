@@ -16,7 +16,6 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$StyleDetailState {
-  List<String> get salonImages => throw _privateConstructorUsedError;
   List<String> get designerImages => throw _privateConstructorUsedError;
   List<String> get customerImages => throw _privateConstructorUsedError;
 
@@ -31,10 +30,7 @@ abstract class $StyleDetailStateCopyWith<$Res> {
           StyleDetailState value, $Res Function(StyleDetailState) then) =
       _$StyleDetailStateCopyWithImpl<$Res, StyleDetailState>;
   @useResult
-  $Res call(
-      {List<String> salonImages,
-      List<String> designerImages,
-      List<String> customerImages});
+  $Res call({List<String> designerImages, List<String> customerImages});
 }
 
 /// @nodoc
@@ -50,15 +46,10 @@ class _$StyleDetailStateCopyWithImpl<$Res, $Val extends StyleDetailState>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? salonImages = null,
     Object? designerImages = null,
     Object? customerImages = null,
   }) {
     return _then(_value.copyWith(
-      salonImages: null == salonImages
-          ? _value.salonImages
-          : salonImages // ignore: cast_nullable_to_non_nullable
-              as List<String>,
       designerImages: null == designerImages
           ? _value.designerImages
           : designerImages // ignore: cast_nullable_to_non_nullable
@@ -79,10 +70,7 @@ abstract class _$$StyleDetailStateImplCopyWith<$Res>
       __$$StyleDetailStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {List<String> salonImages,
-      List<String> designerImages,
-      List<String> customerImages});
+  $Res call({List<String> designerImages, List<String> customerImages});
 }
 
 /// @nodoc
@@ -96,15 +84,10 @@ class __$$StyleDetailStateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? salonImages = null,
     Object? designerImages = null,
     Object? customerImages = null,
   }) {
     return _then(_$StyleDetailStateImpl(
-      salonImages: null == salonImages
-          ? _value._salonImages
-          : salonImages // ignore: cast_nullable_to_non_nullable
-              as List<String>,
       designerImages: null == designerImages
           ? _value._designerImages
           : designerImages // ignore: cast_nullable_to_non_nullable
@@ -121,20 +104,10 @@ class __$$StyleDetailStateImplCopyWithImpl<$Res>
 
 class _$StyleDetailStateImpl implements _StyleDetailState {
   _$StyleDetailStateImpl(
-      {required final List<String> salonImages,
-      required final List<String> designerImages,
+      {required final List<String> designerImages,
       required final List<String> customerImages})
-      : _salonImages = salonImages,
-        _designerImages = designerImages,
+      : _designerImages = designerImages,
         _customerImages = customerImages;
-
-  final List<String> _salonImages;
-  @override
-  List<String> get salonImages {
-    if (_salonImages is EqualUnmodifiableListView) return _salonImages;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_salonImages);
-  }
 
   final List<String> _designerImages;
   @override
@@ -154,7 +127,7 @@ class _$StyleDetailStateImpl implements _StyleDetailState {
 
   @override
   String toString() {
-    return 'StyleDetailState(salonImages: $salonImages, designerImages: $designerImages, customerImages: $customerImages)';
+    return 'StyleDetailState(designerImages: $designerImages, customerImages: $customerImages)';
   }
 
   @override
@@ -162,8 +135,6 @@ class _$StyleDetailStateImpl implements _StyleDetailState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$StyleDetailStateImpl &&
-            const DeepCollectionEquality()
-                .equals(other._salonImages, _salonImages) &&
             const DeepCollectionEquality()
                 .equals(other._designerImages, _designerImages) &&
             const DeepCollectionEquality()
@@ -173,7 +144,6 @@ class _$StyleDetailStateImpl implements _StyleDetailState {
   @override
   int get hashCode => Object.hash(
       runtimeType,
-      const DeepCollectionEquality().hash(_salonImages),
       const DeepCollectionEquality().hash(_designerImages),
       const DeepCollectionEquality().hash(_customerImages));
 
@@ -187,12 +157,9 @@ class _$StyleDetailStateImpl implements _StyleDetailState {
 
 abstract class _StyleDetailState implements StyleDetailState {
   factory _StyleDetailState(
-      {required final List<String> salonImages,
-      required final List<String> designerImages,
+      {required final List<String> designerImages,
       required final List<String> customerImages}) = _$StyleDetailStateImpl;
 
-  @override
-  List<String> get salonImages;
   @override
   List<String> get designerImages;
   @override

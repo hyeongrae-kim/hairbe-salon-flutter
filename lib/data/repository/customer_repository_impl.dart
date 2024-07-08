@@ -5,6 +5,7 @@ import 'package:hbsalon/data/datasource/register_remote_datasource.dart';
 import 'package:hbsalon/data/dto/register/hair_style_id_dto.dart';
 import 'package:hbsalon/data/dto/register/register_customer_request.dart';
 import 'package:hbsalon/domain/repository/customer_repository.dart';
+import 'package:hbsalon/presentation/onboarding/gender.dart';
 
 final customerRepositoryProvider = Provider<CustomerRepository>((ref) {
   final RegisterRemoteDataSource registerRemoteDataSource = ref.watch(registerRemoteDataSourceProvider);
@@ -22,19 +23,29 @@ class CustomerRepositoryImpl implements CustomerRepository {
   CustomerRepositoryImpl(this.registerRemoteDataSource, this.deviceInfoLocalDataSource, this.customerLocalDataSource);
 
   @override
-  Future<int> registerCustomer(String imageUrl, List<int> selectedStyle) async {
-    int? deviceId = deviceInfoLocalDataSource.getDeviceId();
-    if (deviceId == null) throw Exception('local device id error');
+  Future<int> registerCustomer(String imageUrl, List<int> selectedStyle, Gender gender) async {
+    // int? deviceId = deviceInfoLocalDataSource.getDeviceId();
+    // if (deviceId == null) throw Exception('local device id error');
+    int deviceId = 1;
 
-    final resp = await registerRemoteDataSource.registerCustomer(
-      registerCustomerRequest: RegisterCustomerRequest(
-        deviceId: deviceId,
-        customerFaceImageUrl: imageUrl,
-        preferredStyleList: selectedStyle.map((e) => HairStyleIdDto(hairStyleId: e)).toList(),
-      ),
-    );
+    try{
+      final resp = await registerRemoteDataSource.registerCustomer(
+        registerCustomerRequest: RegisterCustomerRequest(
+          deviceId: deviceId,
+          customerFaceImageUrl: imageUrl,
+          gender: gender.en,
+          // preferredStyleList: selectedStyle.map((e) => HairStyleIdDto(hairStyleId: e)).toList(),
+          preferredStyleList: [],
+        ),
+      );
 
-    await customerLocalDataSource.setCustomerId(resp.customerId);
-    return resp.eta;
+      await customerLocalDataSource.setCustomerId(resp.customerId);
+      print('eta: ${resp.eta}');
+      print('id: ${resp.customerId}');
+      return resp.eta;
+    } catch(e){
+      print(e);
+      throw Exception(e);
+    }
   }
 }

@@ -9,6 +9,7 @@ class SalonInfoDto with _$SalonInfoDto {
     required String description,
     required String salonName,
     required String designerName,
+    required String backgroundImageUrl,
   }) = _SalonInfoDto;
 
   factory SalonInfoDto.fromJson(Map<String, dynamic> json) => _$SalonInfoDtoFromJson(json);

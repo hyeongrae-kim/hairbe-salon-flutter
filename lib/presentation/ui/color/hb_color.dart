@@ -23,4 +23,17 @@ class HbColor {
     const Color(0xFF8E7C74),
     const Color(0xFF667987),
   ];
+
+  static Gradient shimmerGradient = LinearGradient(
+    colors: [
+      Colors.grey.shade300,
+      Colors.grey.shade300,
+      Colors.grey.shade200,
+      Colors.grey.shade300,
+      Colors.grey.shade300,
+    ],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    tileMode: TileMode.clamp,
+  );
 }

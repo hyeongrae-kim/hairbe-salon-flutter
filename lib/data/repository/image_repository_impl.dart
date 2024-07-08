@@ -34,7 +34,8 @@ class ImageRepositoryImpl implements ImageRepository {
 
   @override
   Future<String> getImageUploadUrl() async {
-    final resp = await registerRemoteDataSource.getPhotoUploadUrl();
+    int deviceId = 1;
+    final resp = await registerRemoteDataSource.getPhotoUploadUrl(deviceId);
     return resp.presignedUrl;
   }
 

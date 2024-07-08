@@ -73,7 +73,7 @@ class _RegisterRemoteDataSource implements RegisterRemoteDataSource {
   }
 
   @override
-  Future<PhotoUploadUrlDto> getPhotoUploadUrl() async {
+  Future<PhotoUploadUrlDto> getPhotoUploadUrl(int deviceId) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -86,7 +86,7 @@ class _RegisterRemoteDataSource implements RegisterRemoteDataSource {
     )
             .compose(
               _dio.options,
-              '/face-upload-url/{deviceId}',
+              '/face-upload-url/${deviceId}',
               queryParameters: queryParameters,
               data: _data,
             )
