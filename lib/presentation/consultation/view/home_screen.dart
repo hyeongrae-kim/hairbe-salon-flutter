@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hbsalon/domain/entity/hair_style_category.dart';
 import 'package:hbsalon/domain/entity/salon.dart';
 import 'package:hbsalon/presentation/consultation/component/home_body.dart';
+import 'package:hbsalon/presentation/consultation/provider/home_body_provider.dart';
 import 'package:hbsalon/presentation/consultation/provider/home_state_provider.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
@@ -26,6 +27,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     final homeState = ref.watch(homeStateProvider);
+    final keys = ref.watch(homeBodyProvider);
 
     switch (homeState) {
       case AsyncData(:final value):
@@ -46,7 +48,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
                       children: [
                         _title(value.salon),
                         Expanded(
-                          child: HomeBody(categories: value.categories, styles: value.styles),
+                          child: HomeBody(
+                            categories: value.categories,
+                            styles: value.styles,
+                            keys: keys,
+                          ),
                         ),
                       ],
                     ),
