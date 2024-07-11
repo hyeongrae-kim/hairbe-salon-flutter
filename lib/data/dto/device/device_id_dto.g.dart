@@ -8,10 +8,10 @@ part of 'device_id_dto.dart';
 
 _$DeviceIdDtoImpl _$$DeviceIdDtoImplFromJson(Map<String, dynamic> json) =>
     _$DeviceIdDtoImpl(
-      device_id: json['device_id'] as int,
+      deviceId: json['deviceId'] as int,
     );
 
 Map<String, dynamic> _$$DeviceIdDtoImplToJson(_$DeviceIdDtoImpl instance) =>
     <String, dynamic>{
-      'device_id': instance.device_id,
+      'deviceId': instance.deviceId,
     };

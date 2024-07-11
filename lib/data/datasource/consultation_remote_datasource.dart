@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/core/buildconfig/build_config.dart';
 import 'package:hbsalon/core/dio/dio.dart';
 import 'package:hbsalon/data/dto/consultation/home_view_response_dto.dart';
-import 'package:hbsalon/data/dto/consultation/recommendation_data_dto.dart';
+import 'package:hbsalon/data/dto/consultation/request_style_image_request.dart';
 import 'package:hbsalon/data/dto/consultation/style_view_response_dto.dart';
 import 'package:hbsalon/data/dto/consultation/recommendation_data_list_dto.dart';
 import 'package:retrofit/retrofit.dart';
@@ -34,4 +34,9 @@ abstract class ConsultationRemoteDataSource {
     @Query('customerId') int customerId,
     @Query('hairStyleId') int hairStyleId,
   );
+
+  @POST('/style/inference')
+  Future<void> requestAdditionalImages({
+    @Body() required RequestStyleImageRequest requestStyleImageRequest,
+  });
 }

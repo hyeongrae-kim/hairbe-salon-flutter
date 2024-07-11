@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hbsalon/presentation/common/camera_screen.dart';
 import 'package:hbsalon/presentation/onboarding/view/photo_guide_dialog.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';

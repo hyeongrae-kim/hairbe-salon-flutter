@@ -3,6 +3,7 @@ import 'package:hbsalon/data/datasource/consultation_remote_datasource.dart';
 import 'package:hbsalon/data/datasource/customer/customer_local_datasource.dart';
 import 'package:hbsalon/data/datasource/device/device_info_local_datasource.dart';
 import 'package:hbsalon/data/datasource/register_remote_datasource.dart';
+import 'package:hbsalon/data/dto/consultation/request_style_image_request.dart';
 import 'package:hbsalon/data/dto/register/landing_view_dto.dart';
 import 'package:hbsalon/domain/entity/hair_style.dart';
 import 'package:hbsalon/domain/entity/hair_style_category.dart';
@@ -93,16 +94,12 @@ class ViewRepositoryImpl implements ViewRepository {
               ))
           .toList();
 
-      final List<String> customerImages = resp.customerImages.map((e) => e.imageUrl).toList();
-
       return HomeState(
         salon: salon,
         styles: styles,
-        customerImages: customerImages,
         categories: categories,
       );
     } catch (e) {
-      print(e);
       throw Exception(e);
     }
   }
@@ -135,5 +132,14 @@ class ViewRepositoryImpl implements ViewRepository {
       designerImages: resp.defaultImages.designerImages.map((e) => e.imageUrl).toList(),
       customerImages: resp.customerImages.map((e) => e.imageUrl).toList(),
     );
+  }
+
+  @override
+  Future<void> getAdditionalImages(int hairStyleId) async {
+    int? customerId = customerLocalDataSource.getCustomerId();
+    if (customerId == null) throw Exception('cant find customer id');
+
+    RequestStyleImageRequest requestStyleImageRequest = RequestStyleImageRequest(customerId: customerId, hairStyleId: hairStyleId);
+    await consultationRemoteDataSource.requestAdditionalImages(requestStyleImageRequest: requestStyleImageRequest);
   }
 }

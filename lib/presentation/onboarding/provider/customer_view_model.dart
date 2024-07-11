@@ -37,13 +37,14 @@ class CustomerViewModelNotifier extends Notifier<CustomerSelectionState> {
     state = state.copyWith(customerPhoto: imgFile);
   }
 
-  Future<void> registerCustomer() async {
+  Future<int> registerCustomer() async {
     RegisterCustomerUseCase registerCustomerUseCase = ref.read(registerCustomerUseCaseProvider);
 
-    if(state.customerPhoto==null || state.gender==null){
-
-    } else{
+    if(state.customerPhoto!=null && state.gender!=null){
       final int eta = await registerCustomerUseCase(imgFile: state.customerPhoto!, selectedStyle: state.styleImages.map((e) => e.id).toList(), gender: state.gender!);
+      return eta;
+    } else{
+      return 0;
     }
   }
 

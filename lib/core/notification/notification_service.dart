@@ -7,6 +7,7 @@ import 'package:hbsalon/presentation/consultation/provider/recommendation_style_
 import 'package:hbsalon/presentation/consultation/provider/style_detail_state_provider.dart';
 import 'package:hbsalon/presentation/consultation/view/home_screen.dart';
 import 'package:hbsalon/presentation/consultation/view/recommended_style_screen.dart';
+import 'package:hbsalon/presentation/onboarding/provider/loading_state_provider.dart';
 import 'package:hbsalon/presentation/onboarding/view/loading_screen.dart';
 
 final notificationProvider = Provider<NotificationService>((ref) {
@@ -38,8 +39,12 @@ class NotificationService {
 
     if(message.notification != null){
       if(currentRoutePath == LoadingScreen.routeName){
+        _ref.read(loadingStateProvider.notifier).update((state) => true);
         _goRouter.push(HomeScreen.routeName);
         return;
+      }
+      if(currentRoutePath == HomeScreen.routeName && _ref.read(homeStateProvider).hasValue){
+        _ref.read(homeStateProvider.notifier).updateWhenFcmArrive();
       }
       if(_ref.read(recommendationStyleStateProvider).hasValue){
         _ref.read(recommendationStyleStateProvider.notifier).updateWhenFcmArrive();

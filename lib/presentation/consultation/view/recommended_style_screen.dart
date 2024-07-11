@@ -59,7 +59,9 @@ class _RecommendedStyleScreenState extends ConsumerState<RecommendedStyleScreen>
       child: Column(
         children: [
           GestureDetector(
-            onTap: () => context.push('/style_detail/${hairStyle.id}/${hairStyle.styleName}'),
+            onTap: () {
+              context.push('/style_detail/${hairStyle.id}/${hairStyle.styleName}');
+            },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Container(
@@ -104,7 +106,7 @@ class _RecommendedStyleScreenState extends ConsumerState<RecommendedStyleScreen>
                       ));
                 },
                 separatorBuilder: (context, index) => const SizedBox(width: 10.0),
-                itemCount: 16,
+                itemCount: hairStyle.imageUrlList.length < 8 ? 8 : hairStyle.imageUrlList.length,
               ),
             ),
           ),

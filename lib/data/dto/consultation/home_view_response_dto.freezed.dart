@@ -21,7 +21,6 @@ HomeViewResponseDto _$HomeViewResponseDtoFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$HomeViewResponseDto {
   HomeDefaultDataDto get defaultData => throw _privateConstructorUsedError;
-  List<ImageUrlDto> get customerImages => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -35,7 +34,7 @@ abstract class $HomeViewResponseDtoCopyWith<$Res> {
           HomeViewResponseDto value, $Res Function(HomeViewResponseDto) then) =
       _$HomeViewResponseDtoCopyWithImpl<$Res, HomeViewResponseDto>;
   @useResult
-  $Res call({HomeDefaultDataDto defaultData, List<ImageUrlDto> customerImages});
+  $Res call({HomeDefaultDataDto defaultData});
 
   $HomeDefaultDataDtoCopyWith<$Res> get defaultData;
 }
@@ -54,17 +53,12 @@ class _$HomeViewResponseDtoCopyWithImpl<$Res, $Val extends HomeViewResponseDto>
   @override
   $Res call({
     Object? defaultData = null,
-    Object? customerImages = null,
   }) {
     return _then(_value.copyWith(
       defaultData: null == defaultData
           ? _value.defaultData
           : defaultData // ignore: cast_nullable_to_non_nullable
               as HomeDefaultDataDto,
-      customerImages: null == customerImages
-          ? _value.customerImages
-          : customerImages // ignore: cast_nullable_to_non_nullable
-              as List<ImageUrlDto>,
     ) as $Val);
   }
 
@@ -85,7 +79,7 @@ abstract class _$$HomeViewResponseDtoImplCopyWith<$Res>
       __$$HomeViewResponseDtoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({HomeDefaultDataDto defaultData, List<ImageUrlDto> customerImages});
+  $Res call({HomeDefaultDataDto defaultData});
 
   @override
   $HomeDefaultDataDtoCopyWith<$Res> get defaultData;
@@ -103,17 +97,12 @@ class __$$HomeViewResponseDtoImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? defaultData = null,
-    Object? customerImages = null,
   }) {
     return _then(_$HomeViewResponseDtoImpl(
       defaultData: null == defaultData
           ? _value.defaultData
           : defaultData // ignore: cast_nullable_to_non_nullable
               as HomeDefaultDataDto,
-      customerImages: null == customerImages
-          ? _value._customerImages
-          : customerImages // ignore: cast_nullable_to_non_nullable
-              as List<ImageUrlDto>,
     ));
   }
 }
@@ -121,27 +110,17 @@ class __$$HomeViewResponseDtoImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$HomeViewResponseDtoImpl implements _HomeViewResponseDto {
-  _$HomeViewResponseDtoImpl(
-      {required this.defaultData,
-      required final List<ImageUrlDto> customerImages})
-      : _customerImages = customerImages;
+  _$HomeViewResponseDtoImpl({required this.defaultData});
 
   factory _$HomeViewResponseDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$HomeViewResponseDtoImplFromJson(json);
 
   @override
   final HomeDefaultDataDto defaultData;
-  final List<ImageUrlDto> _customerImages;
-  @override
-  List<ImageUrlDto> get customerImages {
-    if (_customerImages is EqualUnmodifiableListView) return _customerImages;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_customerImages);
-  }
 
   @override
   String toString() {
-    return 'HomeViewResponseDto(defaultData: $defaultData, customerImages: $customerImages)';
+    return 'HomeViewResponseDto(defaultData: $defaultData)';
   }
 
   @override
@@ -150,15 +129,12 @@ class _$HomeViewResponseDtoImpl implements _HomeViewResponseDto {
         (other.runtimeType == runtimeType &&
             other is _$HomeViewResponseDtoImpl &&
             (identical(other.defaultData, defaultData) ||
-                other.defaultData == defaultData) &&
-            const DeepCollectionEquality()
-                .equals(other._customerImages, _customerImages));
+                other.defaultData == defaultData));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, defaultData,
-      const DeepCollectionEquality().hash(_customerImages));
+  int get hashCode => Object.hash(runtimeType, defaultData);
 
   @JsonKey(ignore: true)
   @override
@@ -177,8 +153,7 @@ class _$HomeViewResponseDtoImpl implements _HomeViewResponseDto {
 
 abstract class _HomeViewResponseDto implements HomeViewResponseDto {
   factory _HomeViewResponseDto(
-          {required final HomeDefaultDataDto defaultData,
-          required final List<ImageUrlDto> customerImages}) =
+          {required final HomeDefaultDataDto defaultData}) =
       _$HomeViewResponseDtoImpl;
 
   factory _HomeViewResponseDto.fromJson(Map<String, dynamic> json) =
@@ -186,8 +161,6 @@ abstract class _HomeViewResponseDto implements HomeViewResponseDto {
 
   @override
   HomeDefaultDataDto get defaultData;
-  @override
-  List<ImageUrlDto> get customerImages;
   @override
   @JsonKey(ignore: true)
   _$$HomeViewResponseDtoImplCopyWith<_$HomeViewResponseDtoImpl> get copyWith =>

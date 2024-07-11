@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hbsalon/presentation/common/test_screen.dart';
+import 'package:hbsalon/data/repository/view_repository_impl.dart';
+import 'package:hbsalon/domain/repository/view_repository.dart';
+import 'package:hbsalon/presentation/consultation/provider/home_state_provider.dart';
 import 'package:hbsalon/presentation/consultation/view/home_screen.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
+import 'package:hbsalon/presentation/onboarding/provider/loading_state_provider.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
@@ -18,6 +23,7 @@ class LoadingScreen extends ConsumerStatefulWidget {
 
 class _LoadingScreenState extends ConsumerState<LoadingScreen> {
   bool _isReady = false;
+  Timer? _timer;
 
   @override
   void initState() {
@@ -25,12 +31,49 @@ class _LoadingScreenState extends ConsumerState<LoadingScreen> {
     _initialize();
   }
 
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
   Future<void> _initialize() async {
     await Future.delayed(const Duration(milliseconds: 500));
     setState(() {
       _isReady = true;
     });
-    ref.read(customerViewModelProvider.notifier).registerCustomer();
+    ref.read(loadingStateProvider.notifier).update((state) => false);
+    int eta = await ref.read(customerViewModelProvider.notifier).registerCustomer();
+    _startTimeout(60);
+  }
+
+  void _startTimeout(int time) {
+    _timer = Timer.periodic(Duration(seconds: time), (timer) async {
+      await _checkStatus();
+      if (ref.read(loadingStateProvider)) {
+        timer.cancel();
+      }
+    });
+  }
+
+  Future<void> _checkStatus() async {
+    bool fcmComplete = ref.read(loadingStateProvider);
+    if(fcmComplete){
+      return;
+    } else {
+      try{
+        /// Todo: 검사 api 따로 만들어서 확인해야함.
+        final ViewRepository viewRepository = ref.read(viewRepositoryProvider);
+        final resp = await viewRepository.getHomeView();
+
+        if(mounted) {
+          context.push(HomeScreen.routeName);
+          ref.read(loadingStateProvider.notifier).update((state) => true);
+        }
+      } catch(e){
+        return;
+      }
+    }
   }
 
   @override

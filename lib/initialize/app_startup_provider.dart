@@ -10,5 +10,5 @@ final appStartupProvider = FutureProvider((ref) async {
     ref.watch(appDirProvider.future),
     ref.watch(tempDirProvider.future),
   ]);
-  // await ref.watch(initializeDeviceProvider.future);
+  await ref.watch(initializeDeviceProvider.future);
 });

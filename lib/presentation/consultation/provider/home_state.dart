@@ -10,6 +10,5 @@ class HomeState with _$HomeState {
     required Salon salon,
     required List<String> categories,
     required List<HairStyleCategory> styles,
-    required List<String> customerImages,
   }) = _HomeState;
 }

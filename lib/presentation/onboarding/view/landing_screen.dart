@@ -9,7 +9,6 @@ import 'package:hbsalon/presentation/onboarding/gender.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
 import 'package:hbsalon/presentation/onboarding/provider/landing_state_provider.dart';
 import 'package:hbsalon/presentation/onboarding/view/guide_screen.dart';
-import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
 import 'package:hbsalon/presentation/ui/size/hb_round.dart';
@@ -111,14 +110,17 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
     }
   }
 
-  Widget _salonTitle(String subTitle, String title) {
+  Widget _salonTitle(String subTitle, String logoImageUrl) {
     final screenW = MediaQuery.sizeOf(context).width;
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(subTitle, style: HbTypos.subTitle, textAlign: TextAlign.center),
-        Text(title, style: HbTypos.title),
+        CachedNetworkImage(
+          imageUrl: logoImageUrl,
+          fit: BoxFit.cover,
+        ),
         Column(
           children: [
             Padding(
@@ -127,8 +129,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   onTap: () {
                     ref.read(customerViewModelProvider.notifier).selectGender(Gender.woman);
                     context.push(GuideScreen.routeName);
+                    // context.push(TestScreen.routeName);
                   },
-                  btnText: '여자 헤어상담 하러가기',
+                  btnText: '여자 헤어상담 시작하기',
                   color: Colors.black,
                   borderRadius: HbRound.borderRadiusL,
                   btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
@@ -142,7 +145,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                     ref.read(customerViewModelProvider.notifier).selectGender(Gender.man);
                     context.push(GuideScreen.routeName);
                   },
-                  btnText: '남자 헤어상담 하러가기',
+                  btnText: '남자 헤어상담 시작하기',
                   color: Colors.black,
                   borderRadius: HbRound.borderRadiusL,
                   btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
