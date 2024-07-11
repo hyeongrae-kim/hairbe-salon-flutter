@@ -13,7 +13,7 @@ class ImageListItem extends StatefulWidget {
   ImageListItemState createState() => ImageListItemState();
 }
 
-class ImageListItemState extends State<ImageListItem> {
+class ImageListItemState extends State<ImageListItem> with AutomaticKeepAliveClientMixin<ImageListItem>{
   String _imageUrl = '';
   double _size = 0;
 
@@ -30,9 +30,9 @@ class ImageListItemState extends State<ImageListItem> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return _size==0 ? Container() : SizedBox(
       width: _size,
-      height: _size,
       child: CachedNetworkImage(
         useOldImageOnUrlChange: true,
         imageUrl: _imageUrl,
@@ -52,4 +52,7 @@ class ImageListItemState extends State<ImageListItem> {
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

@@ -9,8 +9,8 @@ class HairStyleDto with _$HairStyleDto {
   factory HairStyleDto({
     required int hairStyleId,
     required String category,
-    required int categoryOrder,
     required String styleName,
+    required int categoryOrder,
     required int imageCount,
     required List<ImageUrlDto> imageList,
   }) = _HairStyleDto;

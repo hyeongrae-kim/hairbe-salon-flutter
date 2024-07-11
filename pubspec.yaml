@@ -44,6 +44,7 @@ dependencies:
   # firebase
   firebase_core: ^2.28.0
   firebase_messaging: ^14.9.4
+  firebase_analytics: ^10.10.7
   # analysis
   amplitude_flutter: ^3.13.0
   # devs
@@ -99,6 +100,7 @@ flutter:
     - asset/images/
     - asset/images/editor/
     - asset/icons/
+    - asset/images/full/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

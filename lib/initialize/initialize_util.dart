@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,9 @@ class InitializeUtil {
   static Future<void> initializeFirebase() async {
     FirebaseOptions currentPlatform = await BuildConfig.initializeFirebaseOption();
     await Firebase.initializeApp(options: currentPlatform);
+
+    FirebaseAnalytics analytics =  FirebaseAnalytics.instance;
+    analytics.logAppOpen();
   }
 
   static Future<void> initializeFirebaseNotification() async {

@@ -22,8 +22,8 @@ HairStyleDto _$HairStyleDtoFromJson(Map<String, dynamic> json) {
 mixin _$HairStyleDto {
   int get hairStyleId => throw _privateConstructorUsedError;
   String get category => throw _privateConstructorUsedError;
-  int get categoryOrder => throw _privateConstructorUsedError;
   String get styleName => throw _privateConstructorUsedError;
+  int get categoryOrder => throw _privateConstructorUsedError;
   int get imageCount => throw _privateConstructorUsedError;
   List<ImageUrlDto> get imageList => throw _privateConstructorUsedError;
 
@@ -42,8 +42,8 @@ abstract class $HairStyleDtoCopyWith<$Res> {
   $Res call(
       {int hairStyleId,
       String category,
-      int categoryOrder,
       String styleName,
+      int categoryOrder,
       int imageCount,
       List<ImageUrlDto> imageList});
 }
@@ -63,8 +63,8 @@ class _$HairStyleDtoCopyWithImpl<$Res, $Val extends HairStyleDto>
   $Res call({
     Object? hairStyleId = null,
     Object? category = null,
-    Object? categoryOrder = null,
     Object? styleName = null,
+    Object? categoryOrder = null,
     Object? imageCount = null,
     Object? imageList = null,
   }) {
@@ -77,14 +77,14 @@ class _$HairStyleDtoCopyWithImpl<$Res, $Val extends HairStyleDto>
           ? _value.category
           : category // ignore: cast_nullable_to_non_nullable
               as String,
-      categoryOrder: null == categoryOrder
-          ? _value.categoryOrder
-          : categoryOrder // ignore: cast_nullable_to_non_nullable
-              as int,
       styleName: null == styleName
           ? _value.styleName
           : styleName // ignore: cast_nullable_to_non_nullable
               as String,
+      categoryOrder: null == categoryOrder
+          ? _value.categoryOrder
+          : categoryOrder // ignore: cast_nullable_to_non_nullable
+              as int,
       imageCount: null == imageCount
           ? _value.imageCount
           : imageCount // ignore: cast_nullable_to_non_nullable
@@ -108,8 +108,8 @@ abstract class _$$HairStyleDtoImplCopyWith<$Res>
   $Res call(
       {int hairStyleId,
       String category,
-      int categoryOrder,
       String styleName,
+      int categoryOrder,
       int imageCount,
       List<ImageUrlDto> imageList});
 }
@@ -127,8 +127,8 @@ class __$$HairStyleDtoImplCopyWithImpl<$Res>
   $Res call({
     Object? hairStyleId = null,
     Object? category = null,
-    Object? categoryOrder = null,
     Object? styleName = null,
+    Object? categoryOrder = null,
     Object? imageCount = null,
     Object? imageList = null,
   }) {
@@ -141,14 +141,14 @@ class __$$HairStyleDtoImplCopyWithImpl<$Res>
           ? _value.category
           : category // ignore: cast_nullable_to_non_nullable
               as String,
-      categoryOrder: null == categoryOrder
-          ? _value.categoryOrder
-          : categoryOrder // ignore: cast_nullable_to_non_nullable
-              as int,
       styleName: null == styleName
           ? _value.styleName
           : styleName // ignore: cast_nullable_to_non_nullable
               as String,
+      categoryOrder: null == categoryOrder
+          ? _value.categoryOrder
+          : categoryOrder // ignore: cast_nullable_to_non_nullable
+              as int,
       imageCount: null == imageCount
           ? _value.imageCount
           : imageCount // ignore: cast_nullable_to_non_nullable
@@ -167,8 +167,8 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
   _$HairStyleDtoImpl(
       {required this.hairStyleId,
       required this.category,
-      required this.categoryOrder,
       required this.styleName,
+      required this.categoryOrder,
       required this.imageCount,
       required final List<ImageUrlDto> imageList})
       : _imageList = imageList;
@@ -181,9 +181,9 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
   @override
   final String category;
   @override
-  final int categoryOrder;
-  @override
   final String styleName;
+  @override
+  final int categoryOrder;
   @override
   final int imageCount;
   final List<ImageUrlDto> _imageList;
@@ -196,7 +196,7 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
 
   @override
   String toString() {
-    return 'HairStyleDto(hairStyleId: $hairStyleId, category: $category, categoryOrder: $categoryOrder, styleName: $styleName, imageCount: $imageCount, imageList: $imageList)';
+    return 'HairStyleDto(hairStyleId: $hairStyleId, category: $category, styleName: $styleName, categoryOrder: $categoryOrder, imageCount: $imageCount, imageList: $imageList)';
   }
 
   @override
@@ -208,10 +208,10 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
                 other.hairStyleId == hairStyleId) &&
             (identical(other.category, category) ||
                 other.category == category) &&
-            (identical(other.categoryOrder, categoryOrder) ||
-                other.categoryOrder == categoryOrder) &&
             (identical(other.styleName, styleName) ||
                 other.styleName == styleName) &&
+            (identical(other.categoryOrder, categoryOrder) ||
+                other.categoryOrder == categoryOrder) &&
             (identical(other.imageCount, imageCount) ||
                 other.imageCount == imageCount) &&
             const DeepCollectionEquality()
@@ -224,8 +224,8 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
       runtimeType,
       hairStyleId,
       category,
-      categoryOrder,
       styleName,
+      categoryOrder,
       imageCount,
       const DeepCollectionEquality().hash(_imageList));
 
@@ -247,8 +247,8 @@ abstract class _HairStyleDto implements HairStyleDto {
   factory _HairStyleDto(
       {required final int hairStyleId,
       required final String category,
-      required final int categoryOrder,
       required final String styleName,
+      required final int categoryOrder,
       required final int imageCount,
       required final List<ImageUrlDto> imageList}) = _$HairStyleDtoImpl;
 
@@ -260,9 +260,9 @@ abstract class _HairStyleDto implements HairStyleDto {
   @override
   String get category;
   @override
-  int get categoryOrder;
-  @override
   String get styleName;
+  @override
+  int get categoryOrder;
   @override
   int get imageCount;
   @override

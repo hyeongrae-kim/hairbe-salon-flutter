@@ -65,7 +65,6 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     if (controller != null) controller!.dispose();
-    _setPortraitMode();
     _throttle?.cancel();
     super.dispose();
   }
@@ -241,6 +240,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
     bool selfie = _currentCameraDescription!.lensDirection == CameraLensDirection.front;
     await ref.read(customerViewModelProvider.notifier).addUserPhoto(File(_imageFile!.path), selfie);
 
+    _setPortraitMode();
     if(mounted){
       context.pop();
       context.push(LoadingScreen.routeName);
@@ -328,7 +328,9 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               GestureDetector(
-                onTap: () => context.pop(),
+                onTap: () {
+                  context.pop();
+                },
                 child: Text('취소', style: HbTypos.cameraTextBtn),
               ),
               const SizedBox(height: 30.0),

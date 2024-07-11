@@ -20,7 +20,7 @@ DeviceIdDto _$DeviceIdDtoFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$DeviceIdDto {
-  int get device_id => throw _privateConstructorUsedError;
+  int get deviceId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -34,7 +34,7 @@ abstract class $DeviceIdDtoCopyWith<$Res> {
           DeviceIdDto value, $Res Function(DeviceIdDto) then) =
       _$DeviceIdDtoCopyWithImpl<$Res, DeviceIdDto>;
   @useResult
-  $Res call({int device_id});
+  $Res call({int deviceId});
 }
 
 /// @nodoc
@@ -50,12 +50,12 @@ class _$DeviceIdDtoCopyWithImpl<$Res, $Val extends DeviceIdDto>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? device_id = null,
+    Object? deviceId = null,
   }) {
     return _then(_value.copyWith(
-      device_id: null == device_id
-          ? _value.device_id
-          : device_id // ignore: cast_nullable_to_non_nullable
+      deviceId: null == deviceId
+          ? _value.deviceId
+          : deviceId // ignore: cast_nullable_to_non_nullable
               as int,
     ) as $Val);
   }
@@ -69,7 +69,7 @@ abstract class _$$DeviceIdDtoImplCopyWith<$Res>
       __$$DeviceIdDtoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int device_id});
+  $Res call({int deviceId});
 }
 
 /// @nodoc
@@ -83,12 +83,12 @@ class __$$DeviceIdDtoImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? device_id = null,
+    Object? deviceId = null,
   }) {
     return _then(_$DeviceIdDtoImpl(
-      device_id: null == device_id
-          ? _value.device_id
-          : device_id // ignore: cast_nullable_to_non_nullable
+      deviceId: null == deviceId
+          ? _value.deviceId
+          : deviceId // ignore: cast_nullable_to_non_nullable
               as int,
     ));
   }
@@ -97,17 +97,17 @@ class __$$DeviceIdDtoImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$DeviceIdDtoImpl implements _DeviceIdDto {
-  _$DeviceIdDtoImpl({required this.device_id});
+  _$DeviceIdDtoImpl({required this.deviceId});
 
   factory _$DeviceIdDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$DeviceIdDtoImplFromJson(json);
 
   @override
-  final int device_id;
+  final int deviceId;
 
   @override
   String toString() {
-    return 'DeviceIdDto(device_id: $device_id)';
+    return 'DeviceIdDto(deviceId: $deviceId)';
   }
 
   @override
@@ -115,13 +115,13 @@ class _$DeviceIdDtoImpl implements _DeviceIdDto {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$DeviceIdDtoImpl &&
-            (identical(other.device_id, device_id) ||
-                other.device_id == device_id));
+            (identical(other.deviceId, deviceId) ||
+                other.deviceId == deviceId));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, device_id);
+  int get hashCode => Object.hash(runtimeType, deviceId);
 
   @JsonKey(ignore: true)
   @override
@@ -138,13 +138,13 @@ class _$DeviceIdDtoImpl implements _DeviceIdDto {
 }
 
 abstract class _DeviceIdDto implements DeviceIdDto {
-  factory _DeviceIdDto({required final int device_id}) = _$DeviceIdDtoImpl;
+  factory _DeviceIdDto({required final int deviceId}) = _$DeviceIdDtoImpl;
 
   factory _DeviceIdDto.fromJson(Map<String, dynamic> json) =
       _$DeviceIdDtoImpl.fromJson;
 
   @override
-  int get device_id;
+  int get deviceId;
   @override
   @JsonKey(ignore: true)
   _$$DeviceIdDtoImplCopyWith<_$DeviceIdDtoImpl> get copyWith =>

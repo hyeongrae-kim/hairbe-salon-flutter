@@ -19,7 +19,6 @@ mixin _$HomeState {
   Salon get salon => throw _privateConstructorUsedError;
   List<String> get categories => throw _privateConstructorUsedError;
   List<HairStyleCategory> get styles => throw _privateConstructorUsedError;
-  List<String> get customerImages => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $HomeStateCopyWith<HomeState> get copyWith =>
@@ -32,10 +31,7 @@ abstract class $HomeStateCopyWith<$Res> {
       _$HomeStateCopyWithImpl<$Res, HomeState>;
   @useResult
   $Res call(
-      {Salon salon,
-      List<String> categories,
-      List<HairStyleCategory> styles,
-      List<String> customerImages});
+      {Salon salon, List<String> categories, List<HairStyleCategory> styles});
 }
 
 /// @nodoc
@@ -54,7 +50,6 @@ class _$HomeStateCopyWithImpl<$Res, $Val extends HomeState>
     Object? salon = null,
     Object? categories = null,
     Object? styles = null,
-    Object? customerImages = null,
   }) {
     return _then(_value.copyWith(
       salon: null == salon
@@ -69,10 +64,6 @@ class _$HomeStateCopyWithImpl<$Res, $Val extends HomeState>
           ? _value.styles
           : styles // ignore: cast_nullable_to_non_nullable
               as List<HairStyleCategory>,
-      customerImages: null == customerImages
-          ? _value.customerImages
-          : customerImages // ignore: cast_nullable_to_non_nullable
-              as List<String>,
     ) as $Val);
   }
 }
@@ -86,10 +77,7 @@ abstract class _$$HomeStateImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {Salon salon,
-      List<String> categories,
-      List<HairStyleCategory> styles,
-      List<String> customerImages});
+      {Salon salon, List<String> categories, List<HairStyleCategory> styles});
 }
 
 /// @nodoc
@@ -106,7 +94,6 @@ class __$$HomeStateImplCopyWithImpl<$Res>
     Object? salon = null,
     Object? categories = null,
     Object? styles = null,
-    Object? customerImages = null,
   }) {
     return _then(_$HomeStateImpl(
       salon: null == salon
@@ -121,10 +108,6 @@ class __$$HomeStateImplCopyWithImpl<$Res>
           ? _value._styles
           : styles // ignore: cast_nullable_to_non_nullable
               as List<HairStyleCategory>,
-      customerImages: null == customerImages
-          ? _value._customerImages
-          : customerImages // ignore: cast_nullable_to_non_nullable
-              as List<String>,
     ));
   }
 }
@@ -135,11 +118,9 @@ class _$HomeStateImpl implements _HomeState {
   _$HomeStateImpl(
       {required this.salon,
       required final List<String> categories,
-      required final List<HairStyleCategory> styles,
-      required final List<String> customerImages})
+      required final List<HairStyleCategory> styles})
       : _categories = categories,
-        _styles = styles,
-        _customerImages = customerImages;
+        _styles = styles;
 
   @override
   final Salon salon;
@@ -159,17 +140,9 @@ class _$HomeStateImpl implements _HomeState {
     return EqualUnmodifiableListView(_styles);
   }
 
-  final List<String> _customerImages;
-  @override
-  List<String> get customerImages {
-    if (_customerImages is EqualUnmodifiableListView) return _customerImages;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_customerImages);
-  }
-
   @override
   String toString() {
-    return 'HomeState(salon: $salon, categories: $categories, styles: $styles, customerImages: $customerImages)';
+    return 'HomeState(salon: $salon, categories: $categories, styles: $styles)';
   }
 
   @override
@@ -180,9 +153,7 @@ class _$HomeStateImpl implements _HomeState {
             (identical(other.salon, salon) || other.salon == salon) &&
             const DeepCollectionEquality()
                 .equals(other._categories, _categories) &&
-            const DeepCollectionEquality().equals(other._styles, _styles) &&
-            const DeepCollectionEquality()
-                .equals(other._customerImages, _customerImages));
+            const DeepCollectionEquality().equals(other._styles, _styles));
   }
 
   @override
@@ -190,8 +161,7 @@ class _$HomeStateImpl implements _HomeState {
       runtimeType,
       salon,
       const DeepCollectionEquality().hash(_categories),
-      const DeepCollectionEquality().hash(_styles),
-      const DeepCollectionEquality().hash(_customerImages));
+      const DeepCollectionEquality().hash(_styles));
 
   @JsonKey(ignore: true)
   @override
@@ -204,8 +174,7 @@ abstract class _HomeState implements HomeState {
   factory _HomeState(
       {required final Salon salon,
       required final List<String> categories,
-      required final List<HairStyleCategory> styles,
-      required final List<String> customerImages}) = _$HomeStateImpl;
+      required final List<HairStyleCategory> styles}) = _$HomeStateImpl;
 
   @override
   Salon get salon;
@@ -213,8 +182,6 @@ abstract class _HomeState implements HomeState {
   List<String> get categories;
   @override
   List<HairStyleCategory> get styles;
-  @override
-  List<String> get customerImages;
   @override
   @JsonKey(ignore: true)
   _$$HomeStateImplCopyWith<_$HomeStateImpl> get copyWith =>

@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/data/datasource/customer/customer_local_datasource.dart';
 import 'package:hbsalon/data/datasource/device/device_info_local_datasource.dart';
 import 'package:hbsalon/data/datasource/register_remote_datasource.dart';
-import 'package:hbsalon/data/dto/register/hair_style_id_dto.dart';
 import 'package:hbsalon/data/dto/register/register_customer_request.dart';
 import 'package:hbsalon/domain/repository/customer_repository.dart';
 import 'package:hbsalon/presentation/onboarding/gender.dart';
@@ -24,9 +23,8 @@ class CustomerRepositoryImpl implements CustomerRepository {
 
   @override
   Future<int> registerCustomer(String imageUrl, List<int> selectedStyle, Gender gender) async {
-    // int? deviceId = deviceInfoLocalDataSource.getDeviceId();
-    // if (deviceId == null) throw Exception('local device id error');
-    int deviceId = 1;
+    int? deviceId = deviceInfoLocalDataSource.getDeviceId();
+    if (deviceId == null) throw Exception('local device id error');
 
     try{
       final resp = await registerRemoteDataSource.registerCustomer(

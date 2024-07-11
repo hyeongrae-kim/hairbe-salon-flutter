@@ -10,4 +10,5 @@ abstract interface class ViewRepository {
   Future<HomeState> getHomeView();
   Future<RecommendationStyleState> getRecommendationStyleView();
   Future<StyleDetailState> getStyleDetailView(int hairStyleId);
+  Future<void> getAdditionalImages(int hairStyleId);
 }
