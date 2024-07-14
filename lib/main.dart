@@ -39,9 +39,9 @@ class MyApp extends ConsumerWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.black,
           primary: Colors.black,
-          onPrimary: Colors.white,
+          // onPrimary: Colors.white,
           secondary: Colors.black,
-          onSecondary: Colors.white,
+          // onSecondary: Colors.white,
         ),
       ),
     );

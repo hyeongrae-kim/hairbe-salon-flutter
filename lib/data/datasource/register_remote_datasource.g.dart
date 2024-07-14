@@ -46,9 +46,15 @@ class _RegisterRemoteDataSource implements RegisterRemoteDataSource {
   }
 
   @override
-  Future<HairStylePickResponseDto> getStylePickViewDto(int deviceId) async {
+  Future<HairStylePickResponseDto> getStylePickViewDto(
+    int deviceId,
+    String gender,
+  ) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'deviceId': deviceId,
+      r'gender': gender,
+    };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -59,7 +65,7 @@ class _RegisterRemoteDataSource implements RegisterRemoteDataSource {
     )
             .compose(
               _dio.options,
-              '/style-pick/${deviceId}',
+              '/style-pick',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -125,6 +131,35 @@ class _RegisterRemoteDataSource implements RegisterRemoteDataSource {
               baseUrl,
             ))));
     final value = RegisterCustomerResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<PreferredStyleResponse> registerPreferredStyle(
+      {required PreferredStyleRequest preferredStyleRequest}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(preferredStyleRequest.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<PreferredStyleResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/preferred-style',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = PreferredStyleResponse.fromJson(_result.data!);
     return value;
   }
 

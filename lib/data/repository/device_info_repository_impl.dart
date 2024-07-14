@@ -2,7 +2,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/data/datasource/device/device_info_local_datasource.dart';
 import 'package:hbsalon/data/datasource/device/device_info_remote_datasource.dart';
-import 'package:hbsalon/data/dto/device/token_update_dto.dart';
+import 'package:hbsalon/data/dto/device/fcm_update_request.dart';
 import 'package:hbsalon/domain/repository/device_info_repository.dart';
 
 final deviceInfoRepositoryProvider = Provider((ref) {
@@ -12,7 +12,7 @@ final deviceInfoRepositoryProvider = Provider((ref) {
   return DeviceInfoRepositoryImpl._(deviceInfoRemoteDataSource, deviceInfoLocalDataSource);
 });
 
-class DeviceInfoRepositoryImpl implements DeviceInfoRepository{
+class DeviceInfoRepositoryImpl implements DeviceInfoRepository {
   final DeviceInfoRemoteDataSource deviceInfoRemoteDataSource;
   final DeviceInfoLocalDataSource deviceInfoLocalDataSource;
 
@@ -25,10 +25,10 @@ class DeviceInfoRepositoryImpl implements DeviceInfoRepository{
 
   @override
   Future<int> registerDevice() async {
-    try{
-      await deviceInfoLocalDataSource.setDeviceId(1);
+    try {
+      await deviceInfoLocalDataSource.setDeviceId(4);
       String? fcmToken = await FirebaseMessaging.instance.getToken();
-      if(fcmToken==null) throw Exception('fcm error');
+      if (fcmToken == null) throw Exception('fcm error');
       await deviceInfoLocalDataSource.setFcmToken(fcmToken);
       await updateFcmToken();
       return 1;
@@ -39,7 +39,7 @@ class DeviceInfoRepositoryImpl implements DeviceInfoRepository{
       //
       // await updateFcmToken();
       // return id;
-    } catch(e){
+    } catch (e) {
       rethrow;
     }
   }
@@ -47,15 +47,13 @@ class DeviceInfoRepositoryImpl implements DeviceInfoRepository{
   @override
   Future<void> updateFcmToken() async {
     int? id = deviceInfoLocalDataSource.getDeviceId();
-    if(id==null) throw Exception('id error');
+    if (id == null) throw Exception('id error');
 
     String? localToken = deviceInfoLocalDataSource.getFcmToken();
     String? fcmToken = await FirebaseMessaging.instance.getToken();
-    if(fcmToken==null) throw Exception('firebase token error');
+    if (fcmToken == null) throw Exception('firebase token error');
 
-    if(localToken==null || localToken != fcmToken){
-      await deviceInfoLocalDataSource.setFcmToken(fcmToken);
-      final resp = await deviceInfoRemoteDataSource.updateToken(tokenUpdateDto: TokenUpdateDto(deviceId: id, fcmToken: fcmToken));
-    }
+    await deviceInfoLocalDataSource.setFcmToken(fcmToken);
+    final resp = await deviceInfoRemoteDataSource.updateToken(request: FcmUpdateRequest(deviceId: id, fcmToken: fcmToken));
   }
 }

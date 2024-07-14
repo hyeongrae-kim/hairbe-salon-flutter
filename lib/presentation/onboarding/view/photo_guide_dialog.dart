@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,6 +54,12 @@ class _PhotoGuideDialogState extends ConsumerState<PhotoGuideDialog> {
   Widget build(BuildContext context) {
     final customer = ref.watch(customerViewModelProvider);
     final Gender? gender = customer.gender;
+    final File? customerPhoto = customer.customerPhoto;
+
+    if(customerPhoto!=null){
+      return const Scaffold(backgroundColor: Colors.black);
+    }
+
     return Scaffold(
       backgroundColor: Colors.black,
       body: Column(

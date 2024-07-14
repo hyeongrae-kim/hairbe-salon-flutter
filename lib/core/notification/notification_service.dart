@@ -6,9 +6,9 @@ import 'package:hbsalon/presentation/consultation/provider/home_state_provider.d
 import 'package:hbsalon/presentation/consultation/provider/recommendation_style_state_provider.dart';
 import 'package:hbsalon/presentation/consultation/provider/style_detail_state_provider.dart';
 import 'package:hbsalon/presentation/consultation/view/home_screen.dart';
-import 'package:hbsalon/presentation/consultation/view/recommended_style_screen.dart';
 import 'package:hbsalon/presentation/onboarding/provider/loading_state_provider.dart';
 import 'package:hbsalon/presentation/onboarding/view/loading_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
 
 final notificationProvider = Provider<NotificationService>((ref) {
   final goRouter = ref.watch(routeProvider);
@@ -38,11 +38,17 @@ class NotificationService {
     final currentRoutePath = _goRouter.routerDelegate.currentConfiguration.matches.last.matchedLocation;
 
     if(message.notification != null){
-      if(currentRoutePath == LoadingScreen.routeName){
+      /// 홈 진입 전
+      if(currentRoutePath == SelectStyleScreen.routeName){
+        _ref.read(loadingStateProvider.notifier).update((state) => true);
+        return;
+      } else if(currentRoutePath == LoadingScreen.routeName){
         _ref.read(loadingStateProvider.notifier).update((state) => true);
         _goRouter.push(HomeScreen.routeName);
         return;
       }
+
+      /// 홈 진입 후
       if(currentRoutePath == HomeScreen.routeName && _ref.read(homeStateProvider).hasValue){
         _ref.read(homeStateProvider.notifier).updateWhenFcmArrive();
       }

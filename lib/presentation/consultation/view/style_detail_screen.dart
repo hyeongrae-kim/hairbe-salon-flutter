@@ -32,6 +32,7 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final viewState = ref.watch(styleDetailStateProvider(widget.styleId));
+    print(widget.styleId);
 
     switch (viewState) {
       case AsyncData(:final value):
@@ -140,7 +141,7 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
   Widget _button(String buttonName, int id) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 20.0),
         child: HbResponsiveButton(
           onTap: () async {
             if(_loading) return;
@@ -151,7 +152,6 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
               print('success');
             } catch (e) {
               setState(() => _loading = false);
-              print(e);
             }
           },
           color: _loading ? HbColor.midGrey : Colors.black,
