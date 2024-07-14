@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hbsalon/data/dto/consultation/designer_image_dto.dart';
 import 'package:hbsalon/data/dto/consultation/image_url_dto.dart';
 
 part 'hair_style_dto.g.dart';
@@ -12,7 +13,7 @@ class HairStyleDto with _$HairStyleDto {
     required String styleName,
     required int categoryOrder,
     required int imageCount,
-    required List<ImageUrlDto> imageList,
+    required List<DesignerImageDto> imageList,
   }) = _HairStyleDto;
 
   factory HairStyleDto.fromJson(Map<String, dynamic> json) => _$HairStyleDtoFromJson(json);

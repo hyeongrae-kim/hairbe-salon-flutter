@@ -44,7 +44,6 @@ class _SelectStyleScreenState extends ConsumerState<SelectStyleScreen> {
 
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
     ]);
   }
 
@@ -58,6 +57,7 @@ class _SelectStyleScreenState extends ConsumerState<SelectStyleScreen> {
       case AsyncData(:final value):
         return _loading ? _loadingView() : _selectStyleView(value);
       case AsyncError():
+        print(selectStyleState.error);
         return const ErrorScreen();
       case _:
         return PopScope(

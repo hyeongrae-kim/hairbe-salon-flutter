@@ -24,21 +24,14 @@ class DeviceInfoRepositoryImpl implements DeviceInfoRepository {
   }
 
   @override
-  Future<int> registerDevice() async {
+  Future<int> registerDevice(int designerId) async {
     try {
-      await deviceInfoLocalDataSource.setDeviceId(4);
-      String? fcmToken = await FirebaseMessaging.instance.getToken();
-      if (fcmToken == null) throw Exception('fcm error');
-      await deviceInfoLocalDataSource.setFcmToken(fcmToken);
+      final resp = await deviceInfoRemoteDataSource.issueDeviceId(designerId: designerId);
+      final int deviceId =  resp.deviceId;
+      await deviceInfoLocalDataSource.setDeviceId(deviceId);
       await updateFcmToken();
-      return 1;
 
-      // final resp = await deviceInfoRemoteDataSource.issueDeviceId(designerId: 1);
-      // int id =  resp.deviceId;
-      // await deviceInfoLocalDataSource.setDeviceId(id);
-      //
-      // await updateFcmToken();
-      // return id;
+      return deviceId;
     } catch (e) {
       rethrow;
     }
@@ -55,5 +48,13 @@ class DeviceInfoRepositoryImpl implements DeviceInfoRepository {
 
     await deviceInfoLocalDataSource.setFcmToken(fcmToken);
     final resp = await deviceInfoRemoteDataSource.updateToken(request: FcmUpdateRequest(deviceId: id, fcmToken: fcmToken));
+  }
+
+  @override
+  Future<void> changeDesigner(int designerId) async {
+    int? id = deviceInfoLocalDataSource.getDeviceId();
+    if (id == null) throw Exception('id error');
+
+    await deviceInfoRemoteDataSource.changeDesigner(deviceId: id, designerId: designerId);
   }
 }

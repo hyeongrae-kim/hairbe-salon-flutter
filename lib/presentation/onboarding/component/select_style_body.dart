@@ -251,7 +251,7 @@ class _SelectStyleBodyState extends ConsumerState<SelectStyleBody> with SingleTi
                     ClipRRect(
                       borderRadius: HbRound.borderRadiusL,
                       child: CachedNetworkImage(
-                        imageUrl: url,
+                        imageUrl: url.replaceAll('https', 'http'),
                         imageBuilder: (context, imageProvider) {
                           return Stack(
                             children: [
