@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/data/datasource/customer/customer_local_datasource.dart';
 import 'package:hbsalon/data/datasource/device/device_info_local_datasource.dart';
 import 'package:hbsalon/data/datasource/register_remote_datasource.dart';
+import 'package:hbsalon/data/dto/consultation/preferred_style_request.dart';
 import 'package:hbsalon/data/dto/register/register_customer_request.dart';
 import 'package:hbsalon/domain/repository/customer_repository.dart';
 import 'package:hbsalon/presentation/onboarding/gender.dart';
@@ -41,6 +42,18 @@ class CustomerRepositoryImpl implements CustomerRepository {
       print('eta: ${resp.eta}');
       print('id: ${resp.customerId}');
       return resp.eta;
+    } catch(e){
+      print(e);
+      throw Exception(e);
+    }
+  }
+
+  @override
+  Future<void> registerPreferredStyle(List<int> styleIdList) async {
+    try{
+      int? customerId = customerLocalDataSource.getCustomerId();
+      if (customerId == null) throw Exception('cant find customer id');
+      await registerRemoteDataSource.registerPreferredStyle(preferredStyleRequest: PreferredStyleRequest(customerId: customerId, preferredHairStyleIdList: styleIdList));
     } catch(e){
       print(e);
       throw Exception(e);

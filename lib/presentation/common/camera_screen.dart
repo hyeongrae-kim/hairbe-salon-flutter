@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
-import 'package:hbsalon/presentation/onboarding/view/loading_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
 import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 import 'package:hbsalon/presentation/ui/typo/text_styles.dart';
@@ -43,13 +43,6 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.landscapeLeft,
       DeviceOrientation.landscapeRight,
-    ]);
-  }
-
-  void _setPortraitMode() {
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
     ]);
   }
 
@@ -218,9 +211,9 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
               child: Text('다시찍기', style: HbTypos.cameraTextBtn),
             ),
             GestureDetector(
-              onTap: () async {
+              onTap: () {
                 // 사진 생성 요청 및 대기화면으로 이동
-                if(_throttle != null && _throttle!.isActive) return;
+                if (_throttle != null && _throttle!.isActive) return;
                 confirmPhoto();
 
                 _throttle = Timer(const Duration(milliseconds: 2000), () {
@@ -236,15 +229,11 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
     );
   }
 
-  Future<void> confirmPhoto() async {
+  void confirmPhoto() {
     bool selfie = _currentCameraDescription!.lensDirection == CameraLensDirection.front;
-    await ref.read(customerViewModelProvider.notifier).addUserPhoto(File(_imageFile!.path), selfie);
-
-    _setPortraitMode();
-    if(mounted){
-      context.pop();
-      context.push(LoadingScreen.routeName);
-    }
+    ref.read(customerViewModelProvider.notifier).addUserPhoto(File(_imageFile!.path), selfie);
+    context.pop();
+    context.push(SelectStyleScreen.routeName);
   }
 
   Widget _controlBar() {

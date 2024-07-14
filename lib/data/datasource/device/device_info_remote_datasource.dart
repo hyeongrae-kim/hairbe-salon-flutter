@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/core/buildconfig/build_config.dart';
 import 'package:hbsalon/core/dio/dio.dart';
 import 'package:hbsalon/data/dto/device/device_id_dto.dart';
-import 'package:hbsalon/data/dto/device/token_update_dto.dart';
+import 'package:hbsalon/data/dto/device/fcm_update_request.dart';
 import 'package:hbsalon/data/dto/device/token_update_response.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -25,6 +25,6 @@ abstract class DeviceInfoRemoteDataSource {
 
   @PUT('/fcm-update')
   Future<TokenUpdateResponse> updateToken({
-    @Body() required TokenUpdateDto tokenUpdateDto,
+    @Body() required FcmUpdateRequest request,
   });
 }

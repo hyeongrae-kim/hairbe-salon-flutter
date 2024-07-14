@@ -4,11 +4,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/core/notification/notification_service.dart';
+import 'package:hbsalon/data/repository/device_info_repository_impl.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/onboarding/gender.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
 import 'package:hbsalon/presentation/onboarding/provider/landing_state_provider.dart';
 import 'package:hbsalon/presentation/onboarding/view/guide_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
 import 'package:hbsalon/presentation/ui/size/hb_round.dart';
@@ -116,10 +118,13 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(subTitle, style: HbTypos.subTitle, textAlign: TextAlign.center),
-        CachedNetworkImage(
-          imageUrl: logoImageUrl,
-          fit: BoxFit.cover,
+        Text(subTitle.replaceAll(r'\n', '\n'), style: HbTypos.subTitle, textAlign: TextAlign.center),
+        SizedBox(
+          // width: screenW/2,
+          child: CachedNetworkImage(
+            imageUrl: logoImageUrl,
+            fit: BoxFit.cover,
+          ),
         ),
         Column(
           children: [
@@ -129,7 +134,6 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   onTap: () {
                     ref.read(customerViewModelProvider.notifier).selectGender(Gender.woman);
                     context.push(GuideScreen.routeName);
-                    // context.push(TestScreen.routeName);
                   },
                   btnText: '여자 헤어상담 시작하기',
                   color: Colors.black,

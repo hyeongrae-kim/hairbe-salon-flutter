@@ -47,12 +47,12 @@ class _DeviceInfoRemoteDataSource implements DeviceInfoRemoteDataSource {
 
   @override
   Future<TokenUpdateResponse> updateToken(
-      {required TokenUpdateDto tokenUpdateDto}) async {
+      {required FcmUpdateRequest request}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(tokenUpdateDto.toJson());
+    _data.addAll(request.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<TokenUpdateResponse>(Options(
       method: 'PUT',

@@ -1,18 +1,18 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'token_update_dto.dart';
+part of 'fcm_update_request.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-TokenUpdateDto _$TokenUpdateDtoFromJson(Map<String, dynamic> json) =>
-    TokenUpdateDto(
+FcmUpdateRequest _$FcmUpdateRequestFromJson(Map<String, dynamic> json) =>
+    FcmUpdateRequest(
       deviceId: json['deviceId'] as int,
       fcmToken: json['fcmToken'] as String,
     );
 
-Map<String, dynamic> _$TokenUpdateDtoToJson(TokenUpdateDto instance) =>
+Map<String, dynamic> _$FcmUpdateRequestToJson(FcmUpdateRequest instance) =>
     <String, dynamic>{
       'deviceId': instance.deviceId,
       'fcmToken': instance.fcmToken,

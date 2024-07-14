@@ -7,10 +7,10 @@ final initializeDeviceProvider = FutureProvider<void>((ref) async {
 
   /// Device id, Fcm Token 확인
   int? id = deviceInfoRepository.getDeviceId();
+  print(id);
   if(id==null){
-    return;
-    await deviceInfoRepository.registerDevice();
-  } else {
+    throw(Exception('id null error'));
+  } else{
     await deviceInfoRepository.updateFcmToken();
   }
 });

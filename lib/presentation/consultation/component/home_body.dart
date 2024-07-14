@@ -158,7 +158,7 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
       return SliverToBoxAdapter(
         key: index == 0 ? key : null, // 첫 번째 항목에만 key를 할당
         child: Container(
-          color: aiStyle ? HbColor.midGrey : Colors.white,
+          color: aiStyle ? Colors.white : Colors.white,
           child: Column(
             children: [
               GestureDetector(
@@ -213,7 +213,7 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
                 ),
               ),
               const SizedBox(height: 25.0),
-              Divider(thickness: 15.0, color: aiStyle ? HbColor.deepDarkGrey : HbColor.lightGrey),
+              Divider(thickness: 15.0, color: aiStyle ? HbColor.lightGrey : HbColor.lightGrey),
             ],
           ),
         ),

@@ -4,6 +4,7 @@ import 'package:hbsalon/data/datasource/customer/customer_local_datasource.dart'
 import 'package:hbsalon/data/datasource/device/device_info_local_datasource.dart';
 import 'package:hbsalon/data/datasource/register_remote_datasource.dart';
 import 'package:hbsalon/data/dto/consultation/request_style_image_request.dart';
+import 'package:hbsalon/data/dto/register/hair_style_pick_dto.dart';
 import 'package:hbsalon/data/dto/register/landing_view_dto.dart';
 import 'package:hbsalon/domain/entity/hair_style.dart';
 import 'package:hbsalon/domain/entity/hair_style_category.dart';
@@ -12,7 +13,9 @@ import 'package:hbsalon/domain/repository/view_repository.dart';
 import 'package:hbsalon/presentation/consultation/provider/home_state.dart';
 import 'package:hbsalon/presentation/consultation/provider/recommendation_style_state.dart';
 import 'package:hbsalon/presentation/consultation/provider/style_detail_state.dart';
+import 'package:hbsalon/presentation/onboarding/gender.dart';
 import 'package:hbsalon/presentation/onboarding/provider/landing_state.dart';
+import 'package:hbsalon/presentation/onboarding/provider/select_style_state.dart';
 
 final viewRepositoryProvider = Provider<ViewRepository>((ref) {
   ConsultationRemoteDataSource consultationRemoteDataSource = ref.watch(consultationRemoteDataSourceProvider);
@@ -56,17 +59,31 @@ class ViewRepositoryImpl implements ViewRepository {
   }
 
   @override
-  Future<List<HairStyle>> getStyleSelectImages() async {
-    int? deviceId = deviceInfoLocalDataSource.getDeviceId();
-    if (deviceId == null) throw Exception('local id error');
+  Future<SelectStyleState> getStyleSelectImages(Gender gender) async {
+    try {
+      int? deviceId = deviceInfoLocalDataSource.getDeviceId();
+      if (deviceId == null) throw Exception('local id error');
 
-    final resp = await registerRemoteDataSource.getStylePickViewDto(deviceId);
+      final resp = await registerRemoteDataSource.getStylePickViewDto(deviceId, gender.en);
 
-    List<HairStyle> result = [];
-    for (final imageDto in resp.styleList) {
-      result.add(HairStyle(id: imageDto.hairStyleId, styleName: imageDto.styleName, imageUrlList: [imageDto.thumbnailUrl]));
+      List<String> categories = resp.styleList.map((style) => style.category).toSet().toList();
+      Map<String, List<HairStylePickDto>> categorizedMap = {};
+      for (final category in categories) {
+        categorizedMap[category] = resp.styleList.where((element) => element.category == category).toList();
+      }
+      List<HairStyleCategory> styles = [];
+      for (final category in categories) {
+        styles.add(HairStyleCategory(
+            category: category,
+            styleList:
+                categorizedMap[category]!.map((e) => HairStyle(id: e.hairStyleId, styleName: e.styleName, imageUrlList: [e.thumbnailUrl])).toList()));
+      }
+
+      return SelectStyleState(categories: categories, styles: styles);
+    } catch (e) {
+      print(e);
+      throw Exception(e);
     }
-    return result;
   }
 
   @override
@@ -100,6 +117,7 @@ class ViewRepositoryImpl implements ViewRepository {
         categories: categories,
       );
     } catch (e) {
+      print(e);
       throw Exception(e);
     }
   }
@@ -139,7 +157,7 @@ class ViewRepositoryImpl implements ViewRepository {
     int? customerId = customerLocalDataSource.getCustomerId();
     if (customerId == null) throw Exception('cant find customer id');
 
-    RequestStyleImageRequest requestStyleImageRequest = RequestStyleImageRequest(customerId: customerId, hairStyleId: hairStyleId);
-    await consultationRemoteDataSource.requestAdditionalImages(requestStyleImageRequest: requestStyleImageRequest);
+    await consultationRemoteDataSource.requestAdditionalImages(
+        requestStyleImageRequest: RequestStyleImageRequest(customerId: customerId, hairStyleId: hairStyleId));
   }
 }

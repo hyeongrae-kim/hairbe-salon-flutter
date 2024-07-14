@@ -22,7 +22,6 @@ class LoadingScreen extends ConsumerStatefulWidget {
 }
 
 class _LoadingScreenState extends ConsumerState<LoadingScreen> {
-  bool _isReady = false;
   Timer? _timer;
 
   @override
@@ -38,12 +37,6 @@ class _LoadingScreenState extends ConsumerState<LoadingScreen> {
   }
 
   Future<void> _initialize() async {
-    await Future.delayed(const Duration(milliseconds: 500));
-    setState(() {
-      _isReady = true;
-    });
-    ref.read(loadingStateProvider.notifier).update((state) => false);
-    int eta = await ref.read(customerViewModelProvider.notifier).registerCustomer();
     _startTimeout(60);
   }
 
@@ -78,9 +71,6 @@ class _LoadingScreenState extends ConsumerState<LoadingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if(!_isReady){
-      return PopScope(canPop: false, child: Scaffold(backgroundColor: Colors.black, body: Container()));
-    }
     return PopScope(
       canPop: false,
       child: Scaffold(

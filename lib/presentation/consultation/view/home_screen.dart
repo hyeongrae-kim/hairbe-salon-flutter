@@ -1,18 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:hbsalon/domain/entity/hair_style_category.dart';
 import 'package:hbsalon/domain/entity/salon.dart';
 import 'package:hbsalon/presentation/consultation/component/home_body.dart';
 import 'package:hbsalon/presentation/consultation/provider/home_body_provider.dart';
 import 'package:hbsalon/presentation/consultation/provider/home_state_provider.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
-import 'package:shimmer/shimmer.dart';
-
-import '../../../domain/entity/hair_style.dart';
-import '../component/image_list_item.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   static String get routeName => '/home_screen';
@@ -103,13 +97,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   }
 
   Widget _title(Salon salon) {
+    final String description = salon.description.replaceAll(r'\n', '\n');
     return Padding(
       padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 40.0, bottom: 20.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            salon.description,
+            description,
             style: const TextStyle(
               color: Colors.white,
               fontSize: 17.0,

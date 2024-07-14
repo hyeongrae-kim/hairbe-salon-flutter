@@ -29,6 +29,7 @@ class StyleDetailStateNotifier extends AutoDisposeFamilyAsyncNotifier<StyleDetai
       final viewRepository = ref.read(viewRepositoryProvider);
       await viewRepository.getAdditionalImages(id);
     } catch (e){
+      print(e);
       throw Exception('failed to request images');
     }
   }
