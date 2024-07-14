@@ -16,7 +16,7 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$StyleDetailState {
-  List<String> get designerImages => throw _privateConstructorUsedError;
+  List<DesignerImage> get designerImages => throw _privateConstructorUsedError;
   List<String> get customerImages => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
@@ -30,7 +30,7 @@ abstract class $StyleDetailStateCopyWith<$Res> {
           StyleDetailState value, $Res Function(StyleDetailState) then) =
       _$StyleDetailStateCopyWithImpl<$Res, StyleDetailState>;
   @useResult
-  $Res call({List<String> designerImages, List<String> customerImages});
+  $Res call({List<DesignerImage> designerImages, List<String> customerImages});
 }
 
 /// @nodoc
@@ -53,7 +53,7 @@ class _$StyleDetailStateCopyWithImpl<$Res, $Val extends StyleDetailState>
       designerImages: null == designerImages
           ? _value.designerImages
           : designerImages // ignore: cast_nullable_to_non_nullable
-              as List<String>,
+              as List<DesignerImage>,
       customerImages: null == customerImages
           ? _value.customerImages
           : customerImages // ignore: cast_nullable_to_non_nullable
@@ -70,7 +70,7 @@ abstract class _$$StyleDetailStateImplCopyWith<$Res>
       __$$StyleDetailStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<String> designerImages, List<String> customerImages});
+  $Res call({List<DesignerImage> designerImages, List<String> customerImages});
 }
 
 /// @nodoc
@@ -91,7 +91,7 @@ class __$$StyleDetailStateImplCopyWithImpl<$Res>
       designerImages: null == designerImages
           ? _value._designerImages
           : designerImages // ignore: cast_nullable_to_non_nullable
-              as List<String>,
+              as List<DesignerImage>,
       customerImages: null == customerImages
           ? _value._customerImages
           : customerImages // ignore: cast_nullable_to_non_nullable
@@ -104,14 +104,14 @@ class __$$StyleDetailStateImplCopyWithImpl<$Res>
 
 class _$StyleDetailStateImpl implements _StyleDetailState {
   _$StyleDetailStateImpl(
-      {required final List<String> designerImages,
+      {required final List<DesignerImage> designerImages,
       required final List<String> customerImages})
       : _designerImages = designerImages,
         _customerImages = customerImages;
 
-  final List<String> _designerImages;
+  final List<DesignerImage> _designerImages;
   @override
-  List<String> get designerImages {
+  List<DesignerImage> get designerImages {
     if (_designerImages is EqualUnmodifiableListView) return _designerImages;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_designerImages);
@@ -157,11 +157,11 @@ class _$StyleDetailStateImpl implements _StyleDetailState {
 
 abstract class _StyleDetailState implements StyleDetailState {
   factory _StyleDetailState(
-      {required final List<String> designerImages,
+      {required final List<DesignerImage> designerImages,
       required final List<String> customerImages}) = _$StyleDetailStateImpl;
 
   @override
-  List<String> get designerImages;
+  List<DesignerImage> get designerImages;
   @override
   List<String> get customerImages;
   @override

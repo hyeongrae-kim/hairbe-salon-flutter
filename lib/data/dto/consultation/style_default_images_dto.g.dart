@@ -10,7 +10,7 @@ _$StyleDefaultImagesDtoImpl _$$StyleDefaultImagesDtoImplFromJson(
         Map<String, dynamic> json) =>
     _$StyleDefaultImagesDtoImpl(
       designerImages: (json['designerImages'] as List<dynamic>)
-          .map((e) => ImageUrlDto.fromJson(e as Map<String, dynamic>))
+          .map((e) => DesignerImageDto.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 

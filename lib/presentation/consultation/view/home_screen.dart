@@ -78,7 +78,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         child: Stack(
           children: [
             CachedNetworkImage(
-              imageUrl: backgroundImageUrl,
+              imageUrl: backgroundImageUrl.replaceAll('https', 'http'),
               width: double.infinity,
               height: screenH / 2,
               fit: BoxFit.cover,

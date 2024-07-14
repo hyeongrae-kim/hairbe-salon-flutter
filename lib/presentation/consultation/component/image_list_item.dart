@@ -22,7 +22,7 @@ class ImageListItemState extends State<ImageListItem> with AutomaticKeepAliveCli
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       setState(() {
-        _imageUrl = widget.imageUrl;
+        _imageUrl = widget.imageUrl.replaceAll('https', 'http');
         _size = widget.width;
       });
     });
@@ -44,9 +44,11 @@ class ImageListItemState extends State<ImageListItem> with AutomaticKeepAliveCli
           );
         },
         errorWidget: (context, url, error) {
-          return Shimmer(
-            gradient: HbColor.shimmerGradient,
-            child: Container(width: _size, height: _size, color: HbColor.lightGrey),
+          print(error);
+          return Container(
+            width: _size,
+            height: _size,
+            color: HbColor.deepDarkGrey,
           );
         },
       ),

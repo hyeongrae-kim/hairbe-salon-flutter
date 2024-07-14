@@ -21,7 +21,8 @@ StyleDefaultImagesDto _$StyleDefaultImagesDtoFromJson(
 
 /// @nodoc
 mixin _$StyleDefaultImagesDto {
-  List<ImageUrlDto> get designerImages => throw _privateConstructorUsedError;
+  List<DesignerImageDto> get designerImages =>
+      throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -35,7 +36,7 @@ abstract class $StyleDefaultImagesDtoCopyWith<$Res> {
           $Res Function(StyleDefaultImagesDto) then) =
       _$StyleDefaultImagesDtoCopyWithImpl<$Res, StyleDefaultImagesDto>;
   @useResult
-  $Res call({List<ImageUrlDto> designerImages});
+  $Res call({List<DesignerImageDto> designerImages});
 }
 
 /// @nodoc
@@ -58,7 +59,7 @@ class _$StyleDefaultImagesDtoCopyWithImpl<$Res,
       designerImages: null == designerImages
           ? _value.designerImages
           : designerImages // ignore: cast_nullable_to_non_nullable
-              as List<ImageUrlDto>,
+              as List<DesignerImageDto>,
     ) as $Val);
   }
 }
@@ -72,7 +73,7 @@ abstract class _$$StyleDefaultImagesDtoImplCopyWith<$Res>
       __$$StyleDefaultImagesDtoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<ImageUrlDto> designerImages});
+  $Res call({List<DesignerImageDto> designerImages});
 }
 
 /// @nodoc
@@ -93,7 +94,7 @@ class __$$StyleDefaultImagesDtoImplCopyWithImpl<$Res>
       designerImages: null == designerImages
           ? _value._designerImages
           : designerImages // ignore: cast_nullable_to_non_nullable
-              as List<ImageUrlDto>,
+              as List<DesignerImageDto>,
     ));
   }
 }
@@ -101,15 +102,16 @@ class __$$StyleDefaultImagesDtoImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$StyleDefaultImagesDtoImpl implements _StyleDefaultImagesDto {
-  _$StyleDefaultImagesDtoImpl({required final List<ImageUrlDto> designerImages})
+  _$StyleDefaultImagesDtoImpl(
+      {required final List<DesignerImageDto> designerImages})
       : _designerImages = designerImages;
 
   factory _$StyleDefaultImagesDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$StyleDefaultImagesDtoImplFromJson(json);
 
-  final List<ImageUrlDto> _designerImages;
+  final List<DesignerImageDto> _designerImages;
   @override
-  List<ImageUrlDto> get designerImages {
+  List<DesignerImageDto> get designerImages {
     if (_designerImages is EqualUnmodifiableListView) return _designerImages;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_designerImages);
@@ -151,14 +153,14 @@ class _$StyleDefaultImagesDtoImpl implements _StyleDefaultImagesDto {
 
 abstract class _StyleDefaultImagesDto implements StyleDefaultImagesDto {
   factory _StyleDefaultImagesDto(
-          {required final List<ImageUrlDto> designerImages}) =
+          {required final List<DesignerImageDto> designerImages}) =
       _$StyleDefaultImagesDtoImpl;
 
   factory _StyleDefaultImagesDto.fromJson(Map<String, dynamic> json) =
       _$StyleDefaultImagesDtoImpl.fromJson;
 
   @override
-  List<ImageUrlDto> get designerImages;
+  List<DesignerImageDto> get designerImages;
   @override
   @JsonKey(ignore: true)
   _$$StyleDefaultImagesDtoImplCopyWith<_$StyleDefaultImagesDtoImpl>

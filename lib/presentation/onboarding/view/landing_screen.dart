@@ -10,6 +10,7 @@ import 'package:hbsalon/presentation/onboarding/gender.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
 import 'package:hbsalon/presentation/onboarding/provider/landing_state_provider.dart';
 import 'package:hbsalon/presentation/onboarding/view/guide_screen.dart';
+import 'package:hbsalon/presentation/onboarding/view/master_screen.dart';
 import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
@@ -31,7 +32,6 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
   void _setPortraitMode() {
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
     ]);
   }
 
@@ -89,7 +89,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
       return Stack(
         children: [
           CachedNetworkImage(
-            imageUrl: backgroundImageUrl,
+            imageUrl: backgroundImageUrl.replaceAll('https', 'http'),
             width: double.infinity,
             height: screenH / 2,
             fit: BoxFit.cover,
@@ -107,6 +107,16 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             Colors.black.withOpacity(0.2),
             Colors.transparent,
           ])))),
+          Positioned(
+            top: 10,
+            right: 10,
+            child: GestureDetector(
+              onTap: (){
+                context.push(MasterScreen.routeName);
+              },
+              child: Icon(Icons.settings, color: Colors.black.withOpacity(0.5), size: 25.0),
+            ),
+          ),
         ],
       );
     }
@@ -122,7 +132,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
         SizedBox(
           // width: screenW/2,
           child: CachedNetworkImage(
-            imageUrl: logoImageUrl,
+            imageUrl: logoImageUrl.replaceAll('https', 'http'),
             fit: BoxFit.cover,
           ),
         ),

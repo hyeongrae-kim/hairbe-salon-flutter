@@ -136,12 +136,15 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
 
   Widget _body() {
     return Expanded(
-      child: CustomScrollView(
-        controller: _scrollController,
-        slivers: [
-          for (int i = 0; i < widget.styles.length; i++) ..._styleList(widget.styles[i], widget.keys[i]),
-          const SliverToBoxAdapter(child: SizedBox(height: 200.0)),
-        ],
+      child: Container(
+        color: Colors.white,
+        child: CustomScrollView(
+          controller: _scrollController,
+          slivers: [
+            for (int i = 0; i < widget.styles.length; i++) ..._styleList(widget.styles[i], widget.keys[i]),
+            const SliverToBoxAdapter(child: SizedBox(height: 200.0)),
+          ],
+        ),
       ),
     );
   }
@@ -149,14 +152,36 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
   List<Widget> _styleList(HairStyleCategory category, GlobalKey key) {
     final double screenW = MediaQuery.sizeOf(context).width;
     final double photoW = screenW / 4;
+    final bool aiStyle = category.category.contains('AI');
 
-    return category.styleList.asMap().entries.map((entry) {
-      int index = entry.key;
+    final List<Widget> categoryWidget = [
+      SliverToBoxAdapter(
+        key: key,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 25.0),
+              Text(
+                category.category,
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ];
+
+    categoryWidget.addAll(category.styleList.asMap().entries.map((entry) {
+      // int index = entry.key;
       HairStyle hairStyle = entry.value;
-      bool aiStyle = category.category.contains('AI');
 
       return SliverToBoxAdapter(
-        key: index == 0 ? key : null, // 첫 번째 항목에만 key를 할당
         child: Container(
           color: aiStyle ? Colors.white : Colors.white,
           child: Column(
@@ -172,9 +197,9 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
                       children: [
                         Text(
                           hairStyle.styleName,
-                          style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600, color: aiStyle ? Colors.black : Colors.black),
+                          style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w400, color: aiStyle ? Colors.black : Colors.black),
                         ),
-                        Icon(Icons.chevron_right_rounded, size: 30.0, color: aiStyle ? Colors.black : Colors.black),
+                        Icon(Icons.chevron_right_rounded, size: 28.0, color: aiStyle ? Colors.black : Colors.black),
                       ],
                     ),
                   ),
@@ -193,7 +218,7 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
                           gradient: HbColor.shimmerGradient,
                           child: Container(width: photoW, height: photoW, color: HbColor.lightGrey),
                         );
-                      } else{
+                      } else {
                         return GestureDetector(
                           onTap: () => context.push('/style_detail/${hairStyle.id}/${hairStyle.styleName}'),
                           child: SizedBox(
@@ -208,16 +233,21 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
                       }
                     },
                     separatorBuilder: (context, idx) => const SizedBox(width: 10.0),
-                    itemCount: aiStyle ? 8 : hairStyle.imageUrlList.length > 8 ? 8 : hairStyle.imageUrlList.length,
+                    itemCount: aiStyle ? hairStyle.imageUrlList.length < 6 ? 6 : hairStyle.imageUrlList.length : hairStyle.imageUrlList.length,
                   ),
                 ),
               ),
-              const SizedBox(height: 25.0),
-              Divider(thickness: 15.0, color: aiStyle ? HbColor.lightGrey : HbColor.lightGrey),
             ],
           ),
         ),
       );
-    }).toList();
+    }).toList());
+
+    categoryWidget.addAll([
+      const SliverToBoxAdapter(child: SizedBox(height: 25.0)),
+      SliverToBoxAdapter(child: Divider(thickness: 15.0, color: aiStyle ? HbColor.lightGrey : HbColor.lightGrey)),
+    ]);
+
+    return categoryWidget;
   }
 }

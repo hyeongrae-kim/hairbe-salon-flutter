@@ -10,6 +10,7 @@ import 'package:hbsalon/domain/entity/hair_style.dart';
 import 'package:hbsalon/domain/entity/hair_style_category.dart';
 import 'package:hbsalon/domain/entity/salon.dart';
 import 'package:hbsalon/domain/repository/view_repository.dart';
+import 'package:hbsalon/presentation/consultation/provider/designer_image.dart';
 import 'package:hbsalon/presentation/consultation/provider/home_state.dart';
 import 'package:hbsalon/presentation/consultation/provider/recommendation_style_state.dart';
 import 'package:hbsalon/presentation/consultation/provider/style_detail_state.dart';
@@ -147,7 +148,7 @@ class ViewRepositoryImpl implements ViewRepository {
     final resp = await consultationRemoteDataSource.getStyleViewData(customerId, hairStyleId);
 
     return StyleDetailState(
-      designerImages: resp.defaultImages.designerImages.map((e) => e.imageUrl).toList(),
+      designerImages: resp.defaultImages.designerImages.map((e) => DesignerImage(imageUrl: e.imageUrl, description: e.description)).toList(),
       customerImages: resp.customerImages.map((e) => e.imageUrl).toList(),
     );
   }

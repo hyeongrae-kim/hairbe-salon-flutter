@@ -25,7 +25,7 @@ mixin _$HairStyleDto {
   String get styleName => throw _privateConstructorUsedError;
   int get categoryOrder => throw _privateConstructorUsedError;
   int get imageCount => throw _privateConstructorUsedError;
-  List<ImageUrlDto> get imageList => throw _privateConstructorUsedError;
+  List<DesignerImageDto> get imageList => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -45,7 +45,7 @@ abstract class $HairStyleDtoCopyWith<$Res> {
       String styleName,
       int categoryOrder,
       int imageCount,
-      List<ImageUrlDto> imageList});
+      List<DesignerImageDto> imageList});
 }
 
 /// @nodoc
@@ -92,7 +92,7 @@ class _$HairStyleDtoCopyWithImpl<$Res, $Val extends HairStyleDto>
       imageList: null == imageList
           ? _value.imageList
           : imageList // ignore: cast_nullable_to_non_nullable
-              as List<ImageUrlDto>,
+              as List<DesignerImageDto>,
     ) as $Val);
   }
 }
@@ -111,7 +111,7 @@ abstract class _$$HairStyleDtoImplCopyWith<$Res>
       String styleName,
       int categoryOrder,
       int imageCount,
-      List<ImageUrlDto> imageList});
+      List<DesignerImageDto> imageList});
 }
 
 /// @nodoc
@@ -156,7 +156,7 @@ class __$$HairStyleDtoImplCopyWithImpl<$Res>
       imageList: null == imageList
           ? _value._imageList
           : imageList // ignore: cast_nullable_to_non_nullable
-              as List<ImageUrlDto>,
+              as List<DesignerImageDto>,
     ));
   }
 }
@@ -170,7 +170,7 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
       required this.styleName,
       required this.categoryOrder,
       required this.imageCount,
-      required final List<ImageUrlDto> imageList})
+      required final List<DesignerImageDto> imageList})
       : _imageList = imageList;
 
   factory _$HairStyleDtoImpl.fromJson(Map<String, dynamic> json) =>
@@ -186,9 +186,9 @@ class _$HairStyleDtoImpl implements _HairStyleDto {
   final int categoryOrder;
   @override
   final int imageCount;
-  final List<ImageUrlDto> _imageList;
+  final List<DesignerImageDto> _imageList;
   @override
-  List<ImageUrlDto> get imageList {
+  List<DesignerImageDto> get imageList {
     if (_imageList is EqualUnmodifiableListView) return _imageList;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_imageList);
@@ -250,7 +250,7 @@ abstract class _HairStyleDto implements HairStyleDto {
       required final String styleName,
       required final int categoryOrder,
       required final int imageCount,
-      required final List<ImageUrlDto> imageList}) = _$HairStyleDtoImpl;
+      required final List<DesignerImageDto> imageList}) = _$HairStyleDtoImpl;
 
   factory _HairStyleDto.fromJson(Map<String, dynamic> json) =
       _$HairStyleDtoImpl.fromJson;
@@ -266,7 +266,7 @@ abstract class _HairStyleDto implements HairStyleDto {
   @override
   int get imageCount;
   @override
-  List<ImageUrlDto> get imageList;
+  List<DesignerImageDto> get imageList;
   @override
   @JsonKey(ignore: true)
   _$$HairStyleDtoImplCopyWith<_$HairStyleDtoImpl> get copyWith =>

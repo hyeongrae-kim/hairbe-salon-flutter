@@ -27,4 +27,10 @@ abstract class DeviceInfoRemoteDataSource {
   Future<TokenUpdateResponse> updateToken({
     @Body() required FcmUpdateRequest request,
   });
+
+  @POST('/change-designer')
+  Future<void> changeDesigner({
+    @Query('deviceId') required int deviceId,
+    @Query('designerId') required int designerId,
+  });
 }

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -20,7 +22,6 @@ class _GuideScreenState extends State<GuideScreen> {
   void _setEnableRotate() {
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
       DeviceOrientation.landscapeLeft,
       DeviceOrientation.landscapeRight,
     ]);
@@ -29,7 +30,6 @@ class _GuideScreenState extends State<GuideScreen> {
   void _setPortraitMode() {
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
     ]);
   }
 
@@ -49,9 +49,11 @@ class _GuideScreenState extends State<GuideScreen> {
   Widget build(BuildContext context) {
     final double screenW = MediaQuery.sizeOf(context).width;
     final double screenH = MediaQuery.sizeOf(context).height;
+
     return Scaffold(
       backgroundColor: Colors.black,
       body: OrientationBuilder(builder: (context, orientation) {
+        print(orientation);
         if (orientation == Orientation.portrait) {
           return _rotateGuideScreen(false);
         } else {

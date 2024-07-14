@@ -14,7 +14,7 @@ _$HairStyleDtoImpl _$$HairStyleDtoImplFromJson(Map<String, dynamic> json) =>
       categoryOrder: json['categoryOrder'] as int,
       imageCount: json['imageCount'] as int,
       imageList: (json['imageList'] as List<dynamic>)
-          .map((e) => ImageUrlDto.fromJson(e as Map<String, dynamic>))
+          .map((e) => DesignerImageDto.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/presentation/consultation/component/image_list_item.dart';
+import 'package:hbsalon/presentation/consultation/provider/designer_image.dart';
 import 'package:hbsalon/presentation/consultation/provider/style_detail_state.dart';
 import 'package:hbsalon/presentation/consultation/provider/style_detail_state_provider.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
@@ -27,12 +28,11 @@ class StyleDetailScreen extends ConsumerStatefulWidget {
 }
 
 class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
-  bool _loading = false;
+  bool touchButton = false;
 
   @override
   Widget build(BuildContext context) {
     final viewState = ref.watch(styleDetailStateProvider(widget.styleId));
-    print(widget.styleId);
 
     switch (viewState) {
       case AsyncData(:final value):
@@ -60,15 +60,15 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
           Expanded(
             child: CustomScrollView(
               slivers: [
-                  SliverToBoxAdapter(
-                      child: Padding(
-                          padding: const EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
-                          child: Text(
-                            guide,
-                            style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
-                          ))),
-                if (generated) _generatedImgList(styleDetailState.customerImages),
-                if (!generated) _button(buttonName, widget.styleId),
+                SliverToBoxAdapter(
+                    child: Padding(
+                        padding: const EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
+                        child: Text(
+                          guide,
+                          style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
+                        ))),
+                if (generated || touchButton) _generatedImgList(styleDetailState.customerImages),
+                if (!generated && !touchButton) _button(buttonName, widget.styleId),
                 _listDivider(),
                 SliverToBoxAdapter(
                   child: Padding(
@@ -131,7 +131,7 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
               }
             },
             separatorBuilder: (_, index) => const SizedBox(width: 10.0),
-            itemCount: images.length < 8 ? 8 : images.length,
+            itemCount: images.length < 6 ? 6 : images.length,
           ),
         ),
       ),
@@ -144,22 +144,22 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
         padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 20.0),
         child: HbResponsiveButton(
           onTap: () async {
-            if(_loading) return;
-            setState(() => _loading = true);
+            setState(() {
+              touchButton = true;
+            });
             try {
               await ref.read(styleDetailStateProvider(widget.styleId).notifier).requestAdditionalPhotos(widget.styleId);
-              setState(() => _loading = false);
               print('success');
             } catch (e) {
-              setState(() => _loading = false);
+              print(e);
             }
           },
-          color: _loading ? HbColor.midGrey : Colors.black,
+          color: Colors.black,
           btnText: buttonName,
           borderRadius: HbRound.borderRadiusL,
-          btnTextStyle: TextStyle(
+          btnTextStyle: const TextStyle(
             fontSize: 17.0,
-            color: _loading ? Colors.black : Colors.white,
+            color: Colors.white,
             fontWeight: FontWeight.w500,
           ),
           btnSize: 20.0,
@@ -168,7 +168,7 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
     );
   }
 
-  Widget _designerPhotoGridView(List<String> images) {
+  Widget _designerPhotoGridView(List<DesignerImage> images) {
     return SliverGrid(
       delegate: SliverChildBuilderDelegate(
         (context, index) {
@@ -179,12 +179,37 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
                 builder: (context) {
                   final screenW = MediaQuery.sizeOf(context).width;
                   return Dialog(
-                    child: ClipRRect(borderRadius: HbRound.borderRadiusL, child: ImageListItem(imageUrl: images[index], width: screenW / 1.5)),
+                    child: Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: HbRound.borderRadiusL,
+                          child: ImageListItem(imageUrl: images[index].imageUrl, width: screenW / 1.5),
+                        ),
+                        if (images[index].imageUrl.isNotEmpty)
+                          Positioned(
+                            top: 20,
+                            left: 20,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Colors.black.withOpacity(0.5),
+                                borderRadius: HbRound.borderRadiusL,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10.0),
+                                child: Text(
+                                  images[index].description,
+                                  style: const TextStyle(fontSize: 15.0, color: Colors.white, fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   );
                 },
               );
             },
-            child: ImageListItem(imageUrl: images[index], width: double.infinity),
+            child: ImageListItem(imageUrl: images[index].imageUrl, width: double.infinity),
           );
         },
         childCount: images.length,
