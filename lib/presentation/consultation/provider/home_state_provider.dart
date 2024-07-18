@@ -23,6 +23,13 @@ class HomeStateNotifier extends AsyncNotifier<HomeState> {
     });
   }
 
+  Future<void> updateWhenRefresh() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      return await fetchData();
+    });
+  }
+
   Future<HomeState> fetchData() async {
     final ViewRepository viewRepository = ref.read(viewRepositoryProvider);
     final resp = await viewRepository.getHomeView();
