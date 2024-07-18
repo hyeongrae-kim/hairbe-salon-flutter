@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/domain/entity/salon.dart';
@@ -103,13 +104,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            description,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 17.0,
-              fontWeight: FontWeight.w600,
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                description,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 17.0,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              GestureDetector(
+                  onTap: () {
+                    ref.read(homeStateProvider.notifier).updateWhenRefresh();
+                  },
+                  child: const Icon(
+                    Icons.refresh_rounded,
+                    size: 20.0,
+                    color: Colors.white,
+                  )),
+            ],
           ),
           Text(
             salon.salonName,
