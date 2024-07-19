@@ -446,8 +446,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
     await _initializeCameraController(_currentCameraDescription!);
   }
 
-  void _showCameraException(CameraException e) {
-    /// Todo: Log Error
-    showInSnackBar('Error: ${e.code}\n${e.description}');
-  }
+  // void _showCameraException(CameraException e) {
+  //   /// Todo: Log Error
+  //   showInSnackBar('Error: ${e.code}\n${e.description}');
+  // }
 }

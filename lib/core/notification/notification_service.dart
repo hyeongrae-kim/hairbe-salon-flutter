@@ -44,13 +44,19 @@ class NotificationService {
         return;
       } else if(currentRoutePath == LoadingScreen.routeName){
         _ref.read(loadingStateProvider.notifier).update((state) => true);
-        _goRouter.push(HomeScreen.routeName);
+        bool hasPreviousCustomer = _ref.read(homeStateProvider('consulting')).hasValue;
+        if(hasPreviousCustomer){
+          _ref.read(homeStateProvider('consulting').notifier).updateWhenRefresh('consulting');
+          _goRouter.push(HomeScreen.routeName);
+        } else{
+          _goRouter.push(HomeScreen.routeName);
+        }
         return;
       }
 
       /// 홈 진입 후
-      if(currentRoutePath == HomeScreen.routeName && _ref.read(homeStateProvider).hasValue){
-        _ref.read(homeStateProvider.notifier).updateWhenFcmArrive();
+      if(currentRoutePath == HomeScreen.routeName && _ref.read(homeStateProvider('consulting')).hasValue){
+        _ref.read(homeStateProvider('consulting').notifier).updateWhenFcmArrive();
       }
       if(_ref.read(recommendationStyleStateProvider).hasValue){
         _ref.read(recommendationStyleStateProvider.notifier).updateWhenFcmArrive();

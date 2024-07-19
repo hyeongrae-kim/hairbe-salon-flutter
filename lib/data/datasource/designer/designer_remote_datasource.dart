@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hbsalon/core/buildconfig/build_config.dart';
 import 'package:hbsalon/core/dio/dio.dart';
-import 'package:hbsalon/data/dto/designer/designer_info_dto.dart';
 import 'package:hbsalon/data/dto/designer/designer_info_list_dto.dart';
 import 'package:retrofit/retrofit.dart';
 

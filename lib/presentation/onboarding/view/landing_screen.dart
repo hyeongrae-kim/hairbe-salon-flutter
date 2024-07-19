@@ -4,14 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hbsalon/core/notification/notification_service.dart';
-import 'package:hbsalon/data/repository/device_info_repository_impl.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/onboarding/gender.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
 import 'package:hbsalon/presentation/onboarding/provider/landing_state_provider.dart';
 import 'package:hbsalon/presentation/onboarding/view/guide_screen.dart';
 import 'package:hbsalon/presentation/onboarding/view/master_screen.dart';
-import 'package:hbsalon/presentation/onboarding/view/select_style_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
 import 'package:hbsalon/presentation/ui/size/hb_round.dart';
@@ -111,7 +109,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             top: 10,
             right: 10,
             child: GestureDetector(
-              onTap: (){
+              onTap: () {
                 context.push(MasterScreen.routeName);
               },
               child: Icon(Icons.settings, color: Colors.black.withOpacity(0.5), size: 25.0),
@@ -141,11 +139,8 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             Padding(
                 padding: EdgeInsets.symmetric(horizontal: screenW / 4),
                 child: HbResponsiveButton(
-                  onTap: () {
-                    ref.read(customerViewModelProvider.notifier).selectGender(Gender.woman);
-                    context.push(GuideScreen.routeName);
-                  },
-                  btnText: '여자 헤어상담 시작하기',
+                  onTap: () => _showSelectGenderBottomSheet(true),
+                  btnText: '헤어상담 시작하기',
                   color: Colors.black,
                   borderRadius: HbRound.borderRadiusL,
                   btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
@@ -155,11 +150,8 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             Padding(
                 padding: EdgeInsets.symmetric(horizontal: screenW / 4),
                 child: HbResponsiveButton(
-                  onTap: () {
-                    ref.read(customerViewModelProvider.notifier).selectGender(Gender.man);
-                    context.push(GuideScreen.routeName);
-                  },
-                  btnText: '남자 헤어상담 시작하기',
+                  onTap: () => _showSelectGenderBottomSheet(false),
+                  btnText: '매거진',
                   color: Colors.black,
                   borderRadius: HbRound.borderRadiusL,
                   btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
@@ -169,5 +161,73 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
         ),
       ],
     );
+  }
+
+  void _showSelectGenderBottomSheet(bool consulting) {
+    showModalBottomSheet(
+        context: context,
+        builder: (context) {
+          final screenW = MediaQuery.sizeOf(context).width;
+
+          return IntrinsicHeight(
+            child: Container(
+              decoration: BoxDecoration(color: Colors.white, borderRadius: HbRound.borderRadiusL),
+              width: screenW / 2,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 20.0, bottom: 40.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      '성별을 선택해주세요',
+                      style: TextStyle(
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 30.0),
+                    HbResponsiveButton(
+                      onTap: (){
+                        if(consulting){
+                          ref.read(customerViewModelProvider.notifier).selectGender(Gender.woman);
+                          context.pop();
+                          context.push(GuideScreen.routeName);
+                        } else{
+                          ref.read(customerViewModelProvider.notifier).selectGender(Gender.woman);
+                          context.pop();
+                          context.push('/home_screen/magazine');
+                        }
+                      },
+                      btnText: '여자',
+                      color: Colors.black,
+                      borderRadius: HbRound.borderRadiusL,
+                      btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
+                      btnSize: HbSize.btnS.size,
+                    ),
+                    const SizedBox(height: 10.0),
+                    HbResponsiveButton(
+                      onTap: (){
+                        if(consulting){
+                          ref.read(customerViewModelProvider.notifier).selectGender(Gender.man);
+                          context.pop();
+                          context.push(GuideScreen.routeName);
+                        } else{
+                          ref.read(customerViewModelProvider.notifier).selectGender(Gender.man);
+                          context.pop();
+                          context.push('/home_screen/magazine');
+                        }
+                      },
+                      btnText: '남자',
+                      color: Colors.black,
+                      borderRadius: HbRound.borderRadiusL,
+                      btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),
+                      btnSize: HbSize.btnS.size,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        });
   }
 }

@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hbsalon/data/dto/consultation/designer_image_dto.dart';
-import 'package:hbsalon/data/dto/consultation/image_url_dto.dart';
 
 part 'hair_style_dto.g.dart';
 part 'hair_style_dto.freezed.dart';

@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -47,13 +45,9 @@ class _GuideScreenState extends State<GuideScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double screenW = MediaQuery.sizeOf(context).width;
-    final double screenH = MediaQuery.sizeOf(context).height;
-
     return Scaffold(
       backgroundColor: Colors.black,
       body: OrientationBuilder(builder: (context, orientation) {
-        print(orientation);
         if (orientation == Orientation.portrait) {
           return _rotateGuideScreen(false);
         } else {
@@ -64,8 +58,6 @@ class _GuideScreenState extends State<GuideScreen> {
   }
 
   Widget _rotateGuideScreen(bool landscape) {
-    final double screenH = MediaQuery.sizeOf(context).height;
-    final double screenW = MediaQuery.sizeOf(context).width;
     return Stack(
       children: [
         Positioned(
