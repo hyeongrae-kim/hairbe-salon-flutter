@@ -8,7 +8,6 @@ class ErrorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const String errorText = '';
-    final screenW = MediaQuery.sizeOf(context).width;
 
     return const Scaffold(
       body: Column(

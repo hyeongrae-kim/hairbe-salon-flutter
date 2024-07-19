@@ -70,7 +70,10 @@ final routeProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: HomeScreen.routeName,
-        builder: (context, state) => const HomeScreen(),
+        builder: (context, state) {
+          final type = state.pathParameters['type']!;
+          return HomeScreen(type: type);
+        },
       ),
       GoRoute(
         path: RecommendedStyleScreen.routeName,

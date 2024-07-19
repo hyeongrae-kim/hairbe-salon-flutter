@@ -42,12 +42,12 @@ class DeviceInfoRepositoryImpl implements DeviceInfoRepository {
     int? id = deviceInfoLocalDataSource.getDeviceId();
     if (id == null) throw Exception('id error');
 
-    String? localToken = deviceInfoLocalDataSource.getFcmToken();
+    // String? localToken = deviceInfoLocalDataSource.getFcmToken();
     String? fcmToken = await FirebaseMessaging.instance.getToken();
     if (fcmToken == null) throw Exception('firebase token error');
 
     await deviceInfoLocalDataSource.setFcmToken(fcmToken);
-    final resp = await deviceInfoRemoteDataSource.updateToken(request: FcmUpdateRequest(deviceId: id, fcmToken: fcmToken));
+    await deviceInfoRemoteDataSource.updateToken(request: FcmUpdateRequest(deviceId: id, fcmToken: fcmToken));
   }
 
   @override

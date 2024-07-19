@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/typo/font_info.dart';
 
 class HbTypos {

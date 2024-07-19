@@ -29,7 +29,6 @@ class CustomerViewModelNotifier extends Notifier<CustomerSelectionState> {
   }
 
   bool checkSelected(HairStyle hairStyle) {
-    // return state.styleImages.map((e) => e.id).toList().contains(id);
     return state.styleImages.contains(hairStyle);
   }
 
@@ -60,5 +59,9 @@ class CustomerViewModelNotifier extends Notifier<CustomerSelectionState> {
 
   void selectGender(Gender gender) {
     state = state.copyWith(gender: gender);
+  }
+
+  void resetCustomerInfo(){
+    state = CustomerSelectionState(styleImages: []);
   }
 }

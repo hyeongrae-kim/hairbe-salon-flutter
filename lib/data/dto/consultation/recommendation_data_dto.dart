@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hbsalon/data/dto/consultation/ai_image_url_dto.dart';
-import 'package:hbsalon/data/dto/consultation/image_url_dto.dart';
 
 part 'recommendation_data_dto.g.dart';
 part 'recommendation_data_dto.freezed.dart';

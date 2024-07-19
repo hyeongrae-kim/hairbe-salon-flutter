@@ -1,14 +1,14 @@
-import 'dart:io';
+// import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
-import 'package:hbsalon/presentation/ui/component/hb_header.dart';
-import 'package:hbsalon/presentation/ui/size/hb_round.dart';
-
-import '../ui/color/hb_color.dart';
-import '../ui/component/hb_responsive_button.dart';
+// import 'package:flutter_riverpod/flutter_riverpod.dart';
+// import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
+// import 'package:hbsalon/presentation/ui/component/hb_header.dart';
+// import 'package:hbsalon/presentation/ui/size/hb_round.dart';
+//
+// import '../ui/color/hb_color.dart';
+// import '../ui/component/hb_responsive_button.dart';
 
 class TestScreen extends StatefulWidget {
   static String get routeName => '/test_screen';
@@ -44,9 +44,9 @@ class _TestScreenState extends State<TestScreen> {
   }
 
   Widget _detailView() {
-    const bool generated = false;
-    const String guide = ' 한 내 모습을 생성했어요';
-    const String buttonName = ' 내 사진 생성해보기';
+    // const bool generated = false;
+    // const String guide = ' 한 내 모습을 생성했어요';
+    // const String buttonName = ' 내 사진 생성해보기';
 
 
     return Scaffold(

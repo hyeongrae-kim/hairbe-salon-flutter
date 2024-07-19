@@ -55,7 +55,7 @@ class _LoadingScreenState extends ConsumerState<LoadingScreen> {
       try{
         /// Todo: 검사 api 따로 만들어서 확인해야함.
         final ViewRepository viewRepository = ref.read(viewRepositoryProvider);
-        final resp = await viewRepository.getHomeView();
+        await viewRepository.getConsultationHomeView();
 
         if(mounted) {
           context.push(HomeScreen.routeName);

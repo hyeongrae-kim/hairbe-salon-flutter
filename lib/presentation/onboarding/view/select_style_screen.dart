@@ -27,8 +27,10 @@ class _SelectStyleScreenState extends ConsumerState<SelectStyleScreen> {
   @override
   void initState() {
     super.initState();
-    _registerCustomer();
-    _setPortraitMode();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _registerCustomer();
+      _setPortraitMode();
+    });
   }
 
   Future<void> _registerCustomer() async {
