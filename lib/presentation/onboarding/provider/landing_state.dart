@@ -8,5 +8,6 @@ class LandingState with _$LandingState {
     required String backgroundImageUrl,
     required String logoImageUrl,
     required String description,
+    required String name,
   }) = _LandingState;
 }

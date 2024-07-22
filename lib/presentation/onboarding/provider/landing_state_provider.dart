@@ -21,6 +21,7 @@ class LandingStateNotifier extends AsyncNotifier<LandingState> {
       backgroundImageUrl: landingState.backgroundImageUrl,
       logoImageUrl: landingState.logoImageUrl,
       description: landingState.description,
+      name: landingState.name,
     );
   }
 

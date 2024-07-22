@@ -11,6 +11,7 @@ _$LandingViewDtoImpl _$$LandingViewDtoImplFromJson(Map<String, dynamic> json) =>
       backgroundImageUrl: json['backgroundImageUrl'] as String,
       salonLogoImageUrl: json['salonLogoImageUrl'] as String,
       description: json['description'] as String,
+      salonName: json['salonName'] as String,
     );
 
 Map<String, dynamic> _$$LandingViewDtoImplToJson(
@@ -19,4 +20,5 @@ Map<String, dynamic> _$$LandingViewDtoImplToJson(
       'backgroundImageUrl': instance.backgroundImageUrl,
       'salonLogoImageUrl': instance.salonLogoImageUrl,
       'description': instance.description,
+      'salonName': instance.salonName,
     };

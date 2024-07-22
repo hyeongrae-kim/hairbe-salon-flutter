@@ -23,6 +23,7 @@ mixin _$LandingViewDto {
   String get backgroundImageUrl => throw _privateConstructorUsedError;
   String get salonLogoImageUrl => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
+  String get salonName => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -39,7 +40,8 @@ abstract class $LandingViewDtoCopyWith<$Res> {
   $Res call(
       {String backgroundImageUrl,
       String salonLogoImageUrl,
-      String description});
+      String description,
+      String salonName});
 }
 
 /// @nodoc
@@ -58,6 +60,7 @@ class _$LandingViewDtoCopyWithImpl<$Res, $Val extends LandingViewDto>
     Object? backgroundImageUrl = null,
     Object? salonLogoImageUrl = null,
     Object? description = null,
+    Object? salonName = null,
   }) {
     return _then(_value.copyWith(
       backgroundImageUrl: null == backgroundImageUrl
@@ -71,6 +74,10 @@ class _$LandingViewDtoCopyWithImpl<$Res, $Val extends LandingViewDto>
       description: null == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
+              as String,
+      salonName: null == salonName
+          ? _value.salonName
+          : salonName // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -87,7 +94,8 @@ abstract class _$$LandingViewDtoImplCopyWith<$Res>
   $Res call(
       {String backgroundImageUrl,
       String salonLogoImageUrl,
-      String description});
+      String description,
+      String salonName});
 }
 
 /// @nodoc
@@ -104,6 +112,7 @@ class __$$LandingViewDtoImplCopyWithImpl<$Res>
     Object? backgroundImageUrl = null,
     Object? salonLogoImageUrl = null,
     Object? description = null,
+    Object? salonName = null,
   }) {
     return _then(_$LandingViewDtoImpl(
       backgroundImageUrl: null == backgroundImageUrl
@@ -118,6 +127,10 @@ class __$$LandingViewDtoImplCopyWithImpl<$Res>
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
               as String,
+      salonName: null == salonName
+          ? _value.salonName
+          : salonName // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -128,7 +141,8 @@ class _$LandingViewDtoImpl implements _LandingViewDto {
   _$LandingViewDtoImpl(
       {required this.backgroundImageUrl,
       required this.salonLogoImageUrl,
-      required this.description});
+      required this.description,
+      required this.salonName});
 
   factory _$LandingViewDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$LandingViewDtoImplFromJson(json);
@@ -139,10 +153,12 @@ class _$LandingViewDtoImpl implements _LandingViewDto {
   final String salonLogoImageUrl;
   @override
   final String description;
+  @override
+  final String salonName;
 
   @override
   String toString() {
-    return 'LandingViewDto(backgroundImageUrl: $backgroundImageUrl, salonLogoImageUrl: $salonLogoImageUrl, description: $description)';
+    return 'LandingViewDto(backgroundImageUrl: $backgroundImageUrl, salonLogoImageUrl: $salonLogoImageUrl, description: $description, salonName: $salonName)';
   }
 
   @override
@@ -155,13 +171,15 @@ class _$LandingViewDtoImpl implements _LandingViewDto {
             (identical(other.salonLogoImageUrl, salonLogoImageUrl) ||
                 other.salonLogoImageUrl == salonLogoImageUrl) &&
             (identical(other.description, description) ||
-                other.description == description));
+                other.description == description) &&
+            (identical(other.salonName, salonName) ||
+                other.salonName == salonName));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, backgroundImageUrl, salonLogoImageUrl, description);
+  int get hashCode => Object.hash(runtimeType, backgroundImageUrl,
+      salonLogoImageUrl, description, salonName);
 
   @JsonKey(ignore: true)
   @override
@@ -182,7 +200,8 @@ abstract class _LandingViewDto implements LandingViewDto {
   factory _LandingViewDto(
       {required final String backgroundImageUrl,
       required final String salonLogoImageUrl,
-      required final String description}) = _$LandingViewDtoImpl;
+      required final String description,
+      required final String salonName}) = _$LandingViewDtoImpl;
 
   factory _LandingViewDto.fromJson(Map<String, dynamic> json) =
       _$LandingViewDtoImpl.fromJson;
@@ -193,6 +212,8 @@ abstract class _LandingViewDto implements LandingViewDto {
   String get salonLogoImageUrl;
   @override
   String get description;
+  @override
+  String get salonName;
   @override
   @JsonKey(ignore: true)
   _$$LandingViewDtoImplCopyWith<_$LandingViewDtoImpl> get copyWith =>
