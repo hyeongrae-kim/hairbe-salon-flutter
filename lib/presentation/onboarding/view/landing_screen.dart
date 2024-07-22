@@ -48,6 +48,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
     String backgroundImg = '';
     String logoImg = ' ';
     String description = ' ';
+    String salonName = ' ';
     final notification = ref.watch(notificationProvider);
     final landingState = ref.watch(landingStateProvider);
 
@@ -56,6 +57,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
         backgroundImg = value.backgroundImageUrl;
         logoImg = value.logoImageUrl;
         description = value.description;
+        salonName = value.name;
       case AsyncError():
         return const ErrorScreen();
       case _:
@@ -72,7 +74,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
       body: Column(
         children: [
           _backgroundImage(backgroundImg),
-          Expanded(child: _salonTitle(description, logoImg)),
+          Expanded(child: _salonTitle(description, logoImg, salonName)),
         ],
       ),
     );
@@ -120,7 +122,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
     }
   }
 
-  Widget _salonTitle(String subTitle, String logoImageUrl) {
+  Widget _salonTitle(String subTitle, String logoImageUrl, String salonName) {
     final screenW = MediaQuery.sizeOf(context).width;
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -151,7 +153,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 padding: EdgeInsets.symmetric(horizontal: screenW / 4),
                 child: HbResponsiveButton(
                   onTap: () => _showSelectGenderBottomSheet(false),
-                  btnText: '매거진',
+                  btnText: '$salonName 매거진',
                   color: Colors.black,
                   borderRadius: HbRound.borderRadiusL,
                   btnTextStyle: HbTypos.btnSmallText.copyWith(color: Colors.white),

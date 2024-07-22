@@ -61,6 +61,7 @@ class ViewRepositoryImpl implements ViewRepository {
       backgroundImageUrl: resp.backgroundImageUrl,
       logoImageUrl: resp.salonLogoImageUrl,
       description: resp.description,
+      name: resp.salonName,
     );
   }
 

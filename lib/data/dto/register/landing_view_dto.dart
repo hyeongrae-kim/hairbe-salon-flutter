@@ -9,6 +9,7 @@ class LandingViewDto with _$LandingViewDto {
     required String backgroundImageUrl,
     required String salonLogoImageUrl,
     required String description,
+    required String salonName,
   }) = _LandingViewDto;
 
   factory LandingViewDto.fromJson(Map<String, dynamic> json) => _$LandingViewDtoFromJson(json);

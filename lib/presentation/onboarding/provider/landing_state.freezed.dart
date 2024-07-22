@@ -19,6 +19,7 @@ mixin _$LandingState {
   String get backgroundImageUrl => throw _privateConstructorUsedError;
   String get logoImageUrl => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $LandingStateCopyWith<LandingState> get copyWith =>
@@ -32,7 +33,10 @@ abstract class $LandingStateCopyWith<$Res> {
       _$LandingStateCopyWithImpl<$Res, LandingState>;
   @useResult
   $Res call(
-      {String backgroundImageUrl, String logoImageUrl, String description});
+      {String backgroundImageUrl,
+      String logoImageUrl,
+      String description,
+      String name});
 }
 
 /// @nodoc
@@ -51,6 +55,7 @@ class _$LandingStateCopyWithImpl<$Res, $Val extends LandingState>
     Object? backgroundImageUrl = null,
     Object? logoImageUrl = null,
     Object? description = null,
+    Object? name = null,
   }) {
     return _then(_value.copyWith(
       backgroundImageUrl: null == backgroundImageUrl
@@ -65,6 +70,10 @@ class _$LandingStateCopyWithImpl<$Res, $Val extends LandingState>
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
               as String,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -78,7 +87,10 @@ abstract class _$$LandingStateImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String backgroundImageUrl, String logoImageUrl, String description});
+      {String backgroundImageUrl,
+      String logoImageUrl,
+      String description,
+      String name});
 }
 
 /// @nodoc
@@ -95,6 +107,7 @@ class __$$LandingStateImplCopyWithImpl<$Res>
     Object? backgroundImageUrl = null,
     Object? logoImageUrl = null,
     Object? description = null,
+    Object? name = null,
   }) {
     return _then(_$LandingStateImpl(
       backgroundImageUrl: null == backgroundImageUrl
@@ -109,6 +122,10 @@ class __$$LandingStateImplCopyWithImpl<$Res>
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
               as String,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -119,7 +136,8 @@ class _$LandingStateImpl implements _LandingState {
   _$LandingStateImpl(
       {required this.backgroundImageUrl,
       required this.logoImageUrl,
-      required this.description});
+      required this.description,
+      required this.name});
 
   @override
   final String backgroundImageUrl;
@@ -127,10 +145,12 @@ class _$LandingStateImpl implements _LandingState {
   final String logoImageUrl;
   @override
   final String description;
+  @override
+  final String name;
 
   @override
   String toString() {
-    return 'LandingState(backgroundImageUrl: $backgroundImageUrl, logoImageUrl: $logoImageUrl, description: $description)';
+    return 'LandingState(backgroundImageUrl: $backgroundImageUrl, logoImageUrl: $logoImageUrl, description: $description, name: $name)';
   }
 
   @override
@@ -143,12 +163,13 @@ class _$LandingStateImpl implements _LandingState {
             (identical(other.logoImageUrl, logoImageUrl) ||
                 other.logoImageUrl == logoImageUrl) &&
             (identical(other.description, description) ||
-                other.description == description));
+                other.description == description) &&
+            (identical(other.name, name) || other.name == name));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, backgroundImageUrl, logoImageUrl, description);
+  int get hashCode => Object.hash(
+      runtimeType, backgroundImageUrl, logoImageUrl, description, name);
 
   @JsonKey(ignore: true)
   @override
@@ -161,7 +182,8 @@ abstract class _LandingState implements LandingState {
   factory _LandingState(
       {required final String backgroundImageUrl,
       required final String logoImageUrl,
-      required final String description}) = _$LandingStateImpl;
+      required final String description,
+      required final String name}) = _$LandingStateImpl;
 
   @override
   String get backgroundImageUrl;
@@ -169,6 +191,8 @@ abstract class _LandingState implements LandingState {
   String get logoImageUrl;
   @override
   String get description;
+  @override
+  String get name;
   @override
   @JsonKey(ignore: true)
   _$$LandingStateImplCopyWith<_$LandingStateImpl> get copyWith =>
