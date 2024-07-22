@@ -8,6 +8,7 @@ import 'package:hbsalon/presentation/consultation/provider/home_body_provider.da
 import 'package:hbsalon/presentation/consultation/provider/home_state_provider.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
+import 'package:hbsalon/presentation/onboarding/provider/loading_state_provider.dart';
 import 'package:hbsalon/presentation/onboarding/view/landing_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 
@@ -88,7 +89,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
               height: screenH / 2,
               fit: BoxFit.cover,
               placeholder: (context, url) {
-                return Container(color: HbColor.skeletonGrey);
+                return Container(color: Colors.black);
               },
               errorWidget: (context, url, error) {
                 return Container(color: HbColor.skeletonGrey);
@@ -125,6 +126,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
                   GestureDetector(
                     onTap: () {
                       ref.read(customerViewModelProvider.notifier).resetCustomerInfo();
+                      ref.read(loadingStateProvider.notifier).update((state) => false);
                       final length = GoRouter.of(context).routerDelegate.currentConfiguration.matches.length;
                       for (var i = length; i > 0; i--) {
                         String? routeName = GoRouter.of(context).routerDelegate.currentConfiguration.matches[i - 1].matchedLocation;

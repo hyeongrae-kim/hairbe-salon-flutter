@@ -5,6 +5,7 @@ import 'package:hbsalon/domain/entity/hair_style.dart';
 import 'package:hbsalon/domain/entity/hair_style_category.dart';
 import 'package:hbsalon/presentation/consultation/component/image_list_item.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
+import 'package:hbsalon/presentation/ui/size/hb_round.dart';
 import 'package:shimmer/shimmer.dart';
 
 class HomeBody extends StatefulWidget {
@@ -141,7 +142,7 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
         child: CustomScrollView(
           controller: _scrollController,
           slivers: [
-            for (int i = 0; i < widget.styles.length; i++) ..._styleList(widget.styles[i], widget.keys[i]),
+            for (int i = 0; i < widget.styles.length; i++) _styleList(widget.styles[i], widget.keys[i]),
             const SliverToBoxAdapter(child: SizedBox(height: 200.0)),
           ],
         ),
@@ -149,105 +150,108 @@ class _HomeBodyState extends State<HomeBody> with SingleTickerProviderStateMixin
     );
   }
 
-  List<Widget> _styleList(HairStyleCategory category, GlobalKey key) {
+  Widget _styleList(HairStyleCategory category, GlobalKey key) {
     final double screenW = MediaQuery.sizeOf(context).width;
     final double photoW = screenW / 4;
     final bool aiStyle = category.category.contains('AI');
 
-    final List<Widget> categoryWidget = [
-      SliverToBoxAdapter(
-        key: key,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 25.0),
-              Text(
-                category.category,
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.w600,
+    List<Widget> stylePhotos = category.styleList.asMap().entries.map((entry) {
+      HairStyle hairStyle = entry.value;
+      return Column(
+        children: [
+          GestureDetector(
+              onTap: () => context.push('/style_detail/${hairStyle.id}/${hairStyle.styleName}'),
+              child: Padding(
+                  padding: EdgeInsets.only(bottom: 20.0, top: entry.key != 0 ? 20 : 0),
+                  child: Container(
+                      color: Colors.transparent,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            hairStyle.styleName,
+                            style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w400, color: aiStyle ? Colors.black : Colors.black),
+                          ),
+                          Icon(Icons.chevron_right_rounded, size: 28.0, color: aiStyle ? Colors.black : Colors.black),
+                        ],
+                      )))),
+          SizedBox(
+            height: photoW,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemBuilder: (context, idx) {
+                final url = hairStyle.imageUrlList.length > idx ? hairStyle.imageUrlList[idx] : "";
+                if (url.isEmpty) {
+                  return Shimmer(
+                    gradient: HbColor.shimmerGradient,
+                    child: Container(width: photoW, height: photoW, color: HbColor.lightGrey),
+                  );
+                } else {
+                  return GestureDetector(
+                    onTap: () => context.push('/style_detail/${hairStyle.id}/${hairStyle.styleName}'),
+                    child: ImageListItem(imageUrl: url, width: photoW),
+                  );
+                }
+              },
+              separatorBuilder: (context, idx) => const SizedBox(width: 10.0),
+              itemCount: aiStyle
+                  ? hairStyle.imageUrlList.length < 6
+                      ? 6
+                      : hairStyle.imageUrlList.length
+                  : hairStyle.imageUrlList.length,
+            ),
+          ),
+        ],
+      );
+    }).toList();
+
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              key: key,
+              padding: const EdgeInsets.only(top: 25.0, bottom: 20.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    '| ${category.category}',
+                    style: const TextStyle(color: Colors.black, fontSize: 30.0, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(width: 15.0),
+                  Expanded(child: Divider(thickness: 1, color: HbColor.midGrey)),
+                ],
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: HbRound.borderRadiusXl,
+                color: HbColor.lightGrey,
+                boxShadow: [
+                  BoxShadow(
+                    color: HbColor.deepDarkGrey.withOpacity(0.5),
+                    blurRadius: 6.0,
+                    spreadRadius: 0.0,
+                    offset: const Offset(0, 0),
+                  ),
+                ],
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 20.0, bottom: 30.0),
+                child: Column(
+                  children: stylePhotos,
                 ),
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 25.0),
+            // Divider(thickness: 15.0, color: aiStyle ? HbColor.lightGrey : HbColor.lightGrey),
+          ],
         ),
       ),
-    ];
-
-    categoryWidget.addAll(category.styleList.asMap().entries.map((entry) {
-      // int index = entry.key;
-      HairStyle hairStyle = entry.value;
-
-      return SliverToBoxAdapter(
-        child: Container(
-          color: aiStyle ? Colors.white : Colors.white,
-          child: Column(
-            children: [
-              GestureDetector(
-                onTap: () => context.push('/style_detail/${hairStyle.id}/${hairStyle.styleName}'),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
-                  child: Container(
-                    color: Colors.transparent,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          hairStyle.styleName,
-                          style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w400, color: aiStyle ? Colors.black : Colors.black),
-                        ),
-                        Icon(Icons.chevron_right_rounded, size: 28.0, color: aiStyle ? Colors.black : Colors.black),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                child: SizedBox(
-                  height: photoW,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemBuilder: (context, idx) {
-                      final url = hairStyle.imageUrlList.length > idx ? hairStyle.imageUrlList[idx] : "";
-                      if (url.isEmpty) {
-                        return Shimmer(
-                          gradient: HbColor.shimmerGradient,
-                          child: Container(width: photoW, height: photoW, color: HbColor.lightGrey),
-                        );
-                      } else {
-                        return GestureDetector(
-                          onTap: () => context.push('/style_detail/${hairStyle.id}/${hairStyle.styleName}'),
-                          child: SizedBox(
-                            width: photoW,
-                            height: photoW,
-                            child: ImageListItem(
-                              imageUrl: url,
-                              width: photoW,
-                            ),
-                          ),
-                        );
-                      }
-                    },
-                    separatorBuilder: (context, idx) => const SizedBox(width: 10.0),
-                    itemCount: aiStyle ? hairStyle.imageUrlList.length < 6 ? 6 : hairStyle.imageUrlList.length : hairStyle.imageUrlList.length,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }).toList());
-
-    categoryWidget.addAll([
-      const SliverToBoxAdapter(child: SizedBox(height: 25.0)),
-      SliverToBoxAdapter(child: Divider(thickness: 15.0, color: aiStyle ? HbColor.lightGrey : HbColor.lightGrey)),
-    ]);
-
-    return categoryWidget;
+    );
   }
 }

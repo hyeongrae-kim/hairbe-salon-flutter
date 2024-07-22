@@ -58,7 +58,7 @@ class _LoadingScreenState extends ConsumerState<LoadingScreen> {
         await viewRepository.getConsultationHomeView();
 
         if(mounted) {
-          context.push(HomeScreen.routeName);
+          context.push('/home_screen/consulting');
           ref.read(loadingStateProvider.notifier).update((state) => true);
         }
       } catch(e){
