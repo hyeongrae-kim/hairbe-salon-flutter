@@ -130,12 +130,11 @@ class _SelectStyleBodyState extends ConsumerState<SelectStyleBody> with SingleTi
           onTap: () async {
             final bool complete = ref.read(loadingStateProvider);
             final int count = ref.read(customerViewModelProvider).styleImages.length;
-            print(count);
             if (count == 0) return;
             await ref.read(customerViewModelProvider.notifier).registerPreferredStyle();
 
             if (complete && count >= 1) {
-              if (context.mounted) context.push(HomeScreen.routeName);
+              if (context.mounted) context.push('/home_screen/consulting');
             } else if (count >= 1) {
               if (context.mounted) context.push(LoadingScreen.routeName);
             }
@@ -152,7 +151,7 @@ class _SelectStyleBodyState extends ConsumerState<SelectStyleBody> with SingleTi
             final bool complete = ref.read(loadingStateProvider);
 
             if (complete) {
-              context.push(HomeScreen.routeName);
+              context.push('/home_screen/consulting');
             } else {
               context.push(LoadingScreen.routeName);
             }

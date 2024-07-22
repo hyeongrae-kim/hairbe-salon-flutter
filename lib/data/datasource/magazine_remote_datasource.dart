@@ -9,7 +9,7 @@ part 'magazine_remote_datasource.g.dart';
 
 final magazineRemoteDataSourceProvider = Provider((ref) {
   final dio = ref.watch(dioProvider);
-  return MagazineRemoteDataSource(dio, baseUrl: '${BuildConfig.apiUrl}/');
+  return MagazineRemoteDataSource(dio, baseUrl: '${BuildConfig.apiUrl}/api/magazine');
 });
 
 @RestApi()

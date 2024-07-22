@@ -1,10 +1,15 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hbsalon/presentation/consultation/component/image_list_item.dart';
 import 'package:hbsalon/presentation/consultation/provider/designer_image.dart';
 import 'package:hbsalon/presentation/consultation/provider/style_detail_state.dart';
 import 'package:hbsalon/presentation/consultation/provider/style_detail_state_provider.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
+import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
+import 'package:hbsalon/presentation/onboarding/view/guide_screen.dart';
 import 'package:hbsalon/presentation/ui/color/hb_color.dart';
 import 'package:hbsalon/presentation/ui/component/hb_header.dart';
 import 'package:hbsalon/presentation/ui/component/hb_responsive_button.dart';
@@ -50,6 +55,7 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
 
   Widget _detailView(StyleDetailState styleDetailState) {
     final bool generated = styleDetailState.customerImages.isNotEmpty;
+    final bool magazine = ref.read(customerViewModelProvider).customerPhoto == null;
     final String guide = generated ? '${widget.styleName}을 한 내 모습을 생성했어요' : '${widget.styleName}을 한 내 모습을 생성해보세요';
     final String buttonName = generated ? '${widget.styleName} 사진 추가 생성하기' : '${widget.styleName}을 한 내 사진 생성해보기';
 
@@ -60,16 +66,17 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
           Expanded(
             child: CustomScrollView(
               slivers: [
-                SliverToBoxAdapter(
-                    child: Padding(
-                        padding: const EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
-                        child: Text(
-                          guide,
-                          style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
-                        ))),
-                if (generated || touchButton) _generatedImgList(styleDetailState.customerImages),
-                if (!generated && !touchButton) _button(buttonName, widget.styleId),
-                _listDivider(),
+                if (!magazine)
+                  SliverToBoxAdapter(
+                      child: Padding(
+                          padding: const EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
+                          child: Text(
+                            guide,
+                            style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.w600),
+                          ))),
+                if (!magazine && (generated || touchButton)) _generatedImgList(styleDetailState.customerImages),
+                if (!magazine && !generated && !touchButton) _button(buttonName, widget.styleId),
+                if (!magazine) _listDivider(),
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.only(right: 24.0, left: 24.0, bottom: 20.0),
@@ -144,14 +151,18 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
         padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 20.0),
         child: HbResponsiveButton(
           onTap: () async {
-            setState(() {
-              touchButton = true;
-            });
-            try {
-              await ref.read(styleDetailStateProvider(widget.styleId).notifier).requestAdditionalPhotos(widget.styleId);
-              print('success');
-            } catch (e) {
-              print(e);
+            File? customerPhoto = ref.read(customerViewModelProvider).customerPhoto;
+            if (customerPhoto == null) {
+              context.push(GuideScreen.routeName);
+            } else {
+              setState(() {
+                touchButton = true;
+              });
+              try {
+                await ref.read(styleDetailStateProvider(widget.styleId).notifier).requestAdditionalPhotos(widget.styleId);
+              } catch (e) {
+                print(e);
+              }
             }
           },
           color: Colors.black,
@@ -185,7 +196,7 @@ class _StyleDetailScreenState extends ConsumerState<StyleDetailScreen> {
                           borderRadius: HbRound.borderRadiusL,
                           child: ImageListItem(imageUrl: images[index].imageUrl, width: screenW / 1.5),
                         ),
-                        if (images[index].imageUrl.isNotEmpty)
+                        if (images[index].description.isNotEmpty)
                           Positioned(
                             top: 20,
                             left: 20,

@@ -20,7 +20,8 @@ class ImageLocalDataSource {
     if(!Directory(path).existsSync()) await Directory(path).create();
 
     String imgPath = '$path/customer.jpeg';
-    await File(imgPath).writeAsBytes(data);
+    print(imgPath);
+    await File(imgPath).writeAsBytes(data, flush: true);
 
     return imgPath;
   }

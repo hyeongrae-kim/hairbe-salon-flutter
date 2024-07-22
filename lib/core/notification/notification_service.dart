@@ -47,15 +47,15 @@ class NotificationService {
         bool hasPreviousCustomer = _ref.read(homeStateProvider('consulting')).hasValue;
         if(hasPreviousCustomer){
           _ref.read(homeStateProvider('consulting').notifier).updateWhenRefresh('consulting');
-          _goRouter.push(HomeScreen.routeName);
+          _goRouter.push('/home_screen/consulting');
         } else{
-          _goRouter.push(HomeScreen.routeName);
+          _goRouter.push('/home_screen/consulting');
         }
         return;
       }
 
       /// 홈 진입 후
-      if(currentRoutePath == HomeScreen.routeName && _ref.read(homeStateProvider('consulting')).hasValue){
+      if(currentRoutePath.contains('/home_screen') && _ref.read(homeStateProvider('consulting')).hasValue){
         _ref.read(homeStateProvider('consulting').notifier).updateWhenFcmArrive();
       }
       if(_ref.read(recommendationStyleStateProvider).hasValue){

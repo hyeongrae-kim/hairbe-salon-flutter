@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hbsalon/presentation/consultation/provider/home_state_provider.dart';
 import 'package:hbsalon/presentation/error_screen.dart';
 import 'package:hbsalon/presentation/onboarding/component/select_style_body.dart';
 import 'package:hbsalon/presentation/onboarding/provider/customer_view_model.dart';
