@@ -2,46 +2,51 @@ import 'package:flutter/material.dart';
 import 'package:hbsalon/presentation/ui/typo/font_info.dart';
 
 class HbTypos {
-  static TextStyle homeTitle = TextStyle(
-    fontFamily: FontInfo.libreCaslon.fontFamily,
-    fontWeight: FontWeight.w400,
-    fontSize: 80.0,
-  );
-
-  static TextStyle homeSubTitle = TextStyle(
+  /// Home text styles
+  static TextStyle subTitle = TextStyle(
     fontFamily: FontInfo.maruburi.fontFamily,
-    fontWeight: FontWeight.w400,
     fontSize: 20.0,
+    fontWeight: FontWeight.w400,
   );
-
-  static TextStyle switchText = TextStyle(
+  static TextStyle title = TextStyle(
     fontFamily: FontInfo.pretend.fontFamily,
-    fontWeight: FontWeight.w700,
-    fontSize: 8.0,
-  );
-
-  static TextStyle screenGuideText = TextStyle(
-    fontFamily: FontInfo.pretend.fontFamily,
+    fontSize: 120.0,
     fontWeight: FontWeight.w300,
-    fontSize: 30.0,
   );
 
-  static TextStyle dialogText = TextStyle(
+  /// camera screen
+  static TextStyle cameraTextBtn = TextStyle(
     fontFamily: FontInfo.pretend.fontFamily,
-    fontWeight: FontWeight.w600,
-    fontSize: 18.0,
+    color: Colors.white,
+    fontSize: 17.0,
+    fontWeight: FontWeight.w400,
+    shadows: [Shadow(color: Colors.black.withOpacity(0.7), blurRadius: 5.0)],
   );
 
-  static TextStyle buttonText = TextStyle(
+  /// Paragraph styles(Markdown)
+  static TextStyle paragraphText = TextStyle(
     fontFamily: FontInfo.pretend.fontFamily,
     fontSize: 15.0,
-    fontWeight: FontWeight.w500,
-    color: Colors.white,
+    fontWeight: FontWeight.w400,
+    color: Colors.black,
+  );
+  static TextStyle paragraphBoldText = TextStyle(
+    fontFamily: FontInfo.pretend.fontFamily,
+    fontSize: 15.0,
+    fontWeight: FontWeight.w700,
+    color: Colors.black,
+  );
+  static TextStyle paragraphMiddleDotText = TextStyle(
+    fontFamily: FontInfo.pretend.fontFamily,
+    fontSize: 20.0,
+    fontWeight: FontWeight.w700,
+    color: Colors.black,
   );
 
-  static TextStyle guideDialogText = TextStyle(
+  /// Btn text style
+  static TextStyle btnSmallText = TextStyle(
     fontFamily: FontInfo.pretend.fontFamily,
-    fontSize: 24.0,
+    fontSize: 17.0,
     fontWeight: FontWeight.w500,
     color: Colors.black,
   );

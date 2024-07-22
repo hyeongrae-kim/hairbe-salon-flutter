@@ -1,0 +1,14 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hbsalon/data/dto/consultation/home_default_data_dto.dart';
+
+part 'home_view_response_dto.g.dart';
+part 'home_view_response_dto.freezed.dart';
+
+@freezed
+class HomeViewResponseDto with _$HomeViewResponseDto {
+  factory HomeViewResponseDto({
+    required HomeDefaultDataDto defaultData,
+  }) = _HomeViewResponseDto;
+
+  factory HomeViewResponseDto.fromJson(Map<String, dynamic> json) => _$HomeViewResponseDtoFromJson(json);
+}
