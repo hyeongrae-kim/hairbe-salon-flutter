@@ -51,3 +51,11 @@ app.*.map.json
 /lib/core/firebase
 /lib/env
 *.env
+
+# Firebase config (do not commit)
+android/app/google-services.json
+ios/firebase/
+ios/firebase_app_id_file.json
+
+# Build artifacts
+android/build/
