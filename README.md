@@ -1,16 +1,47 @@
-# hbsalon
+# HairBe Salon
 
-A new Flutter project.
+미용실 태블릿에서 동작하는 AI 퍼스널 헤어 컨설팅 앱
 
-## Getting Started
+<p align="center">
+  <a href="https://youtu.be/MCwfFPzr-kM">
+    <img src="https://img.youtube.com/vi/MCwfFPzr-kM/maxresdefault.jpg" width="720" alt="HairBe Salon 시연 영상">
+  </a>
+  <br>
+  <sub>▶ 이미지를 클릭하면 YouTube에서 시연 영상을 볼 수 있습니다 (2024.08.08)</sub>
+</p>
 
-This project is a starting point for a Flutter application.
+## 서비스 개요
 
-A few resources to get you started if this is your first Flutter project:
+"오늘 어떤 스타일 하러 오셨어요?"
+"음... 인스타에서 이 사진 보고 왔는데, 저한테도 어울릴까요?"
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+미용실 상담은 대부분 이렇게 시작합니다.
+고객은 그 스타일이 나에게 어울릴지 확신이 없고, 디자이너는 사진 한 장과 말 몇 마디로 고객이 원하는 스타일을 짐작해야 하죠.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+헤어비 살롱은 미용실에 놓인 태블릿으로 사진 한 장만 찍으면, AI가 얼굴형에 어울리는 스타일을 골라 주고 그 스타일을 한 내 모습을 보여주는 서비스입니다.
+고객은 나만을 위해 만든 헤어 매거진을 넘겨 보듯 스타일을 고르고, 디자이너는 그 이미지를 함께 보며 상담합니다.
+
+B2C 앱 '헤어비'(누적 이용자 10만 명)로 검증한 얼굴형 분석과 AI 헤어 합성 기술을 미용실 상담 현장으로 가져왔습니다.
+
+### 기획 배경
+
+- 얼굴형 분석으로 어울리는 헤어스타일을 추천하는 콘텐츠가 SNS에서 큰 인기를 얻고, 이런 상담을 하는 디자이너는 예약이 조기 마감될 만큼 수요가 많음
+- 하지만 개인 맞춤 컨설팅에 전문성을 가진 디자이너는 많지 않아, AI로 디자이너가 전문가 수준의 상담을 할 수 있도록 돕고자 함
+
+### 제공하는 가치
+
+**디자이너는 전문가 수준의 상담을 할 수 있음**
+- 컨설팅 전문 지식 없이도 AI 추천으로 어울리는 스타일을 제안하고, 다른 스타일도 상담 중에 바로 생성할 수 있음
+- 고객이 이미지로 어울림을 직접 판단하니 소통이 명확해지고, 디자이너는 시술에 집중할 수 있음
+
+**고객은 스타일을 고르는 부담이 줄어듦**
+- 다양한 스타일을 한 내 모습을 한 화면에서 보며, "이거 괜찮은데?" 또는 "별로 안 어울리네" 중 하나만 고르면 됨
+- 1분 안에 원하는 스타일을 정할 수 있고, 새로운 스타일도 쉽게 시도해 볼 수 있음
+
+<br>
+
+## 성과
+
+- 강남 인근 미용실 2곳의 헤어스타일 상담 과정에 적용해, 2024년 7월 한 달간 시범 운영(PoC) 진행
+- 프라이머 25기 예비 멘토링팀 선정
+
